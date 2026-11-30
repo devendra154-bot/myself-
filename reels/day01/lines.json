@@ -1,10 +1,34 @@
 [
- "AI, Machine Learning, Deep Learning, GenAI. Are they the same thing?",
- "Nope. Think of them as circles inside circles.",
- "AI is the biggest circle. Any machine that mimics human thinking, like a chess bot.",
- "Inside it, Machine Learning. It learns patterns from data, like Netflix recommending your next show.",
- "Inside that, Deep Learning. Neural networks with many layers, like face unlock on your phone.",
- "And at the core, Generative AI. It creates new text, images and code, like ChatGPT.",
- "So every GenAI is AI, but not every AI is GenAI.",
- "Day two: what is an LLM? Follow DevInventor so you don't miss it."
+ {
+  "tts": "AI, Machine Learning, Deep Learning, GenAI. ఇవన్నీ ఒక్కటేనా?",
+  "cap": "AI, Machine Learning, Deep Learning, GenAI. Ivanni okkatena?"
+ },
+ {
+  "tts": "కాదు. వీటిని circles లోపల circles లా ఊహించుకోండి.",
+  "cap": "Kaadu. Veetini circles lopala circles la oohinchukondi."
+ },
+ {
+  "tts": "AI అంటే biggest circle. మనిషి లాగా ఆలోచించే ఏ machine అయినా, chess bot లాగా.",
+  "cap": "AI ante biggest circle. Manishi laaga aalochinche ye machine aina, chess bot laaga."
+ },
+ {
+  "tts": "దాని లోపల, Machine Learning. ఇది data నుంచి patterns నేర్చుకుంటుంది, Netflix మీ next show suggest చేసినట్టు.",
+  "cap": "Daani lopala, Machine Learning. Idi data nunchi patterns nerchukuntundi, Netflix mee next show suggest chesinattu."
+ },
+ {
+  "tts": "దాని లోపల, Deep Learning. చాలా layers ఉన్న neural networks, మీ phone లో face unlock లాగా.",
+  "cap": "Daani lopala, Deep Learning. Chala layers unna neural networks, mee phone lo face unlock laaga."
+ },
+ {
+  "tts": "Center లో, Generative AI. ఇది కొత్త text, images, code create చేస్తుంది, ChatGPT లాగా.",
+  "cap": "Center lo, Generative AI. Idi kotha text, images, code create chestundi, ChatGPT laaga."
+ },
+ {
+  "tts": "అంటే ప్రతి జెన్ AI, AI నే. కానీ ప్రతి AI, జెన్ AI కాదు.",
+  "cap": "Ante prathi GenAI, AI ne. Kaani prathi AI, GenAI kaadu."
+ },
+ {
+  "tts": "Day two: L L M అంటే ఏంటి? Miss అవ్వకుండా Dev Inventor ని follow అవ్వండి.",
+  "cap": "Day two: LLM ante enti? Miss avvakunda DevInventor ni follow avvandi."
+ }
 ]

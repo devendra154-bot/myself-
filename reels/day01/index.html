@@ -115,8 +115,8 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smooth
     <div class="chip" id="c-ml"  style="--c:var(--ml);left:640px;top:700px">Machine Learning</div>
     <div class="chip" id="c-dl"  style="--c:var(--dl);left:430px;top:840px">Deep Learning</div>
     <div class="chip" id="c-gen" style="--c:var(--gen);left:760px;top:540px">GenAI</div>
-    <div id="q" class="abs">Same <span class="gt">thing?</span></div>
-    <div id="nope" class="abs">Nope.</div>
+    <div id="q" class="abs"><span class="gt">Okkatena?</span></div>
+    <div id="nope" class="abs">Kaadu.</div>
   </div>
 
   <!-- DIAGRAM -->
@@ -337,18 +337,18 @@ function reveal(r, at){
 // ---- AI (line 2)
 focus(L(2), 'ai');
 tl.fromTo('#rings', {scale:1}, {scale:1.04, duration:.4, yoyo:true, repeat:1, ease:'sine.inOut'}, L(2));
-cardIn('#k-ai', W(2,5) - .2);
-tl.to('#mv', {opacity:1, duration:.3}, W(2,11))
-  .to('#pc', {keyframes:[{y:-40, duration:.3},{x:40, y:-80, duration:.3}], ease:'power2.inOut'}, W(2,11) + .1)
-  .to('#opp', {opacity:0, scale:0, duration:.2}, W(2,11) + .65);
+cardIn('#k-ai', W(2,4) - .2);
+tl.to('#mv', {opacity:1, duration:.3}, W(2,10))
+  .to('#pc', {keyframes:[{y:-40, duration:.3},{x:40, y:-80, duration:.3}], ease:'power2.inOut'}, W(2,10) + .1)
+  .to('#opp', {opacity:0, scale:0, duration:.2}, W(2,10) + .65);
 
 // ---- ML (line 3)
 reveal('ml', W(3,2) - .1); focus(W(3,2) - .1, 'ml');
 cardIn('#k-ml', W(3,4) - .1, '#k-ai');
 tl.to('.rec', {opacity:1, duration:.3}, W(3,4) + .2)
   .to('.tile', {opacity:1, y:0, stagger:.12, duration:.4}, W(3,5))
-  .to('#tile2', {scale:1.12, boxShadow:'0 0 0 3px #22C55E, 0 0 24px rgba(34,197,94,.6)', duration:.35}, W(3,10))
-  .to('#match', {opacity:1, scale:1, duration:.35, ease:'back.out(2.5)'}, W(3,10) + .1);
+  .to('#tile2', {scale:1.12, boxShadow:'0 0 0 3px #22C55E, 0 0 24px rgba(34,197,94,.6)', duration:.35}, W(3,9))
+  .to('#match', {opacity:1, scale:1, duration:.35, ease:'back.out(2.5)'}, W(3,9) + .1);
 
 // ---- DL (line 4)
 reveal('dl', W(4,2) - .1); focus(W(4,2) - .1, 'dl');
@@ -356,16 +356,16 @@ cardIn('#k-dl', W(4,4) - .2, '#k-ml');
 tl.to('#nn circle', {opacity:1, scale:1, duration:.3, stagger:.03, ease:'back.out(2)'}, W(4,4))
   .to('#nnl line', {opacity:1, duration:.4, stagger:.004}, W(4,5));
 [0,1,2,3].forEach(li => tl.to(`#nn .l${li}`, {fill:'#C084FC', duration:.15, yoyo:true, repeat:1}, W(4,9) + li*.16));
-tl.to('#fid', {opacity:1, scale:1, duration:.3, ease:'back.out(2.5)'}, W(4,10) + .4);
+tl.to('#fid', {opacity:1, scale:1, duration:.3, ease:'back.out(2.5)'}, W(4,12) + .4);
 
 // ---- GenAI (line 5)
-reveal('gen', W(5,4) - .1); focus(W(5,4) - .1, 'gen');
-tl.to('#lbl-gen', {scale:1.15, duration:.3, yoyo:true, repeat:1}, W(5,4) + .2);
-cardIn('#k-gen', W(5,6) - .25, '#k-dl');
-tl.to('.prompt', {opacity:1, x:0, duration:.3}, W(5,6))
-  .to('#o1', {opacity:1, x:0, duration:.35, ease:'back.out(2)'}, W(5,9))
-  .to('#o2', {opacity:1, x:0, duration:.35, ease:'back.out(2)'}, W(5,10))
-  .to('#o3', {opacity:1, x:0, duration:.35, ease:'back.out(2)'}, W(5,12));
+reveal('gen', W(5,2) - .1); focus(W(5,2) - .1, 'gen');
+tl.to('#lbl-gen', {scale:1.15, duration:.3, yoyo:true, repeat:1}, W(5,2) + .2);
+cardIn('#k-gen', W(5,4) - .25, '#k-dl');
+tl.to('.prompt', {opacity:1, x:0, duration:.3}, W(5,4))
+  .to('#o1', {opacity:1, x:0, duration:.35, ease:'back.out(2)'}, W(5,6))
+  .to('#o2', {opacity:1, x:0, duration:.35, ease:'back.out(2)'}, W(5,7))
+  .to('#o3', {opacity:1, x:0, duration:.35, ease:'back.out(2)'}, W(5,8));
 
 // ---- TRUTH (line 6)
 cardIn('#truth', L(6) - .05, '#k-gen');
@@ -383,10 +383,10 @@ tl.to('#truth', {opacity:0, y:40, duration:.35, ease:'power2.in'}, c0)
   .to(['#rings', '.lbl'], {opacity:0, scale:1.2, transformOrigin:'540px 730px', duration:.6, ease:'power2.in'}, c0)
   .to('#nx', {opacity:1, y:0, duration:.5}, L(7) + .05)
   .to('#bq', {opacity:1, y:0, duration:.55, ease:'back.out(1.6)'}, W(7,2) - .1)
-  .to('#sb', {opacity:1, y:0, duration:.5}, W(7,5) + .1)
-  .to('#fl', {opacity:1, y:0, duration:.5, ease:'back.out(2)'}, W(7,6) - .1)
-  .to('#fl', {scale:1.06, duration:.35, yoyo:true, repeat:3, ease:'sine.inOut'}, W(7,6) + .6)
-  .to('#mn', {opacity:1, y:0, duration:.5}, W(7,8));
+  .to('#sb', {opacity:1, y:0, duration:.5}, W(7,4))
+  .to('#fl', {opacity:1, y:0, duration:.5, ease:'back.out(2)'}, W(7,7) - .1)
+  .to('#fl', {scale:1.06, duration:.35, yoyo:true, repeat:3, ease:'sine.inOut'}, W(7,7) + .6)
+  .to('#mn', {opacity:1, y:0, duration:.5}, W(7,9));
 
 tl.to({}, {duration:.01}, END);
 

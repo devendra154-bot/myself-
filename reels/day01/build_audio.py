@@ -7,7 +7,7 @@ subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i','anoisesrc=color=pi
   '-af','highpass=f=300,lowpass=f=5000,afade=t=in:d=0.45:curve=exp,afade=t=out:st=0.45:d=0.25,volume=0.5','audio/whoosh.wav'],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i','sine=f=740:duration=0.12:sample_rate=48000',
   '-af','afade=t=out:d=0.12:curve=exp,volume=0.35','audio/pop.wav'],check=True)
-wh=[W(1,1)+0.05, W(2,5)-0.55, W(3,4)-0.45, W(4,4)-0.55, W(5,6)-0.6, L[6]-0.4, L[7]-0.5]
+wh=[W(1,1)+0.05, W(2,4)-0.55, W(3,4)-0.45, W(4,4)-0.55, W(5,4)-0.6, L[6]-0.4, L[7]-0.5]
 pops=[W(0,k)-0.03 for k in (0,1,3,5)]+[W(0,6)]
 ins=['-i','audio/voice.wav']; fl=[]; n=1
 for t in wh: ins+=['-i','audio/whoosh.wav']; fl.append(f'[{n}]adelay={int(t*1000)}|{int(t*1000)},volume=1.3[s{n}]'); n+=1
