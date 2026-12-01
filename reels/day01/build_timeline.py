@@ -9,6 +9,7 @@ def silences(f):
     s=[float(x) for x in re.findall(r"silence_start: ([\d.]+)",out)]; e=[float(x) for x in re.findall(r"silence_end: ([\d.]+)",out)]
     return list(zip(s,e))
 wlen=lambda w: len(w.strip(",.:?"))+1.5
+ALIGN=json.load(open('audio/words.json')) if __import__('os').path.exists('audio/words.json') else {}
 t=LEAD; lines=[]; words=[]
 for i,l in enumerate(LINES):
     f=f"audio/t{i}.wav"; d=dur(f); sil=silences(f)
@@ -26,6 +27,12 @@ for i,l in enumerate(LINES):
         else:
             segs.append((start,exp)); start=exp
     lines.append({"start":round(t,3),"dur":round(d,3)})
+    if str(i) in ALIGN:  # measured word timestamps (align_words.py)
+        aw=ALIGN[str(i)]; ends={k for k,w in enumerate(aw) if re.search(r'[,.:?]$',w['w'])}|{len(aw)-1}
+        for k,w in enumerate(aw):
+            e=aw[k+1]['s'] if k+1<len(aw) and k not in ends else w['e']
+            words.append({"w":w['w'],"s":round(t+w['s'],3),"e":round(t+max(e,w['s']+0.12),3),"line":i,**({"end":True} if k in ends else {})})
+        t+=d+GAP; continue
     for p,(a,b) in zip(phrases,segs):
         pt=sum(wlen(w) for w in p); c=a
         for w in p:
