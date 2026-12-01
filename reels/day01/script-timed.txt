@@ -1,43 +1,43 @@
 DAY 01 – AI vs ML vs DL vs GenAI
 Exact caption timings (match the video)
 
-0:00.11 – 0:00.25   AI,
-0:00.25 – 0:01.16   Machine Learning,
-0:01.16 – 0:01.80   Deep Learning,
-0:01.80 – 0:02.43   GenAI.
-0:02.43 – 0:03.34   Ivanni okkatena?
-0:03.34 – 0:03.82   Kaadu.
-0:03.82 – 0:04.24   Veetini circles
-0:04.24 – 0:05.18   lopala circles la
-0:05.18 – 0:05.99   oohinchukondi.
-0:05.99 – 0:06.68   AI ante biggest
-0:06.68 – 0:07.38   circle.
-0:07.38 – 0:08.37   Manishi laaga aalochinche
-0:08.37 – 0:09.31   ye machine aina,
-0:09.31 – 0:10.24   chess bot laaga.
-0:10.24 – 0:11.24   Daani lopala,
-0:11.24 – 0:12.22   Machine Learning.
-0:12.22 – 0:13.00   Idi data nunchi
-0:13.00 – 0:14.42   patterns nerchukuntundi,
-0:14.42 – 0:15.38   Netflix mee next
-0:15.38 – 0:16.79   show suggest chesinattu.
-0:16.79 – 0:17.47   Daani lopala,
-0:17.47 – 0:18.27   Deep Learning.
-0:18.27 – 0:18.91   Chala layers unna
-0:18.91 – 0:19.91   neural networks,
-0:19.91 – 0:20.41   mee phone lo
-0:20.41 – 0:21.59   face unlock laaga.
-0:21.59 – 0:22.35   Center lo,
-0:22.35 – 0:23.45   Generative AI.
-0:23.45 – 0:24.39   Idi kotha text,
-0:24.39 – 0:24.79   images,
-0:24.79 – 0:25.91   code create chestundi,
-0:25.91 – 0:27.02   ChatGPT laaga.
-0:27.02 – 0:28.04   Ante prathi GenAI,
-0:28.04 – 0:28.62   AI ne.
-0:28.62 – 0:29.30   Kaani prathi AI,
-0:29.30 – 0:30.13   GenAI kaadu.
-0:30.13 – 0:30.45   Day two:
-0:30.45 – 0:31.81   LLM ante enti?
-0:31.81 – 0:32.91   Miss avvakunda DevInventor
-0:32.91 – 0:34.08   ni follow avvandi.
+0:00.11 – 0:00.89   AI,
+0:00.89 – 0:02.01   Machine Learning,
+0:02.01 – 0:02.93   Deep Learning,
+0:02.93 – 0:04.17   GenAI.
+0:04.17 – 0:05.35   Ivanni okkatena?
+0:05.35 – 0:05.85   Kaadu.
+0:05.85 – 0:06.89   Veetini circles
+0:06.89 – 0:08.37   lopala circles la
+0:08.37 – 0:09.40   oohinchukondi.
+0:09.40 – 0:10.50   AI ante biggest
+0:10.50 – 0:11.42   circle.
+0:11.42 – 0:12.54   Manishi laaga aalochinche
+0:12.54 – 0:13.50   ye machine aina,
+0:13.50 – 0:14.78   chess bot laaga.
+0:14.78 – 0:15.62   Daani lopala,
+0:15.62 – 0:16.78   Machine Learning.
+0:16.78 – 0:17.71   Idi data nunchi
+0:17.71 – 0:19.18   patterns nerchukuntundi,
+0:19.18 – 0:20.18   Netflix mee next
+0:20.18 – 0:21.80   show suggest chesinattu.
+0:21.80 – 0:22.72   Daani lopala,
+0:22.72 – 0:23.98   Deep Learning.
+0:23.98 – 0:25.04   Chala layers unna
+0:25.04 – 0:26.28   neural networks,
+0:26.28 – 0:26.88   mee phone lo
+0:26.88 – 0:28.49   face unlock laaga.
+0:28.49 – 0:29.25   Center lo,
+0:29.25 – 0:30.73   Generative AI.
+0:30.73 – 0:32.29   Idi kotha text,
+0:32.29 – 0:32.99   images,
+0:32.99 – 0:34.53   code create chestundi,
+0:34.53 – 0:35.93   ChatGPT laaga.
+0:35.93 – 0:37.65   Ante prathi GenAI,
+0:37.65 – 0:38.15   AI ne.
+0:38.15 – 0:39.41   Kaani prathi AI,
+0:39.41 – 0:40.93   GenAI kaadu.
+0:40.93 – 0:41.77   Day two:
+0:41.77 – 0:43.11   LLM ante enti?
+0:43.11 – 0:44.85   Miss avvakunda DevInventor
+0:44.85 – 0:46.26   ni follow avvandi.
