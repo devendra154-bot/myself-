@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Head;src:url(fonts/noto-sans-telugu-telugu-900-normal.woff2) format('woff2');unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC;}
+@font-face{font-family:Head;src:url(fonts/noto-sans-telugu-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:Rama;src:url(fonts/ramabhadra-telugu-400-normal.woff2) format('woff2');}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) format('woff2');}
+:root{--bg:#0b1020;--cy:#22d3ee;--vi:#a78bfa;--or:#fb923c;--gr:#4ade80;--rd:#f87171;--tx:#e8ecf8;--mu:#b9c4e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--tx);font-family:Inter,'Noto Sans Telugu','Noto Color Emoji',sans-serif}
+#bg{position:absolute;inset:0;background:
+ radial-gradient(900px 600px at var(--gx,20%) var(--gy,10%),rgba(167,139,250,.22),transparent 60%),
+ radial-gradient(800px 600px at calc(100% - var(--gx,20%)) 100%,rgba(34,211,238,.18),transparent 60%),var(--bg)}
+#grid{position:absolute;inset:-80px;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:80px 80px}
+.scene{position:absolute;inset:0;padding:120px 140px 200px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:44px}
+.scene.on{display:flex}
+.part{position:absolute;top:44px;left:60px;font:800 26px Inter;letter-spacing:.14em;color:var(--cy);padding:10px 22px;border:2px solid rgba(34,211,238,.5);border-radius:40px;background:rgba(34,211,238,.08)}
+.part:empty{display:none}
+.title{font-family:Head,'Noto Color Emoji';font-size:88px;line-height:1.25;text-align:center;background:linear-gradient(90deg,#fff,#c7d2fe);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(167,139,250,.35))}
+.title,.sub{padding:0 20px}
+.sub{font:600 40px Inter;color:var(--cy);margin-top:-14px;letter-spacing:.02em}
+.items{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:stretch;width:100%}
+.chip{font:700 44px Inter,'Noto Sans Telugu','Noto Color Emoji';padding:24px 40px;border-radius:24px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;align-items:center;gap:22px}
+.chip small{display:block;font-weight:500;font-size:32px;color:var(--mu);margin-top:6px}
+.chip b{display:block}
+.chip .num{font:400 56px Anton;color:var(--or);min-width:80px}
+.chip.big{font:400 150px Anton;padding:20px 70px;background:linear-gradient(135deg,rgba(167,139,250,.25),rgba(34,211,238,.18));border-color:rgba(167,139,250,.6);letter-spacing:.03em}
+.chip.bad{border-color:var(--rd);background:rgba(248,113,113,.12);width:100%}
+.chip.good{border-color:var(--gr);background:rgba(74,222,128,.12);width:100%;font-size:38px;line-height:1.5}
+.card{width:360px;padding:40px 30px;border-radius:30px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.card .ic{font-size:96px;font-family:'Noto Color Emoji'}
+.card .h{font:800 42px Inter,'Noto Sans Telugu';margin-top:14px;color:#fff}
+.card .s{font:500 30px Inter,'Noto Sans Telugu';color:var(--mu);margin-top:10px;line-height:1.4}
+.card .big{font:700 40px Inter,'Noto Sans Telugu';margin:24px 0}
+.card code{font:500 26px 'DejaVu Sans Mono',monospace;color:var(--cy)}
+.L-compare .card{width:640px}.L-compare .card .h{font-size:48px;color:var(--or)}
+.L-agenda .items,.L-recap .items,.L-warning .items,.L-quote .items.v{flex-direction:column;align-items:center}
+.L-agenda .chip{width:1100px}.L-recap .chip{width:1450px;font-size:40px}
+.L-warning .title{background:linear-gradient(90deg,#fecaca,#f87171);-webkit-background-clip:text}
+.L-warning .chip{width:1150px;border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.08)}
+.L-cat .chip{font-size:72px}
+.L-define .items{gap:60px;margin-top:30px}
+.L-define .title{font:400 220px Anton;letter-spacing:.06em;margin-top:30px}
+.L-steps .items,.L-pipeline .items{flex-wrap:nowrap}
+.L-pipeline .card{width:300px;padding:34px 18px}
+.L-prompt .items{max-width:1500px}
+.L-hub .chip{font-size:52px}
+.L-outro .title{font-size:110px}
+.banner{font:800 50px Inter,'Noto Sans Telugu','Noto Color Emoji';padding:22px 50px;border-radius:20px;color:#0b1020;background:linear-gradient(90deg,var(--cy),var(--vi));box-shadow:0 20px 60px rgba(34,211,238,.35)}
+.row{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+/* flow */
+.flow{width:100%;margin-top:20px}
+.nodes{display:flex;justify-content:space-between}
+.node{width:420px;padding:60px 20px;text-align:center;font:800 56px Inter,'Noto Color Emoji';border-radius:30px;background:rgba(255,255,255,.07);border:3px solid rgba(167,139,250,.55);box-shadow:0 0 60px rgba(167,139,250,.2)}
+.node:nth-child(2){border-color:rgba(34,211,238,.8);box-shadow:0 0 80px rgba(34,211,238,.3)}
+.lanes{position:relative;height:200px;margin:10px 210px 0}
+.lanes:before,.lanes:after{content:"";position:absolute;left:0;right:0;border-top:4px dashed rgba(255,255,255,.18)}
+.lanes:before{top:50px}.lanes:after{top:130px}
+.packet{position:absolute;font:800 38px Inter,'Noto Color Emoji';padding:10px 26px;border-radius:40px;white-space:nowrap;transform:translateX(-50%)}
+.packet.fwd{top:22px;background:var(--or);color:#1a0f00}
+.packet.back{top:102px;background:var(--gr);color:#03210f}
+/* code */
+.codewrap,.termwrap{display:flex;gap:50px;width:100%;align-items:flex-start;justify-content:center}
+.code,.term{flex:1.25;max-width:1050px;background:#060914;border:2px solid rgba(255,255,255,.14);border-radius:24px;padding:30px 36px 36px;box-shadow:0 30px 80px rgba(0,0,0,.5);font:500 34px 'DejaVu Sans Mono',monospace;line-height:1.7}
+.dots{display:flex;gap:12px;margin-bottom:18px}.dots i{width:18px;height:18px;border-radius:50%;background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#4ade80}
+.cl{padding:0 14px;border-radius:10px;color:#c7d2fe;white-space:pre;transition:none}
+.cl.hl{background:rgba(34,211,238,.18);color:#fff;box-shadow:inset 6px 0 0 var(--cy)}
+.side{flex:1;display:flex;flex-direction:column;gap:22px;max-width:620px}
+.side .chip{font-size:38px;padding:20px 30px}
+.term{font-size:32px;min-height:420px}
+.tline{white-space:pre-wrap;color:#a7f3d0;margin:8px 0;font-family:'DejaVu Sans Mono','Noto Sans Telugu',monospace}
+.tline:first-letter{color:var(--or)}
+/* predict */
+.prompt{font:700 70px 'Noto Sans Telugu';padding:26px 50px;border-radius:24px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15)}
+.caret{color:var(--cy)}
+.bars{display:flex;flex-direction:column;gap:20px;width:1100px}
+.bar{display:flex;align-items:center;gap:30px;font:700 46px 'Noto Sans Telugu'}
+.bar .w{width:200px;text-align:right}.bar .pc{width:120px;font-family:Inter;color:var(--cy)}
+.track{flex:1;height:40px;border-radius:20px;background:rgba(255,255,255,.08);overflow:hidden}
+.track i{display:block;height:100%;width:calc(var(--p) * var(--g,1));background:linear-gradient(90deg,var(--vi),var(--cy));border-radius:20px}
+/* neural net */
+.nn svg{width:1100px;height:420px}
+.wires line{stroke:rgba(167,139,250,.35);stroke-width:2.5}
+.nn circle{fill:#111833;stroke:var(--cy);stroke-width:4}
+.nn circle.n0{stroke:var(--or)}.nn circle.n3{stroke:var(--gr)}
+.nn circle.pulse{fill:var(--cy);stroke:none;filter:drop-shadow(0 0 12px var(--cy))}
+/* overlay */
+#cap{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);max-width:1340px;text-align:center;font:600 42px 'Noto Sans Telugu',Inter;line-height:1.45;padding:12px 30px;border-radius:16px;background:rgba(0,0,0,.55);color:#fff}
+#cap:empty{display:none}
+#host{position:absolute;right:56px;bottom:56px;width:210px;height:210px}
+#host .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--cy),var(--vi),var(--or),var(--cy));}
+#host .face{position:absolute;inset:8px;border-radius:50%;background:#1e2a55 url(host.png) center/cover;border:5px solid var(--bg)}
+#host .live{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);font:800 20px Inter;background:var(--rd);padding:4px 14px;border-radius:12px;letter-spacing:.1em}
+#brand{position:absolute;left:60px;bottom:52px;font:800 28px Inter;color:var(--mu);letter-spacing:.06em}
+#brand b{color:var(--cy)}
+#prog{position:absolute;left:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--cy),var(--vi),var(--or))}
+#fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
+</style></head>
+<body>
+<div id="bg"></div><div id="grid"></div>
+<!--SCENES-->
+<div id="cap"></div>
+<div id="brand">Dev<b>Inventor</b> · Learn</div>
+<div id="host"><div class="ring"></div><div class="face"></div><div class="live">HOST</div></div>
+<div id="prog"></div><div id="fade"></div>
+<script>
+/*DATA*/
+const D=window.DATA, secs=[...document.querySelectorAll('.scene')];
+const cl=x=>Math.max(0,Math.min(1,x)), eob=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}, eio=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+window.seek=function(T){
+  let k=D.scenes.length-1; for(let j=0;j<D.scenes.length;j++){if(T<D.scenes[j].start+D.scenes[j].len){k=j;break}}
+  const sc=D.scenes[k], t=T-sc.start;
+  secs.forEach((s,j)=>s.classList.toggle('on',j===k)); const S=secs[k];
+  S.querySelectorAll('[data-t]').forEach(el=>{
+    const at=+el.dataset.t, p=cl((t-at)/0.5);
+    if(el.classList.contains('packet')){
+      const m=cl((t-at)/(+el.dataset.move)), e=eio(m), fwd=el.classList.contains('fwd');
+      el.style.left=(fwd?e:1-e)*100+'%'; el.style.opacity=t<at?0:1; return;}
+    if(el.classList.contains('type')){
+      if(!el.dataset.full) el.dataset.full=el.textContent;
+      const n=Math.floor(cl((t-at)/1.4)*el.dataset.full.length); el.textContent=el.dataset.full.slice(0,n); el.style.opacity=t<at?0:1; return;}
+    const e=eob(p); el.style.opacity=p; el.style.transform=`translateY(${(1-e)*40}px) scale(${.92+.08*e})`;
+    const bar=el.querySelector('.track i'); if(bar) bar.style.setProperty('--g',eio(cl((t-at-.2)/1.0)));
+  });
+  S.querySelectorAll('.cl').forEach(c=>{const hs=(c.dataset.hl||'').split(',').filter(Boolean).map(Number);
+    let on=false; const all=[...S.querySelectorAll('.cl')].flatMap(x=>(x.dataset.hl||'').split(',').filter(Boolean).map(Number)).sort((a,b)=>a-b);
+    hs.forEach(h=>{const nxt=all.find(v=>v>h); if(t>=h && (nxt===undefined||t<nxt)) on=true}); c.classList.toggle('hl',on)});
+  const pulse=S.querySelector('.pulse'); if(pulse){const ln=[...S.querySelectorAll('.wires line')], q=ln[Math.floor(t*6)%ln.length], f=(t*6)%1;
+    pulse.setAttribute('cx',+q.getAttribute('x1')+(q.getAttribute('x2')-q.getAttribute('x1'))*f); pulse.setAttribute('cy',+q.getAttribute('y1')+(q.getAttribute('y2')-q.getAttribute('y1'))*f);}
+  const caret=S.querySelector('.caret'); if(caret) caret.style.opacity=Math.floor(t*2)%2?0:1;
+  // transitions: fade from bg at scene start / to bg at end
+  const fi=cl(1-t/0.35), fo=cl((t-(sc.len-0.25))/0.25); document.getElementById('fade').style.opacity=Math.max(fi,fo)*0.9;
+  const cap=D.caps.find(c=>T>=c[0]&&T<c[1]+0.15); document.getElementById('cap').textContent=cap?cap[2]:'';
+  const lv=D.level[Math.min(D.level.length-1,Math.floor(T*D.fps))]||0;
+  document.querySelector('#host .ring').style.transform=`scale(${1+lv*0.09}) rotate(${T*40}deg)`;
+  document.getElementById('prog').style.width=(T/D.total*100)+'%';
+  document.getElementById('bg').style.setProperty('--gx',(20+10*Math.sin(T/6))+'%'); document.getElementById('bg').style.setProperty('--gy',(10+8*Math.cos(T/7))+'%');
+  document.getElementById('grid').style.transform=`translate(${(T*8)%80}px,${(T*5)%80}px)`;
+};
+seek(0);
+</script></body></html>
