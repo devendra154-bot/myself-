@@ -300,7 +300,10 @@ textarea.code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.86rem;m
 // Dev Inventor – interactive demo. Everything runs in the browser (data kept in localStorage),
 // so it works as a free preview link. The real platform (learn/src) stores data on a server.
 {
-const KEY = "devinventor-demo-v1";
+const KEY = "devinventor-demo-v2";
+// Admin password is stored only as a salted PBKDF2 hash (never as plain text).
+const ADMIN_EMAIL = "2464devendra@gmail.com";
+const ADMIN_PW_HASH = "10ebf69daf7c766eadf47b3fa14e4a82:c487943b6b9f59e54f87149bb4627b7023a4fff5f2575fd09b9265572ed25c3b";
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const now = () => new Date().toISOString();
@@ -327,7 +330,7 @@ const CODE = {
 };
 function seed() {
   const d = { nextId: 100, users: [], courses: [], lessons: [], enroll: [], progress: {}, activity: {}, session: {} };
-  d.users.push({ id: 1, name: "Dev Inventor Admin", email: "admin@devinventor.in", pw: "admin123", role: "admin", created: daysAgo(30).toISOString(), last_login: null });
+  d.users.push({ id: 1, name: "Devendra", email: ADMIN_EMAIL, pwHash: ADMIN_PW_HASH, role: "admin", created: daysAgo(30).toISOString(), last_login: null });
   const C = (id, title, category, level, description, cover, badge, published = 1) => d.courses.push({ id, title, category, level, description, cover, badge, thumb: null, published, created: daysAgo(20 - id).toISOString(), updated: daysAgo(3).toISOString() });
   C(1, "ESP32 IoT Masterclass", "IoT", "Beginner", "Build real IoT devices with the ESP32: connect to WiFi, read sensors and send live data to a dashboard. Every lesson comes with working source code.", "linear-gradient(135deg,#1e1b4b,#6d28d9)", "ESP32");
   C(2, "Arduino for Absolute Beginners", "Arduino", "Beginner", "Never touched electronics? Start here. LEDs, buttons, sensors and your first complete project, step by step.", "linear-gradient(135deg,#0f766e,#22d3ee)", "UNO");
@@ -759,18 +762,29 @@ function adminLogin() {
   app.innerHTML = `<div class="login-wrap"><form class="card auth-card" id="f">
     <a class="logo" href="#home">Dev<span>Inventor</span></a><h1 style="margin-top:14px">Admin login 🛠</h1>
     <p class="muted">Control panel for courses, videos and students.</p>
-    <label for="aemail">Admin email</label><input id="aemail" name="email" type="email" value="admin@devinventor.in">
-    <label for="apw">Password</label><input id="apw" name="password" type="password" value="admin123">
+    <label for="aemail">Admin email</label><input id="aemail" name="email" type="email" autocomplete="username">
+    <label for="apw">Password</label><input id="apw" name="password" type="password" autocomplete="current-password">
     <button class="btn" type="submit">Log in</button><div id="msg"></div>
-    <p class="switch small">Demo login is filled in: admin@devinventor.in / admin123</p>
     <p class="switch"><a href="#home">← Back to the student website</a></p></form></div>`;
-  $("#f").onsubmit = (e) => {
+  $("#f").onsubmit = async (e) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
-    const u = db.users.find((x) => x.role === "admin" && x.email === String(f.email).trim().toLowerCase() && x.pw === f.password);
-    if (!u) { $("#msg").innerHTML = `<div class="msg error">Wrong admin email or password.</div>`; return; }
+    const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Checking…";
+    const u = db.users.find((x) => x.role === "admin" && x.email === String(f.email).trim().toLowerCase());
+    const ok = u && await checkPassword(String(f.password || ""), u.pwHash);
+    btn.disabled = false; btn.textContent = "Log in";
+    if (!ok) { $("#msg").innerHTML = `<div class="msg error">Wrong admin email or password.</div>`; return; }
     u.last_login = now(); db.session.admin = u.id; save(); render();
   };
+}
+async function checkPassword(pw, stored) {
+  try {
+    const [saltHex, hashHex] = String(stored || "").split(":");
+    const salt = new Uint8Array(saltHex.match(/../g).map((h) => parseInt(h, 16)));
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 310000, hash: "SHA-256" }, key, 256);
+    return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, "0")).join("") === hashHex;
+  } catch { return false; }
 }
 function shell(active, inner) {
   const it = (h, k, l) => `<a class="item ${active === k ? "active" : ""}" href="#${h}">${l}</a>`;

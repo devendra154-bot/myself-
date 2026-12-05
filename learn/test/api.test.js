@@ -294,7 +294,7 @@ test("first run without ADMIN_PASSWORD writes a random password file", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "di-test3-"));
   const { db } = createApps(loadConfig({ DATA_DIR: dir }), { log: () => {} });
   const txt = fs.readFileSync(path.join(dir, "admin-login.txt"), "utf8");
-  assert.match(txt, /Email: admin@devinventor\.local/);
+  assert.match(txt, /Email: 2464devendra@gmail\.com/);
   assert.match(txt, /Password: \S{8,}/);
   db.close();
   fs.rmSync(dir, { recursive: true, force: true });

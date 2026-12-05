@@ -32,7 +32,7 @@ function loadConfig(env = process.env) {
 // Make sure there is an admin account. Uses ADMIN_EMAIL / ADMIN_PASSWORD, or creates
 // a random password the first time and saves it in data/admin-login.txt.
 function ensureAdmin(db, config, log = console.log) {
-  const email = (config.adminEmail || "admin@devinventor.local").trim().toLowerCase();
+  const email = (config.adminEmail || "2464devendra@gmail.com").trim().toLowerCase();
   const existing = db.prepare("SELECT * FROM users WHERE email = ?").get(email);
   if (existing) {
     if (existing.role !== "admin") db.prepare("UPDATE users SET role = 'admin' WHERE id = ?").run(existing.id);

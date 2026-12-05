@@ -30,11 +30,11 @@ Time spent is counted only while a lesson is open on screen and the student is a
 ```bash
 cd learn
 npm install
-ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='choose-a-strong-password' npm start
+ADMIN_PASSWORD='your-admin-password' npm start
 ```
 Needs Node.js 22.13 or newer. Data (database + uploaded videos) is stored in `learn/data/`.
 
-If you start without `ADMIN_PASSWORD`, an admin account `admin@devinventor.local` is created with a random password saved in `data/admin-login.txt`.
+The admin email is **2464devendra@gmail.com** by default. Set your admin password with `ADMIN_PASSWORD` on the host (never write it in the code). If you start without `ADMIN_PASSWORD`, a random password is created and saved in `data/admin-login.txt`.
 
 ## Settings (environment variables)
 | Variable | Default | Meaning |
