@@ -23,18 +23,20 @@ def cue_time(align, cue, after=0.0):
     return st[i]
 
 
-def captions(align, scene_start):
-    """Split voice into short caption chunks (~6 words) with start/end times."""
-    chars, st = align["characters"], align["character_start_times_seconds"]
-    out, cur, t0 = [], "", None
-    for k, ch in enumerate(chars):
-        if t0 is None and ch.strip(): t0 = st[k]
-        cur += ch
-        words = len(cur.split())
-        if (ch in ".?!," and words >= 3) or (ch == " " and words >= 7) or k == len(chars) - 1:
-            t1 = st[k + 1] if k + 1 < len(st) else st[k] + 0.4
-            if cur.strip(): out.append([round(scene_start + t0, 2), round(scene_start + t1, 2), cur.strip()])
-            cur, t0 = "", None
+def captions(align, scene_start, scene):
+    """Tanglish captions: each sentence's English-letter text, split into ~6-word chunks over its spoken time."""
+    text = "".join(align["characters"]); st = align["character_start_times_seconds"]
+    out, pos = [], 0
+    voice_lines = [v for v, _ in scene["lines"]]
+    for k, (v, c) in enumerate(scene["lines"]):
+        i = text.find(v, pos); i = pos if i < 0 else i
+        j = i + len(v); pos = j
+        t0 = st[i]; t1 = st[min(j, len(st) - 1)] + (0.35 if j >= len(st) - 1 else 0)
+        words = c.split(); nchunk = max(1, round(len(words) / 6)); per = len(words) / nchunk
+        for q in range(nchunk):
+            chunk = " ".join(words[round(q * per):round((q + 1) * per)])
+            a = t0 + (t1 - t0) * q / nchunk; b = t0 + (t1 - t0) * (q + 1) / nchunk
+            out.append([round(scene_start + a, 2), round(scene_start + b, 2), chunk])
     return out
 
 
@@ -60,7 +62,8 @@ def scene_html(i, s, align, start):
     lay, parts = s["layout"], []
     banners = [it for it in s["items"] if it.get("banner")]
     plain = [it for it in s["items"] if not it.get("banner")]
-    head = f'<div class="title pop" data-t="0.05">{E(s["title"])}</div>'
+    ttl = re.sub(r"([\u2190-\u2BFF\U0001F000-\U0001FAFF][\uFE0F\u200D\U0001F000-\U0001FAFF]*)", r'<span class="emo">\1</span>', E(s["title"]))
+    head = f'<div class="title pop" data-t="0.05">{ttl}</div>'
     if s.get("sub"): head += f'<div class="sub pop" data-t="0.5">{E(s["sub"])}</div>'
     body = ""
     if lay == "flow":
@@ -113,7 +116,7 @@ for i in range(a, b + 1):
     length = LEAD + dur + TAIL
     shifted = {**align, "character_start_times_seconds": [x + LEAD for x in align["character_start_times_seconds"]]}
     sections.append(scene_html(i, s, shifted, t))
-    caps += captions(shifted, t)
+    caps += captions(shifted, t, s)
     timeline.append({"i": i, "id": s["id"], "start": round(t, 3), "len": round(length, 3), "audio": audio, "lead": LEAD})
     t += length
 total = t
@@ -138,5 +141,5 @@ open(f"{work}/video.html", "w").write(page)
 json.dump({k: v for k, v in data.items() if k != "level"}, open(f"{work}/timeline.json", "w"), ensure_ascii=False, indent=1)
 # YouTube subtitles
 def ts(x): return f"{int(x//3600):02d}:{int(x%3600//60):02d}:{int(x%60):02d},{int(x*1000%1000):03d}"
-open(f"{work}/subtitles_te.srt", "w").write("\n".join(f"{k+1}\n{ts(c[0])} --> {ts(c[1])}\n{c[2]}\n" for k, c in enumerate(caps)))
+open(f"{work}/subtitles_tanglish.srt", "w").write("\n".join(f"{k+1}\n{ts(c[0])} --> {ts(c[1])}\n{c[2]}\n" for k, c in enumerate(caps)))
 print(f"scenes {a}-{b}: {total:.1f}s ({total/60:.1f} min), {len(caps)} captions")
