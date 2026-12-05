@@ -1,0 +1,63 @@
+# Dev Inventor – Learning Platform
+
+Two websites in one small Node.js app:
+
+| Website | URL (local) | Who uses it |
+|---|---|---|
+| **Student website** | `http://localhost:4000/` | Anyone: sign up, log in, watch courses, download source code, see progress |
+| **Admin control panel** | `http://localhost:4000/admin/` | Only you: upload videos, create courses, edit everything, see every student |
+
+Each site links to the other (footer of the student site → *Admin panel*; admin sidebar → *Open student website*).
+
+## What students get
+- Sign up / log in with name, email, password (passwords are hashed, sessions are secure cookies)
+- Course catalog with search and category filter
+- Lessons: uploaded video (resumes where they stopped), YouTube video, or text/notes
+- Source code box with a **Copy** button and downloadable files (.zip, .ino, .py, PDF…)
+- Lesson auto-completes at 90 % of the video, or "Mark as complete"
+- **Dashboard**: their name, progress % per course, lessons completed, **time spent** (total, today, last 7 days chart, per course)
+
+## What the admin gets
+- Overview: students, active this week, courses, lessons, enrollments, total learning time
+- Courses: create / edit / publish / draft / delete, thumbnail image
+- Lessons: upload video (with upload progress bar, duration read automatically), YouTube link or text, notes, source code, many attachment files, reorder ↑↓, edit, delete
+- Students: list with joined date, last login, courses, lessons done, progress %, time spent; click a student for per-course and per-lesson progress and daily activity
+- Change admin password
+
+Time spent is counted only while a lesson is open on screen and the student is active (or the video is playing). The server never accepts more time than really passed, so it can't be faked.
+
+## Run on your computer
+```bash
+cd learn
+npm install
+ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='choose-a-strong-password' npm start
+```
+Needs Node.js 22.13 or newer. Data (database + uploaded videos) is stored in `learn/data/`.
+
+If you start without `ADMIN_PASSWORD`, an admin account `admin@devinventor.local` is created with a random password saved in `data/admin-login.txt`.
+
+## Settings (environment variables)
+| Variable | Default | Meaning |
+|---|---|---|
+| `PORT` | `4000` | Student website port |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | – | Admin login created on first start |
+| `ADMIN_RESET_PASSWORD` | – | Set to `1` (with `ADMIN_PASSWORD`) to reset a forgotten admin password |
+| `ADMIN_PORT` | – | Run the admin panel as a **separate website** on this port (then it is not at `/admin/`) |
+| `STUDENT_URL` / `ADMIN_URL` | `/` and `/admin/` | Links between the two sites when they live on different domains |
+| `DATA_DIR` | `./data` | Where the database and uploads are stored (use a persistent disk) |
+| `MAX_UPLOAD_MB` | `2048` | Largest file you can upload |
+| `TIMEZONE` | `Asia/Kolkata` | Used for "today" and the daily chart |
+
+## Put it online
+GitHub Pages can't run it (it needs a server for logins and uploads). Any Node host with a persistent disk works:
+
+**Render** – New → Web Service → this repo, Root directory `learn`, Build `npm ci --omit=dev`, Start `npm start`, add a Disk mounted at `/var/data` and set `DATA_DIR=/var/data`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `NODE_ENV=production`.
+
+**Docker / VPS** – `docker build -t devinventor-learn learn && docker run -p 4000:4000 -v di-data:/data -e ADMIN_EMAIL=... -e ADMIN_PASSWORD=... devinventor-learn`
+
+Use HTTPS in production (Render does it for you). Videos are stored on the server disk; for hundreds of GB of video, consider uploading long videos to YouTube (unlisted) and adding them as YouTube lessons.
+
+## Tests
+```bash
+npm test
+```

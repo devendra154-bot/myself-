@@ -1,0 +1,16 @@
+{
+  "name": "devinventor-learn",
+  "version": "1.0.0",
+  "description": "Dev Inventor learning platform: student website + admin control panel",
+  "private": true,
+  "main": "src/server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.2"
+  }
+}

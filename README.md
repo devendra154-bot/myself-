@@ -34,3 +34,6 @@ Repo **Settings → Pages → Deploy from branch** → pick your branch and `/ (
 
 ## Notes
 - Login is browser-based (accounts are stored in the visitor's browser via localStorage). It works on static hosting with no server; for accounts that work across devices, connect Firebase Authentication or a backend later.
+
+## Dev Inventor learning platform (`learn/`)
+A separate Node.js app with a student website (sign up, courses, videos, source code, progress and time spent) and an admin control panel for uploading videos and courses. See [`learn/README.md`](learn/README.md). Once it is online, put its URL in `learnUrl` in `js/config.js` to show a "Learn" link on the home page.

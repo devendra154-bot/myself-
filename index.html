@@ -41,6 +41,7 @@
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="request.html">Start a Project</a></li>
+      <li id="nav-learn" hidden><a href="#" target="_blank" rel="noopener">🎓 Learn</a></li>
       <li id="nav-auth"></li>
     </ul>
     <button id="navToggle" aria-label="Menu">☰</button>
@@ -161,5 +162,12 @@
 
 <script src="js/config.js"></script>
 <script src="js/auth.js"></script>
+<script>
+  // Show the "Learn" link once the learning platform URL is set in js/config.js
+  (function () {
+    var url = DEVINVENTOR_CONFIG.learnUrl, li = document.getElementById("nav-learn");
+    if (url && li) { li.querySelector("a").href = url; li.hidden = false; }
+  })();
+</script>
 </body>
 </html>

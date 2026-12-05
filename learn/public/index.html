@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dev Inventor – Learn Embedded, IoT & Coding</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header></header>
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="pill brand">⚡ Dev Inventor Learning Platform</span>
+      <h1 style="margin-top:14px">Learn by <span>building real projects</span>.</h1>
+      <p>Video courses, step-by-step lessons and ready-to-use source code. Sign up free, track your progress and pick up exactly where you left off.</p>
+      <div class="actions" id="heroActions">
+        <a href="/signup" class="btn">🚀 Sign up free</a>
+        <a href="#courses" class="btn btn-ghost">Browse courses</a>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="courses">
+    <div class="container">
+      <div class="section-head">
+        <h2>All courses</h2>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search courses…" aria-label="Search courses">
+          <select id="category" aria-label="Category"><option value="">All categories</option></select>
+        </div>
+      </div>
+      <div id="courseGrid" class="grid grid-courses"><div class="spinner"></div></div>
+    </div>
+  </section>
+</main>
+<footer></footer>
+<script src="/assets/common.js"></script>
+<script src="/assets/home.js"></script>
+</body>
+</html>

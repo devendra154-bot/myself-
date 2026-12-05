@@ -4,6 +4,10 @@
 const DEVINVENTOR_CONFIG = {
   siteName: "DevInventor",
 
+  // Dev Inventor learning platform (the learn/ app) once it is online, e.g. "https://devinventor-learn.onrender.com/".
+  // Leave empty to hide the "Learn" link on the home page.
+  learnUrl: "",
+
   // WhatsApp number that receives project requests.
   // Country code + number, digits only (no +, spaces or dashes). Example for India: 919876543210
   whatsappNumber: "919618428273",
