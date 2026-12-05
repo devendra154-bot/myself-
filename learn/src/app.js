@@ -10,7 +10,7 @@ const { adminApi } = require("./admin-api");
 
 const ROOT = path.join(__dirname, "..");
 // The ONE email that can use the admin panel. No other account can ever be admin.
-const OWNER_EMAIL = "2464devendra@gmail.com";
+const OWNER_EMAIL = "2465devendra@gmail.com";
 
 function loadConfig(env = process.env) {
   const dataDir = path.resolve(env.DATA_DIR || path.join(ROOT, "data"));

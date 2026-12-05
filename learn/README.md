@@ -34,7 +34,7 @@ ADMIN_PASSWORD='your-admin-password' npm start
 ```
 Needs Node.js 22.13 or newer. Data (database + uploaded videos) is stored in `learn/data/`.
 
-The admin email is **2464devendra@gmail.com** by default. Set your admin password with `ADMIN_PASSWORD` on the host (never write it in the code). If you start without `ADMIN_PASSWORD`, a random password is created and saved in `data/admin-login.txt`.
+The admin email is **2465devendra@gmail.com** by default. Set your admin password with `ADMIN_PASSWORD` on the host (never write it in the code). If you start without `ADMIN_PASSWORD`, a random password is created and saved in `data/admin-login.txt`.
 
 ## Settings (environment variables)
 | Variable | Default | Meaning |
