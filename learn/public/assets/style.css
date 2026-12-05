@@ -144,7 +144,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand2);
 .stat:nth-child(4n+2){background:var(--mint)}.stat:nth-child(4n+3){background:var(--peach)}.stat:nth-child(4n+4){background:var(--sky)}
 .stat .v{font-size:1.75rem;font-weight:800;color:var(--brand3)}
 .stat:nth-child(4n+2) .v{color:#059669}.stat:nth-child(4n+3) .v{color:#ea580c}.stat:nth-child(4n+4) .v{color:#2563eb}
-.stat .k{color:#4b4870;font-size:.86rem;font-weight:500}
+.stat .k{color:#4b4870;font-size:.86rem;font-weight:500;padding-right:38px}
 .stat .ic{position:absolute;right:14px;bottom:10px;font-size:1.9rem;opacity:.9}
 
 /* technology tiles (template's skill icons) */
