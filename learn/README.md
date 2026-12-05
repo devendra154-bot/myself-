@@ -48,8 +48,22 @@ The admin email is **2465devendra@gmail.com** by default. Set your admin passwor
 | `MAX_UPLOAD_MB` | `2048` | Largest file you can upload |
 | `TIMEZONE` | `Asia/Kolkata` | Used for "today" and the daily chart |
 
-## Put it online
-GitHub Pages can't run it (it needs a server for logins and uploads). Any Node host with a persistent disk works:
+## Free hosting: Supabase + GitHub Pages (recommended)
+The same pages also run as a static site, with Supabase (free plan) handling logins, the database and file storage. The built site is in `../learning/` and is served at `https://<user>.github.io/<repo>/learning/` (admin: `.../learning/admin/`).
+
+1. Create a free project at supabase.com.
+2. **Authentication → Users → Add user**: `2465devendra@gmail.com`, your password, tick *Auto Confirm User*. (The password lives only in Supabase, never in this repo.)
+3. **Authentication → Sign In / Providers → Email**: turn off *Confirm email* so students can log in right after signing up (optional).
+4. **SQL Editor**: paste all of `supabase/schema.sql` and press *Run*. The last row should show the admin email. Running it again is safe.
+5. **Project Settings → API**: copy the Project URL and the anon / publishable key into `../learning/config.js` (both are public by design).
+6. Push to `main`; the Pages workflow publishes it.
+
+Only the owner email can ever use the admin panel: database row-level security checks it for every write, a sign-up with that email is refused, and storage uploads are admin-only. Free-plan files are limited to 50 MB each, so put long videos on YouTube (Unlisted) and add them as YouTube lessons.
+
+To rebuild `../learning/` after changing `public/` or `admin/`: `node static/build.js` (keeps your `config.js`).
+
+## Put it online (Node server)
+Any Node host with a persistent disk works:
 
 **Render** – New → Web Service → this repo, Root directory `learn`, Build `npm ci --omit=dev`, Start `npm start`, add a Disk mounted at `/var/data` and set `DATA_DIR=/var/data`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `NODE_ENV=production`.
 

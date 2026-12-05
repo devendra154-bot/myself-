@@ -7,6 +7,7 @@ const DI = (() => {
       init.body = JSON.stringify(opts.body);
     }
     if (opts.keepalive) init.keepalive = true;
+    if (window.DI_BACKEND) return window.DI_BACKEND.student(init.method, path, opts.body);
     const res = await fetch("/api" + path, init);
     let data = {};
     try { data = await res.json(); } catch { /* empty body */ }
@@ -35,13 +36,17 @@ const DI = (() => {
   }
   function fmtDate(sqlDate) {
     if (!sqlDate) return "—";
-    const d = new Date(String(sqlDate).replace(" ", "T") + "Z");
+    const raw = String(sqlDate);
+    // "2026-12-05 07:53:04" (Node server, UTC) or ISO with a zone (Supabase)
+    const d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(raw) ? raw : raw.replace(" ", "T") + "Z");
     return isNaN(d) ? sqlDate : d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   }
 
+  // Thumbnails: a full URL (Supabase storage) or a file name served by the Node server.
+  const thumbUrl = (t) => /^https?:\/\//.test(t) ? t : "/media/thumb/" + encodeURIComponent(t);
   const KIND_ICON = { video: "🎬", youtube: "▶️", text: "📄" };
   const thumb = (c, cls = "thumb") =>
-    `<div class="${cls}">${c.thumbnail ? `<img src="/media/thumb/${encodeURIComponent(c.thumbnail)}" alt="" loading="lazy">` : "💡"}</div>`;
+    `<div class="${cls}">${c.thumbnail ? `<img src="${esc(thumbUrl(c.thumbnail))}" alt="" loading="lazy">` : "💡"}</div>`;
   const bar = (pct) => `<div class="bar${pct >= 100 ? " ok" : ""}"><i style="width:${Math.min(100, Math.max(0, pct))}%"></i></div>`;
   const param = (k) => new URLSearchParams(location.search).get(k);
 
@@ -60,7 +65,7 @@ const DI = (() => {
 
   async function logout() {
     await api("/logout", { method: "POST" }).catch(() => {});
-    location.href = "/";
+    location.href = "index.html";
   }
 
   // Header + footer, same on every page.
@@ -68,20 +73,20 @@ const DI = (() => {
     const header = document.querySelector("header");
     const footer = document.querySelector("footer");
     const user = await me();
-    const site = await api("/site").catch(() => ({ adminUrl: "/admin/" }));
+    const site = await api("/site").catch(() => ({ adminUrl: "admin/" }));
     if (header) {
       header.innerHTML = `
         <nav class="container nav">
-          <a href="/" class="logo">Dev<span>Inventor</span></a>
+          <a href="index.html" class="logo">Dev<span>Inventor</span></a>
           <ul class="nav-links" id="navLinks">
-            <li><a href="/#courses" class="${active === "courses" ? "active" : ""}">Courses</a></li>
+            <li><a href="index.html#courses" class="${active === "courses" ? "active" : ""}">Courses</a></li>
             ${user ? `
-              <li><a href="/dashboard" class="${active === "dashboard" ? "active" : ""}">My Dashboard</a></li>
+              <li><a href="dashboard.html" class="${active === "dashboard" ? "active" : ""}">My Dashboard</a></li>
               <li class="hello">Hi, <b>${esc(user.name.split(" ")[0])}</b></li>
               <li><button class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button></li>`
             : `
-              <li><a href="/login" class="${active === "login" ? "active" : ""}">Log in</a></li>
-              <li><a href="/signup" class="btn btn-sm">Sign up free</a></li>`}
+              <li><a href="login.html" class="${active === "login" ? "active" : ""}">Log in</a></li>
+              <li><a href="signup.html" class="btn btn-sm">Sign up free</a></li>`}
           </ul>
           <button id="navToggle" aria-label="Menu">☰</button>
         </nav>`;
@@ -93,7 +98,7 @@ const DI = (() => {
       footer.innerHTML = `
         <div class="container">
           <span>© ${new Date().getFullYear()} Dev Inventor · Learn by building</span>
-          <span><a href="/">Courses</a> · <a href="${esc(site.adminUrl || "/admin/")}">Admin panel</a></span>
+          <span><a href="index.html">Courses</a> · <a href="${esc(site.adminUrl || "admin/")}">Admin panel</a></span>
         </div>`;
     }
     return user;
@@ -102,7 +107,7 @@ const DI = (() => {
   // Send people to log in, then bring them back here.
   function requireLogin(user) {
     if (user) return true;
-    location.href = "/login?next=" + encodeURIComponent(location.pathname + location.search);
+    location.href = "login.html?next=" + encodeURIComponent((location.pathname.split("/").pop() || "index.html") + location.search);
     return false;
   }
 

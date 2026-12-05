@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dev Inventor – Learn Embedded, IoT & Coding</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header></header>
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">🎓 Dev Inventor · Learning Platform</span>
+        <h1>Learn. Build.<br><span class="grad-text">Invent.</span></h1>
+        <p>Video courses on embedded systems, IoT and coding, with step-by-step lessons and ready-to-use source code. Sign up free and track your progress.</p>
+        <form class="hero-search" id="heroSearch" role="search">
+          <span aria-hidden="true">🔍</span>
+          <input id="heroQ" type="search" placeholder="Search a course… e.g. ESP32, Arduino, Python" aria-label="Search courses">
+          <button type="submit" aria-label="Search">→</button>
+        </form>
+        <div class="actions" id="heroActions">
+          <a href="#courses" class="btn">Explore courses →</a>
+          <a href="signup.html" class="btn btn-light">✉ Sign up free</a>
+        </div>
+        <div class="connect"><span><b>✓</b> Free to join</span><span><b>✓</b> Learn at your pace</span><span><b>✓</b> Source code included</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="orb" style="width:22px;height:22px;left:30%;top:-6px"></span>
+        <span class="orb" style="width:14px;height:14px;right:24%;top:120px;animation-delay:-2s"></span>
+        <div class="code-win">
+          <div class="dots"><i></i><i></i><i></i></div>
+<pre><span class="c">// Blink an LED with ESP32</span>
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">pinMode</span>(<span class="s">2</span>, OUTPUT);
+}
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="f">digitalWrite</span>(<span class="s">2</span>, HIGH);
+  <span class="f">delay</span>(<span class="s">500</span>);
+  <span class="f">digitalWrite</span>(<span class="s">2</span>, LOW);
+  <span class="f">delay</span>(<span class="s">500</span>);
+}</pre>
+        </div>
+        <div class="float f1">{ }</div>
+        <div class="float f2">&lt;/&gt;</div>
+        <div class="float f3">⚡</div>
+        <div class="books"><span>ARDUINO</span><span>ESP32</span><span>PYTHON</span><span>IoT</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet">
+    <section class="container">
+      <div class="grid grid-stats" id="siteStats">
+        <div class="stat"><div class="v" id="stCourses">–</div><div class="k">Courses</div><span class="ic">📚</span></div>
+        <div class="stat"><div class="v" id="stLessons">–</div><div class="k">Video lessons</div><span class="ic">🎬</span></div>
+        <div class="stat"><div class="v" id="stHours">–</div><div class="k">Of content</div><span class="ic">⏱</span></div>
+        <div class="stat"><div class="v">100%</div><div class="k">Free to sign up</div><span class="ic">🎓</span></div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="center-head"><span class="eyebrow">What you'll learn</span><h2>Technologies we teach</h2></div>
+      <div class="tech">
+        <div><b>🔌</b>Arduino</div><div><b>📶</b>ESP32</div><div><b>🍓</b>Raspberry Pi</div><div><b>🌐</b>IoT</div>
+        <div><b>🐍</b>Python</div><div><b>©️</b>C / C++</div><div><b>🟨</b>JavaScript</div><div><b>🧩</b>PCB Design</div>
+        <div><b>🤖</b>Robotics</div><div><b>📱</b>Apps</div>
+      </div>
+    </section>
+
+    <section class="section container" id="courses" style="padding-top:10px">
+      <div class="section-head">
+        <div><span class="eyebrow">Courses</span><h2>Explore our courses</h2></div>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search courses…" aria-label="Search courses">
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="courseGrid" class="grid grid-courses"><div class="spinner"></div></div>
+    </section>
+
+    <section class="container" style="padding-bottom:56px">
+      <div class="cta" id="cta">
+        <div><span class="eyebrow" style="background:rgba(255,255,255,.15);color:#fff">Let's build</span>
+          <h2 style="margin-top:8px">Have a project idea?</h2>
+          <p>Create a free account and start learning by building real projects today.</p></div>
+        <a class="btn" href="signup.html">Start learning free →</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer></footer>
+<script src="assets/supabase.js"></script>
+<script src="config.js"></script>
+<script src="assets/supabase-backend.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -2,8 +2,8 @@
   const user = await DI.layout("courses");
   if (user) {
     document.getElementById("heroActions").innerHTML =
-      `<a href="/dashboard" class="btn">📊 My dashboard</a><a href="#courses" class="btn btn-light">Browse courses</a>`;
-    document.getElementById("cta").querySelector(".btn").outerHTML = `<a class="btn" href="/dashboard">Continue learning →</a>`;
+      `<a href="dashboard.html" class="btn">📊 My dashboard</a><a href="#courses" class="btn btn-light">Browse courses</a>`;
+    document.getElementById("cta").querySelector(".btn").outerHTML = `<a class="btn" href="dashboard.html">Continue learning →</a>`;
   }
   const grid = document.getElementById("courseGrid");
   const search = document.getElementById("search");
@@ -38,7 +38,7 @@
     if (!courses.length) { grid.innerHTML = `<div class="empty">No courses yet. New courses are coming soon! 🚀</div>`; return; }
     if (!list.length) { grid.innerHTML = `<div class="empty">No courses match your search.</div>`; return; }
     grid.innerHTML = list.map((c) => `
-      <a class="course-card" href="/course?id=${c.id}">
+      <a class="course-card" href="course.html?id=${c.id}">
         ${DI.thumb(c)}
         <div class="body">
           <div class="meta">${c.category ? `<span class="pill brand">${DI.esc(c.category)}</span>` : ""}<span class="pill">${DI.esc(c.level)}</span></div>

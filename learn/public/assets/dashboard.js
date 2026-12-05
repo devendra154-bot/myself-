@@ -19,7 +19,7 @@
           <p class="muted small">${DI.esc(d.user.email)} · Member since ${DI.fmtDate(d.user.member_since)}</p>
         </div>
       </div>
-      ${d.continue ? `<a class="btn" href="/lesson?id=${d.continue.id}">▶ Continue: ${DI.esc(d.continue.title)}</a>` : `<a class="btn" href="/#courses">Browse courses</a>`}
+      ${d.continue ? `<a class="btn" href="lesson.html?id=${d.continue.id}">▶ Continue: ${DI.esc(d.continue.title)}</a>` : `<a class="btn" href="index.html#courses">Browse courses</a>`}
     </div>
 
     <div class="grid grid-stats">
@@ -38,7 +38,7 @@
             <div class="my-course">
               ${DI.thumb(c)}
               <div>
-                <h3><a href="/course?id=${c.id}" style="color:var(--text)">${DI.esc(c.title)}</a></h3>
+                <h3><a href="course.html?id=${c.id}" style="color:var(--text)">${DI.esc(c.title)}</a></h3>
                 <div class="meta" style="margin:4px 0 8px">
                   <span>✅ ${c.completed_count}/${c.lesson_count} lessons</span>
                   <span>⏱ ${DI.fmtTime(c.time_spent)} spent</span>
@@ -49,9 +49,9 @@
               </div>
               <div>${c.progress >= 100 && c.lesson_count
                 ? `<span class="pill ok">🎉 Completed</span>`
-                : c.next_lesson ? `<a class="btn btn-sm" href="/lesson?id=${c.next_lesson.id}">${c.completed_count ? "Continue" : "Start"}</a>` : ""}</div>
+                : c.next_lesson ? `<a class="btn btn-sm" href="lesson.html?id=${c.next_lesson.id}">${c.completed_count ? "Continue" : "Start"}</a>` : ""}</div>
             </div>`).join("")
-          : `<div class="empty">You haven't started any course yet.<br><a class="btn" style="margin-top:14px" href="/#courses">Find a course</a></div>`}
+          : `<div class="empty">You haven't started any course yet.<br><a class="btn" style="margin-top:14px" href="index.html#courses">Find a course</a></div>`}
         </div>
       </section>
       <aside>

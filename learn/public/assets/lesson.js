@@ -5,7 +5,7 @@
   const id = Number(DI.param("id"));
   let d;
   try { d = await DI.api("/lessons/" + id); }
-  catch (e) { el.innerHTML = `<div class="empty" style="margin:40px 0">${DI.esc(e.message)}<br><a href="/">Back to courses</a></div>`; return; }
+  catch (e) { el.innerHTML = `<div class="empty" style="margin:40px 0">${DI.esc(e.message)}<br><a href="index.html">Back to courses</a></div>`; return; }
   const L = d.lesson;
   document.title = `${L.title} – Dev Inventor`;
 
@@ -24,15 +24,15 @@
   el.innerHTML = `
     <div class="lesson-layout">
       <div>
-        <a href="/course?id=${d.course.id}" class="small">← ${DI.esc(d.course.title)}</a>
+        <a href="course.html?id=${d.course.id}" class="small">← ${DI.esc(d.course.title)}</a>
         ${player ? `<div style="margin-top:12px">${player}</div>` : ""}
         <h1 class="lesson-title">${DI.KIND_ICON[L.kind] || ""} ${DI.esc(L.title)}</h1>
         <div class="lesson-bar">
           <span class="muted small" id="timeInfo">⏱ You've spent ${DI.fmtTime(d.progress.time_spent)} on this lesson</span>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            ${d.prev_id ? `<a class="btn btn-ghost btn-sm" href="/lesson?id=${d.prev_id}">← Previous</a>` : ""}
+            ${d.prev_id ? `<a class="btn btn-ghost btn-sm" href="lesson.html?id=${d.prev_id}">← Previous</a>` : ""}
             <button class="btn btn-sm ${d.progress.completed ? "btn-ghost" : "btn-ok"}" id="completeBtn"></button>
-            ${d.next_id ? `<a class="btn btn-sm" href="/lesson?id=${d.next_id}">Next →</a>` : ""}
+            ${d.next_id ? `<a class="btn btn-sm" href="lesson.html?id=${d.next_id}">Next →</a>` : ""}
           </div>
         </div>
         ${L.content ? `<section class="block card"><h2>📝 Notes</h2><div class="prewrap">${linkify(L.content)}</div></section>` : ""}
@@ -48,7 +48,7 @@
         <div id="pctBar">${DI.bar(d.course_progress)}</div>
         <ol class="lesson-list" style="margin-top:14px">
           ${d.outline.map((o, i) => `
-            <li><a href="/lesson?id=${o.id}" data-oid="${o.id}" class="${o.completed ? "done" : ""} ${o.id === L.id ? "current" : ""}">
+            <li><a href="lesson.html?id=${o.id}" data-oid="${o.id}" class="${o.completed ? "done" : ""} ${o.id === L.id ? "current" : ""}">
               <span class="num">${o.completed ? "✓" : i + 1}</span><span class="t small">${DI.esc(o.title)}</span></a></li>`).join("")}
         </ol>
       </aside>

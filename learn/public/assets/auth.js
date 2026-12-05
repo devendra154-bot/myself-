@@ -1,7 +1,7 @@
 (async () => {
   const user = await DI.layout("login");
   const next = DI.param("next");
-  const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+  const safeNext = next && /^[a-z0-9_-]+\.html(\?[\w=&%.-]*)?$/i.test(next) ? next : "dashboard.html";
   if (user) { location.replace(safeNext); return; }
   const form = document.getElementById("authForm");
   const signup = form.dataset.mode === "signup";

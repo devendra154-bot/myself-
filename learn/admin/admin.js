@@ -14,16 +14,23 @@
   }
   function fmtDate(v, withTime) {
     if (!v) return "—";
-    const d = new Date(String(v).replace(" ", "T") + "Z");
+    const raw = String(v);
+    const d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(raw) ? raw : raw.replace(" ", "T") + "Z");
     if (isNaN(d)) return v;
     return withTime ? d.toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
       : d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   }
   const fmtSize = (b) => b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+  // Thumbnails: a full URL (Supabase storage) or a file name served by the Node server.
+  const thumbUrl = (t) => /^https?:\/\//.test(t) ? t : "/media/thumb/" + encodeURIComponent(t);
   const bar = (p) => `<div class="bar${p >= 100 ? " ok" : ""}"><i style="width:${Math.min(100, p)}%"></i></div>`;
   const KIND = { video: "🎬 Uploaded video", youtube: "▶️ YouTube", text: "📄 Text / code" };
 
   async function api(path, opts = {}) {
+    if (window.DI_BACKEND) {
+      try { return await window.DI_BACKEND.admin(opts.method || "GET", path, opts.json); }
+      catch (e) { if (e.status === 401 && path !== "/login") { admin = null; render(); } throw e; }
+    }
     const init = { method: opts.method || "GET", credentials: "same-origin", headers: {} };
     if (opts.json !== undefined) { init.headers["Content-Type"] = "application/json"; init.body = JSON.stringify(opts.json); }
     const res = await fetch(`${API}${path}`, init);
@@ -36,6 +43,7 @@
 
   // Multipart upload with a progress callback (for big videos).
   function upload(method, path, formData, onProgress) {
+    if (window.DI_BACKEND) return window.DI_BACKEND.admin(method, path, formData, onProgress);
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       xhr.open(method, `${API}${path}`);
@@ -162,7 +170,7 @@
         <thead><tr><th></th><th>Course</th><th>Category</th><th>Lessons</th><th>Students</th><th>Status</th><th>Updated</th><th></th></tr></thead>
         <tbody>${courses.map((x) => `
           <tr>
-            <td>${x.thumbnail ? `<img class="thumb-sm" src="/media/thumb/${encodeURIComponent(x.thumbnail)}" alt="">` : `<div class="thumb-sm">💡</div>`}</td>
+            <td>${x.thumbnail ? `<img class="thumb-sm" src="${esc(thumbUrl(x.thumbnail))}" alt="">` : `<div class="thumb-sm">💡</div>`}</td>
             <td><a href="#/courses/${x.id}"><b>${esc(x.title)}</b></a><div class="small muted">${esc(x.level)}</div></td>
             <td>${esc(x.category) || "—"}</td>
             <td>${x.lesson_count}</td>
@@ -186,13 +194,13 @@
           <div><label>Level</label><select name="level">${["Beginner", "Intermediate", "Advanced"].map((l) => `<option ${x.level === l ? "selected" : ""}>${l}</option>`).join("")}</select></div>
         </div>
         <label>Thumbnail image <span class="muted small">(JPG/PNG/WebP, 16:9 looks best)</span></label>
-        ${x.thumbnail ? `<div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><img class="thumb-sm" style="width:120px;height:68px" src="/media/thumb/${encodeURIComponent(x.thumbnail)}" alt="">
+        ${x.thumbnail ? `<div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><img class="thumb-sm" style="width:120px;height:68px" src="${esc(thumbUrl(x.thumbnail))}" alt="">
           <label class="check" style="margin:0"><input type="checkbox" name="remove_thumbnail" value="1"> Remove</label></div>` : ""}
         <input type="file" name="thumbnail" accept="image/jpeg,image/png,image/webp,image/gif">
         <label class="check"><input type="checkbox" name="published" value="1" ${x.published ? "checked" : ""}> Published (visible to students)</label>
         <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
           <button class="btn" type="submit">${course ? "Save changes" : "Create course"}</button>
-          ${course ? `<a class="btn btn-ghost" href="${esc(studentUrl.replace(/\/$/, ""))}/course?id=${course.id}" target="_blank" rel="noopener">👁 View as student</a>` : ""}
+          ${course ? `<a class="btn btn-ghost" href="${esc(studentUrl.replace(/\/?$/, "/"))}course.html?id=${course.id}" target="_blank" rel="noopener">👁 View as student</a>` : ""}
         </div>
         <div id="courseMsg"></div>
       </form>`;
@@ -480,7 +488,7 @@
       if (parts[0] === "courses" && parts[1] === "new") await newCourseView();
       else if (parts[0] === "courses" && parts[1]) await courseView(Number(parts[1]));
       else if (parts[0] === "courses") await coursesView();
-      else if (parts[0] === "students" && parts[1]) await studentView(Number(parts[1]));
+      else if (parts[0] === "students" && parts[1]) await studentView(decodeURIComponent(parts[1]));
       else if (parts[0] === "students") await studentsView();
       else if (parts[0] === "settings") settingsView();
       else await homeView();
