@@ -10,6 +10,7 @@
   document.title = `${L.title} – Dev Inventor`;
 
   const ytId = (url) => (String(url || "").match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/) || [])[1];
+  const driveId = (url) => (String(url || "").match(/drive\.google\.com\/(?:file\/d\/|open\?(?:.*&)?id=|uc\?(?:.*&)?id=)([A-Za-z0-9_-]{20,})/) || [])[1];
   const linkify = (text) => DI.esc(text).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
   const fmtSize = (b) => b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
 
@@ -19,6 +20,9 @@
   } else if (L.kind === "youtube" && ytId(L.video_url)) {
     player = `<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(L.video_url)}?rel=0" title="${DI.esc(L.title)}"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+  } else if (L.kind === "youtube" && driveId(L.video_url)) {
+    player = `<div class="player"><iframe src="https://drive.google.com/file/d/${driveId(L.video_url)}/preview" title="${DI.esc(L.title)}"
+      allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`;
   }
 
   el.innerHTML = `

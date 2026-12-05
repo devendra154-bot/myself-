@@ -192,7 +192,7 @@
   // ---------------- admin panel ----------------
   function checkSize(file) {
     if (file && file.size > FREE_LIMIT_MB * 1024 * 1024)
-      fail(`"${file.name}" is ${(file.size / 1048576).toFixed(0)} MB. The free plan allows ${FREE_LIMIT_MB} MB per file – upload big videos to YouTube (Unlisted) and use a YouTube lesson.`);
+      fail(`"${file.name}" is ${(file.size / 1048576).toFixed(0)} MB. The free plan allows ${FREE_LIMIT_MB} MB per file – upload big videos to YouTube (Unlisted) or Google Drive and add it as a "YouTube / Google Drive" lesson.`);
   }
   const ext = (name) => (String(name).match(/\.[a-z0-9]{1,8}$/i) || [""])[0].toLowerCase();
   const rand = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -229,13 +229,14 @@
       published: ["1", "true", "on"].includes(String(field(fd, "published"))),
     };
   }
-  const ytOk = (u) => /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.test(String(u || ""));
+  const driveOk = (u) => /drive\.google\.com\/(?:file\/d\/|open\?(?:.*&)?id=|uc\?(?:.*&)?id=)([A-Za-z0-9_-]{20,})/.test(String(u || ""));
+  const ytOk = (u) => driveOk(u) || /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.test(String(u || ""));
   function readLesson(fd) {
     const title = String(field(fd, "title") || "").trim();
     if (!title) fail("Lesson title is required.");
     const kind = ["video", "youtube", "text"].includes(field(fd, "kind")) ? field(fd, "kind") : "video";
     const video_url = String(field(fd, "video_url") || "").trim();
-    if (kind === "youtube" && !ytOk(video_url)) fail("Please paste a valid YouTube link.");
+    if (kind === "youtube" && !ytOk(video_url)) fail("Please paste a valid YouTube or Google Drive video link.");
     return {
       title: title.slice(0, 200), kind, video_url: kind === "youtube" ? video_url : null,
       content: String(field(fd, "content") || ""), code: String(field(fd, "code") || ""),

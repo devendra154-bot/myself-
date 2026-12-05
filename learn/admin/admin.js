@@ -24,7 +24,7 @@
   // Thumbnails: a full URL (Supabase storage) or a file name served by the Node server.
   const thumbUrl = (t) => /^https?:\/\//.test(t) ? t : "/media/thumb/" + encodeURIComponent(t);
   const bar = (p) => `<div class="bar${p >= 100 ? " ok" : ""}"><i style="width:${Math.min(100, p)}%"></i></div>`;
-  const KIND = { video: "🎬 Uploaded video", youtube: "▶️ YouTube", text: "📄 Text / code" };
+  const KIND = { video: "🎬 Uploaded video", youtube: "▶️ YouTube / Google Drive", text: "📄 Text / code" };
 
   async function api(path, opts = {}) {
     if (window.DI_BACKEND) {
@@ -321,7 +321,8 @@
           <input type="file" name="video" accept="video/mp4,video/webm,video/quicktime,video/x-m4v,video/x-matroska,video/ogg,.mkv,.mov,.m4v">
           <p class="small muted">MP4 (H.264) plays on every phone and browser.</p>
         </div>
-        <div data-for="youtube"><label>YouTube link *</label><input name="video_url" value="${esc(l.video_url)}" placeholder="https://www.youtube.com/watch?v=…"></div>
+        <div data-for="youtube"><label>YouTube or Google Drive video link *</label><input name="video_url" value="${esc(l.video_url)}" placeholder="https://www.youtube.com/watch?v=…  or  https://drive.google.com/file/d/…/view">
+          <p class="small muted">YouTube: upload as <b>Unlisted</b>. Google Drive: Share → General access → <b>Anyone with the link</b>, then Copy link.</p></div>
         <div class="row">
           <div><label>Duration (minutes)</label><input name="duration_min" type="number" min="0" step="any" value="${l.duration_sec ? +(l.duration_sec / 60).toFixed(1) : ""}" placeholder="auto for uploaded videos"></div>
           <div><label>Code language</label><input name="code_lang" value="${esc(l.code_lang)}" placeholder="e.g. C++, Python, Arduino"></div>

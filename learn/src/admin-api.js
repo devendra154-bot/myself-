@@ -231,7 +231,7 @@ function adminApi({ db, auth, config }) {
     if (!title) throw new Error("Lesson title is required.");
     const kind = ["video", "youtube", "text"].includes(body.kind) ? body.kind : "video";
     const videoUrl = String(body.video_url || "").trim();
-    if (kind === "youtube" && !youtubeId(videoUrl)) throw new Error("Please paste a valid YouTube link.");
+    if (kind === "youtube" && !youtubeId(videoUrl) && !driveId(videoUrl)) throw new Error("Please paste a valid YouTube or Google Drive video link.");
     return {
       title: title.slice(0, 200),
       kind,
@@ -349,4 +349,9 @@ function youtubeId(url) {
   return m ? m[1] : null;
 }
 
-module.exports = { adminApi, youtubeId };
+function driveId(url) {
+  const m = String(url || "").match(/drive\.google\.com\/(?:file\/d\/|open\?(?:.*&)?id=|uc\?(?:.*&)?id=)([A-Za-z0-9_-]{20,})/);
+  return m ? m[1] : null;
+}
+
+module.exports = { adminApi, youtubeId, driveId };

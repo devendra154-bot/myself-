@@ -335,3 +335,14 @@ test("only the one owner email can ever use the admin panel", async (t) => {
   assert.equal(ok.status, 200);
   assert.equal((await c.get("/admin/api/admin/stats")).status, 200);
 });
+
+test("Google Drive and YouTube video links are recognised", () => {
+  const { youtubeId, driveId } = require("../src/admin-api");
+  const id = "1AbCdEfGhIjKlMnOpQrStUvWxYz012345";
+  assert.equal(driveId(`https://drive.google.com/file/d/${id}/view?usp=sharing`), id);
+  assert.equal(driveId(`https://drive.google.com/open?id=${id}`), id);
+  assert.equal(driveId(`https://drive.google.com/uc?export=download&id=${id}`), id);
+  assert.equal(driveId("https://drive.google.com/drive/folders/"), null);
+  assert.equal(driveId("https://example.com/file/d/" + id), null);
+  assert.equal(youtubeId("https://youtu.be/dQw4w9WgXcQ"), "dQw4w9WgXcQ");
+});
