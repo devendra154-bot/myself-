@@ -72,3 +72,31 @@ services:
         sync: false
       - key: WHATSAPP_MODEL
         value: claude-sonnet-5-5
+
+  # Dev Inventor learning platform (student website + admin panel at /admin/)
+  - type: web
+    name: devinventor-learn
+    runtime: node
+    rootDir: learn
+    plan: starter
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: learn-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: TIMEZONE
+        value: Asia/Kolkata
+      - key: MAX_UPLOAD_MB
+        value: "2048"
+      # Your admin password: type it in the Render dashboard when asked (never commit it)
+      - key: ADMIN_PASSWORD
+        sync: false
