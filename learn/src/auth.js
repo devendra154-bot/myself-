@@ -30,7 +30,7 @@ function parseCookies(header) {
   return out;
 }
 
-function makeAuth(db, { secureCookies }) {
+function makeAuth(db, { secureCookies, adminEmail }) {
   const insertSession = db.prepare("INSERT INTO sessions (token, user_id, kind, expires_at) VALUES (?, ?, ?, ?)");
   const findSession = db.prepare(`
     SELECT u.id, u.name, u.email, u.role, u.created_at, u.last_login, s.expires_at
@@ -71,7 +71,8 @@ function makeAuth(db, { secureCookies }) {
     const row = findSession.get(token, kind);
     if (!row) return null;
     if (row.expires_at < Date.now()) { deleteSession.run(token); return null; }
-    if (kind === "admin" && row.role !== "admin") return null;
+    // Admin pages only ever accept the one owner email.
+    if (kind === "admin" && (row.role !== "admin" || String(row.email).toLowerCase() !== adminEmail)) return null;
     delete row.expires_at;
     return row;
   }

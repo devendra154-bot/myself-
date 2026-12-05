@@ -299,3 +299,39 @@ test("first run without ADMIN_PASSWORD writes a random password file", () => {
   db.close();
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("only the one owner email can ever use the admin panel", async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "di-test4-"));
+  const { openDb } = require("../src/db");
+  const { hashPassword } = require("../src/auth");
+  // Someone registered the owner's email as a student before the owner set up the site,
+  // and another account was given the admin role directly in the database.
+  const pre = openDb(dir);
+  pre.prepare("INSERT INTO users (name, email, password_hash, role) VALUES ('Attacker', '2464devendra@gmail.com', ?, 'student')").run(hashPassword("attackerpw"));
+  pre.prepare("INSERT INTO users (name, email, password_hash, role) VALUES ('Other', 'other@x.com', ?, 'admin')").run(hashPassword("otherpw1"));
+  pre.close();
+
+  const config = loadConfig({ DATA_DIR: dir, ADMIN_PASSWORD: "ownerpass99" });
+  assert.equal(config.adminEmail, "2464devendra@gmail.com");
+  const { student, db } = createApps(config, { log: () => {} });
+  const { server, base } = await listen(student);
+  t.after(() => { server.close(); db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+
+  const c = client(base);
+  // the old attacker password no longer works, the owner's does
+  assert.equal((await c.post("/admin/api/admin/login", { email: "2464devendra@gmail.com", password: "attackerpw" })).status, 401);
+  assert.equal((await c.post("/api/login", { email: "2464devendra@gmail.com", password: "attackerpw" })).status, 401);
+  // the other "admin" was demoted and cannot log in to the panel
+  assert.equal(db.prepare("SELECT role FROM users WHERE email = 'other@x.com'").get().role, "student");
+  assert.equal((await c.post("/admin/api/admin/login", { email: "other@x.com", password: "otherpw1" })).status, 401);
+  // nobody can sign up with the owner email
+  const su = await c.post("/api/signup", { name: "Fake Owner", email: "2464Devendra@gmail.com", password: "123456" });
+  assert.equal(su.status, 409);
+  // even an admin-role account with a different email is refused by every admin page
+  db.prepare("UPDATE users SET role = 'admin' WHERE email = 'other@x.com'").run();
+  assert.equal((await c.post("/admin/api/admin/login", { email: "other@x.com", password: "otherpw1" })).status, 401);
+  // the owner logs in fine
+  const ok = await c.post("/admin/api/admin/login", { email: "2464devendra@gmail.com", password: "ownerpass99" });
+  assert.equal(ok.status, 200);
+  assert.equal((await c.get("/admin/api/admin/stats")).status, 200);
+});

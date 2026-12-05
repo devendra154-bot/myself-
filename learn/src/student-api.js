@@ -93,6 +93,7 @@ function studentApi({ db, auth, config }) {
     if (name.length < 2 || name.length > 80) return res.status(400).json({ error: "Please enter your full name." });
     if (!EMAIL_RE.test(email) || email.length > 160) return res.status(400).json({ error: "Please enter a valid email address." });
     if (password.length < 6 || password.length > 200) return res.status(400).json({ error: "Password must be at least 6 characters." });
+    if (email === config.adminEmail) return res.status(409).json({ error: "This email is reserved. Please use a different email." });
     if (q.userByEmail.get(email)) return res.status(409).json({ error: "An account with this email already exists. Please log in." });
     const info = q.insertUser.run(name, email, hashPassword(password));
     const id = Number(info.lastInsertRowid);

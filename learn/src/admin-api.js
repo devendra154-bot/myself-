@@ -127,7 +127,7 @@ function adminApi({ db, auth, config }) {
     const email = String((req.body && req.body.email) || "").trim().toLowerCase();
     const password = String((req.body && req.body.password) || "");
     const user = q.userByEmail.get(email);
-    if (!user || user.role !== "admin" || !verifyPassword(password, user.password_hash)) {
+    if (email !== config.adminEmail || !user || user.role !== "admin" || !verifyPassword(password, user.password_hash)) {
       return res.status(401).json({ error: "Wrong admin email or password." });
     }
     q.touchLogin.run(user.id);

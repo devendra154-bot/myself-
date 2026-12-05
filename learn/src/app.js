@@ -9,6 +9,8 @@ const { studentApi } = require("./student-api");
 const { adminApi } = require("./admin-api");
 
 const ROOT = path.join(__dirname, "..");
+// The ONE email that can use the admin panel. No other account can ever be admin.
+const OWNER_EMAIL = "2464devendra@gmail.com";
 
 function loadConfig(env = process.env) {
   const dataDir = path.resolve(env.DATA_DIR || path.join(ROOT, "data"));
@@ -20,7 +22,7 @@ function loadConfig(env = process.env) {
     maxUploadMb: Number(env.MAX_UPLOAD_MB) || 2048,
     timeZone: env.TIMEZONE || "Asia/Kolkata",
     secureCookies: env.SECURE_COOKIES === "1" || env.NODE_ENV === "production",
-    adminEmail: env.ADMIN_EMAIL || "",
+    adminEmail: (env.ADMIN_EMAIL || OWNER_EMAIL).trim().toLowerCase(),
     adminPassword: env.ADMIN_PASSWORD || "",
     adminName: env.ADMIN_NAME || "Dev Inventor Admin",
     // Links between the two websites. Defaults work when both run on one server.
@@ -32,28 +34,39 @@ function loadConfig(env = process.env) {
 // Make sure there is an admin account. Uses ADMIN_EMAIL / ADMIN_PASSWORD, or creates
 // a random password the first time and saves it in data/admin-login.txt.
 function ensureAdmin(db, config, log = console.log) {
-  const email = (config.adminEmail || "2464devendra@gmail.com").trim().toLowerCase();
+  const email = config.adminEmail;
+  // Nobody except the owner email may keep the admin role.
+  const demoted = db.prepare("UPDATE users SET role = 'student' WHERE role = 'admin' AND email != ?").run(email);
+  if (demoted.changes) {
+    db.prepare("DELETE FROM sessions WHERE kind = 'admin' AND user_id NOT IN (SELECT id FROM users WHERE email = ?)").run(email);
+    log(`[admin] removed admin rights from ${demoted.changes} other account(s)`);
+  }
+  const savePassword = (password) => {
+    const file = path.join(config.dataDir, "admin-login.txt");
+    fs.writeFileSync(file, `Dev Inventor admin login\nEmail: ${email}\nPassword: ${password}\n`, { mode: 0o600 });
+    log(`[admin] admin password for ${email} saved in ${file}`);
+  };
   const existing = db.prepare("SELECT * FROM users WHERE email = ?").get(email);
   if (existing) {
-    if (existing.role !== "admin") db.prepare("UPDATE users SET role = 'admin' WHERE id = ?").run(existing.id);
-    if (config.adminPassword && process.env.ADMIN_RESET_PASSWORD === "1") {
+    if (existing.role !== "admin") {
+      // Someone registered the owner email as a student (emails aren't verified). Take it back:
+      // make it admin with the owner's password, and log out whoever was using it.
+      const password = config.adminPassword || crypto.randomBytes(9).toString("base64url");
+      db.prepare("UPDATE users SET role = 'admin', password_hash = ? WHERE id = ?").run(hashPassword(password), existing.id);
+      db.prepare("DELETE FROM sessions WHERE user_id = ?").run(existing.id);
+      log(`[admin] ${email} reclaimed as the admin account`);
+      if (!config.adminPassword) savePassword(password);
+    } else if (config.adminPassword && process.env.ADMIN_RESET_PASSWORD === "1") {
       db.prepare("UPDATE users SET password_hash = ? WHERE id = ?").run(hashPassword(config.adminPassword), existing.id);
       log(`[admin] password reset for ${email}`);
     }
     return;
   }
-  const anyAdmin = db.prepare("SELECT email FROM users WHERE role = 'admin' LIMIT 1").get();
-  if (anyAdmin && !config.adminEmail) return;
   const password = config.adminPassword || crypto.randomBytes(9).toString("base64url");
   db.prepare("INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'admin')")
     .run(config.adminName, email, hashPassword(password));
-  if (!config.adminPassword) {
-    const file = path.join(config.dataDir, "admin-login.txt");
-    fs.writeFileSync(file, `Dev Inventor admin login\nEmail: ${email}\nPassword: ${password}\n`, { mode: 0o600 });
-    log(`[admin] created admin account ${email} — password saved in ${file}`);
-  } else {
-    log(`[admin] created admin account ${email}`);
-  }
+  log(`[admin] created admin account ${email}`);
+  if (!config.adminPassword) savePassword(password);
 }
 
 function securityHeaders(req, res, next) {
@@ -78,7 +91,7 @@ function sameOriginOnly(req, res, next) {
 function createApps(config = loadConfig(), { log = console.log } = {}) {
   const db = openDb(config.dataDir);
   ensureAdmin(db, config, log);
-  const auth = makeAuth(db, { secureCookies: config.secureCookies });
+  const auth = makeAuth(db, { secureCookies: config.secureCookies, adminEmail: config.adminEmail });
   const ctx = { db, auth, config };
 
   const videoDir = path.join(config.uploadDir, "videos");
@@ -167,4 +180,4 @@ function createApps(config = loadConfig(), { log = console.log } = {}) {
   return { student, admin, db, config };
 }
 
-module.exports = { createApps, loadConfig, ensureAdmin };
+module.exports = { createApps, loadConfig, ensureAdmin, OWNER_EMAIL };

@@ -395,7 +395,7 @@ function getVideo(id) {
 
 // ---------------- "server" logic ----------------
 const me = () => db.users.find((u) => u.id === db.session.student) || null;
-const adminUser = () => { const u = db.users.find((x) => x.id === db.session.admin); return u && u.role === "admin" ? u : null; };
+const adminUser = () => { const u = db.users.find((x) => x.id === db.session.admin); return u && u.role === "admin" && u.email === ADMIN_EMAIL ? u : null; };
 const courseLessons = (cid) => db.lessons.filter((l) => l.course === cid).sort((a, b) => a.pos - b.pos);
 const prog = (uid, lid) => db.progress[`${uid}-${lid}`];
 function courseStats(uid, cid) {
@@ -598,6 +598,7 @@ function authPage(mode) {
       if (name.length < 2) return err("Please enter your full name.");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err("Please enter a valid email address.");
       if (pw.length < 6) return err("Password must be at least 6 characters.");
+      if (email === ADMIN_EMAIL) return err("This email is reserved. Please use a different email.");
       if (db.users.some((u) => u.email === email)) return err("An account with this email already exists. Please log in.");
       user = { id: db.nextId++, name, email, pw, role: "student", created: now(), last_login: now() };
       db.users.push(user);
@@ -770,7 +771,8 @@ function adminLogin() {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
     const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Checking…";
-    const u = db.users.find((x) => x.role === "admin" && x.email === String(f.email).trim().toLowerCase());
+    const em = String(f.email).trim().toLowerCase();
+    const u = em === ADMIN_EMAIL ? db.users.find((x) => x.role === "admin" && x.email === em) : null;
     const ok = u && await checkPassword(String(f.password || ""), u.pwHash);
     btn.disabled = false; btn.textContent = "Log in";
     if (!ok) { $("#msg").innerHTML = `<div class="msg error">Wrong admin email or password.</div>`; return; }
