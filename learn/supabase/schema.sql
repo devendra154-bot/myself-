@@ -257,6 +257,16 @@ grant execute on function public.course_outline(bigint), public.course_stats() t
 grant execute on function public.heartbeat(bigint, int, int), public.open_lesson(bigint), public.set_complete(bigint, boolean), public.touch_login() to authenticated;
 revoke execute on function public.heartbeat(bigint, int, int), public.open_lesson(bigint), public.set_complete(bigint, boolean), public.touch_login() from anon;
 
+-- ---------- table access (new Supabase projects grant nothing by default; row level security above still decides which rows) ----------
+grant usage on schema public to anon, authenticated;
+grant select on public.courses, public.lessons, public.lesson_files to anon;
+grant select, insert, update, delete on public.courses, public.lessons, public.lesson_files to authenticated;
+grant select, insert on public.enrollments to authenticated;
+grant select, update (name) on public.profiles to authenticated;
+grant select on public.admins, public.lesson_progress, public.activity to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function public.owner_email(), public.is_admin() to anon, authenticated;
+
 -- ---------- storage (thumbnails public, videos and files for logged-in students) ----------
 insert into storage.buckets (id, name, public) values ('thumbs', 'thumbs', true) on conflict (id) do update set public = true;
 insert into storage.buckets (id, name, public) values ('videos', 'videos', false) on conflict (id) do update set public = false;
