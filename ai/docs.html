@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docs & API | DevInventor AI telecalling</title>
+<meta name="description" content="Send leads to DevInventor with one request and receive every call's outcome by webhook.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='36' fill='none' stroke='%237a50dc' stroke-width='14'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div id="site-nav"></div>
+<main>
+<section class="page-hero" style="padding-bottom:20px">
+  <div class="grid-bg"></div>
+  <div class="container" style="position:relative">
+    <p class="eyebrow center reveal"><span class="mono">{}</span> Docs</p>
+    <h1 class="reveal">Build on <span class="grad">DevInventor.</span></h1>
+    <p class="sub reveal">Send leads in with one request. Get every call's outcome back by webhook.</p>
+  </div>
+</section>
+
+<div class="container docs">
+  <nav class="toc" id="toc">
+    <b>Get started</b>
+    <a href="#quickstart">Quickstart</a>
+    <a href="#employees">AI employees</a>
+    <b>API</b>
+    <a href="#lead-intake">Lead intake</a>
+    <a href="#webhook">Outcome webhook</a>
+    <a href="#outcomes">Outcomes</a>
+    <a href="#inbound">Inbound calls</a>
+    <b>Integrations</b>
+    <a href="#meta">Meta Lead Ads</a>
+    <a href="#sheets">Google Sheets</a>
+    <a href="#forms">Website forms</a>
+    <b>Rules</b>
+    <a href="#compliance">Compliance</a>
+  </nav>
+
+  <article class="doc">
+    <h2 id="quickstart">Quickstart</h2>
+    <ol>
+      <li><b>Create an AI employee.</b> In the dashboard click <b>New employee</b>, describe the job in one line and click <b>Write it for me</b>. Check the script, add your real prices and facts, pick a voice and a plan, then save.</li>
+      <li><b>Make a test call.</b> Click <b>Test call</b> and enter your own number. Your phone rings within seconds.</li>
+      <li><b>Connect leads.</b> Open <b>Connect leads</b> to copy your lead-intake URL and secret.</li>
+      <li><b>Get outcomes.</b> Add a webhook URL to receive a summary of every call.</li>
+    </ol>
+
+    <h2 id="employees">AI employees</h2>
+    <p>An AI employee is one script, voice, language and plan. Each has a <b>slug</b> (used in URLs) and a <b>lead secret</b>. You can run several, for example one for new leads and one for payment reminders.</p>
+    <table class="tbl">
+      <tr><th>Setting</th><th>What it does</th></tr>
+      <tr><td>language</td><td>hi, te, ta, kn, ml, mr or en. She also understands mixed English.</td></tr>
+      <tr><td>voice</td><td>Priya, Kavya, Shubh or Rahul. <a class="link" href="voices.html">Hear them</a>.</td></tr>
+      <tr><td>plan</td><td>basic (₹4.5/min), standard (₹6/min) or premium (₹8/min).</td></tr>
+      <tr><td>webhook</td><td>Optional per-employee outcome URL; overrides the account default.</td></tr>
+    </table>
+
+    <h2 id="lead-intake"><span class="method">POST</span>Lead intake</h2>
+    <p>Send a lead and it is called within seconds. Outside calling hours it is queued and called when the next window opens.</p>
+<pre class="code"><code>POST https://&lt;your-server&gt;/lead-intake/{slug}
+X-DevInventor-Lead-Secret: &lt;secret from the dashboard&gt;
+Content-Type: application/json
+
+{
+  "phone": "+919876543210",
+  "name": "Rahul",
+  "project": "Sector 150",
+  "budget": "90 lakh"
+}</code></pre>
+    <table class="tbl">
+      <tr><th>Field</th><th>Description</th></tr>
+      <tr><td>phone</td><td><b>Required.</b> With country code, e.g. +919876543210.</td></tr>
+      <tr><td>name</td><td>Optional. Used in the greeting.</td></tr>
+      <tr><td>any other field</td><td>Passed to the AI as lead details she can refer to (project, product, due date…).</td></tr>
+    </table>
+    <h3>Responses</h3>
+<pre class="code"><code>202 {"callId": "call_…", "status": "dialing"}
+202 {"queued": true, "campaignId": "cmp_…", "message": "Outside calling hours; will call in the next window"}
+400 {"error": "phone is required"}
+403 {"error": "Unknown agent or wrong secret"}</code></pre>
+    <h3>curl</h3>
+<pre class="code"><code>curl -X POST https://&lt;your-server&gt;/lead-intake/&lt;slug&gt; \
+  -H "X-DevInventor-Lead-Secret: &lt;secret&gt;" \
+  -H "Content-Type: application/json" \
+  -d '{"phone":"+919876543210","name":"Rahul"}'</code></pre>
+    <div class="callout">Keep the secret on your server or in Pabbly/Zapier. Don't put it in website JavaScript where visitors can read it.</div>
+
+    <h2 id="webhook">Outcome webhook</h2>
+    <p>After every call we write a summary and an outcome, then <code>POST</code> this JSON to your webhook. Point it at your CRM, Google Sheets, Pabbly or Zapier.</p>
+<pre class="code"><code>{
+  "event": "call.completed",
+  "call": {
+    "id": "call_…",
+    "direction": "outbound",
+    "phone": "+9198…",
+    "name": "Rahul",
+    "outcome": "booked",
+    "summary": "Wants a 2BHK in Sector 150 to live in, ~₹90L. Site visit Sat 11 AM.",
+    "fields": { "budget": "90 lakh", "purpose": "To live in" },
+    "booking": { "when": "…", "what": "Site visit" },
+    "callbackAt": null,
+    "durationSec": 74,
+    "billing": { "plan": "standard", "seconds": 74, "ratePerMin": 6, "price": 7.4 },
+    "startedAt": "…", "endedAt": "…",
+    "campaignId": null,
+    "source": "lead-intake",
+    "transcript": [ … ]
+  }
+}</code></pre>
+    <p>If WhatsApp isn't connected, WhatsApp actions arrive at the same webhook as <code>{"event":"whatsapp.send","to":…,"message":…}</code>, so your automation can send them.</p>
+
+    <h2 id="outcomes">Outcomes</h2>
+    <table class="tbl">
+      <tr><th>outcome</th><th>Meaning</th></tr>
+      <tr><td>interested</td><td>Wants to go ahead; follow up.</td></tr>
+      <tr><td>booked</td><td>A visit, demo or appointment was booked (see <code>booking</code>).</td></tr>
+      <tr><td>callback</td><td>Asked to be called later (see <code>callbackAt</code>); retried automatically.</td></tr>
+      <tr><td>not_interested</td><td>Declined.</td></tr>
+      <tr><td>do_not_call</td><td>Asked not to be called again. Never called again.</td></tr>
+      <tr><td>wrong_number</td><td>Not the right person.</td></tr>
+      <tr><td>voicemail · no_answer · busy · failed</td><td>Didn't connect. Not billed. Retried in campaigns.</td></tr>
+      <tr><td>completed</td><td>Call finished with no specific result.</td></tr>
+    </table>
+
+    <h2 id="inbound">Inbound calls</h2>
+    <p>In your Plivo or Twilio console, set the number's answer URL (POST) to the <b>Inbound URL</b> shown under <b>Connect leads</b>:</p>
+<pre class="code"><code>https://&lt;your-server&gt;/voice/plivo/inbound?agent=&lt;slug&gt;&amp;s=&lt;INBOUND_SECRET&gt;</code></pre>
+    <p>Use <code>/voice/twilio/inbound</code> for Twilio.</p>
+
+    <h2 id="meta">Meta Lead Ads</h2>
+    <ol>
+      <li>In Pabbly Connect or Zapier, create a flow with <b>Facebook Lead Ads → New lead</b> as the trigger.</li>
+      <li>Add a <b>Webhook / API request</b> action: POST to your lead-intake URL with the secret header.</li>
+      <li>Map the lead's phone to <code>phone</code> and full name to <code>name</code>. Map any form questions as extra fields.</li>
+    </ol>
+
+    <h2 id="sheets">Google Sheets</h2>
+    <p>Use the <b>Google Sheets → New row</b> trigger in Pabbly, Zapier or Make, followed by the same lead-intake request. To log outcomes back, send the outcome webhook to a <b>Sheets → Add row</b> action.</p>
+
+    <h2 id="forms">Website forms</h2>
+    <p>Post the form to your own backend (or a Pabbly/Zapier webhook) and forward it to lead-intake from there, so the secret stays private. WordPress users can use a form plugin's webhook add-on to do the same.</p>
+
+    <h2 id="compliance">Compliance</h2>
+    <ul>
+      <li>Calls are placed only between 09:00 and 21:00 IST.</li>
+      <li>Outbound calls in India need a KYC'd business number and DLT registration.</li>
+      <li>Promotional calls to DND numbers are not allowed; “don't call me” is honoured permanently.</li>
+      <li>The AI says it is an AI if asked, and never asks for OTPs or card details.</li>
+    </ul>
+    <p style="margin-top:30px">Questions? <a class="link" href="contact.html">Contact us</a>.</p>
+  </article>
+</div>
+</main>
+<div id="site-foot"></div>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+(() => {
+  const { $$, toast } = DI;
+  $$(".doc pre.code").forEach((pre) => {
+    const b = document.createElement("button"); b.className = "copy"; b.textContent = "Copy";
+    b.onclick = () => navigator.clipboard.writeText(pre.innerText.replace(/Copy$/, "").trim()).then(() => toast("Copied"), () => toast("Couldn't copy"));
+    pre.appendChild(b);
+  });
+  const links = $$("#toc a"), secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+  addEventListener("scroll", () => {
+    let i = 0; secs.forEach((s, j) => { if (s && s.getBoundingClientRect().top < 140) i = j; });
+    links.forEach((a, j) => a.classList.toggle("on", j === i));
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

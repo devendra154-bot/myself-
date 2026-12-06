@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI voices in 7 Indian languages | DevInventor</title>
+<meta name="description" content="Hear DevInventor's AI telecaller voices in Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi and English.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='36' fill='none' stroke='%237a50dc' stroke-width='14'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&family=Noto+Sans+Malayalam:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div id="site-nav"></div>
+<main>
+<section class="page-hero">
+  <div class="grid-bg"></div>
+  <div class="container" style="position:relative">
+    <p class="eyebrow center reveal"><i></i>Voices</p>
+    <h1 class="reveal">Voices your customers <span class="grad">won't hang up on.</span></h1>
+    <p class="sub reveal">Four voices, seven Indian languages. Each one mixes in English the way people actually talk. Press play.</p>
+    <div class="vfilter reveal">
+      <div class="tabs" id="langTabs"></div>
+    </div>
+    <div class="vfilter reveal">
+      <div class="seg" id="genderSeg" style="max-width:340px;width:100%"><button class="on" data-g="all">All</button><button data-g="f">Female</button><button data-g="m">Male</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="container">
+    <div class="vpage-grid" id="vgrid"></div>
+    <p class="fun reveal" style="margin-top:30px">🎧 These are real samples from the same voice engine your AI employee uses on calls.</p>
+  </div>
+</section>
+
+<section class="sec" id="industries" style="background:var(--canvas)">
+  <div class="container">
+    <p class="eyebrow center reveal"><i></i>Industries</p>
+    <h2 class="center reveal">Made for how India sells</h2>
+    <p class="sub center reveal">Start from a ready script for your industry, then add your own prices and facts.</p>
+    <div class="ind-grid" id="indGrid"></div>
+  </div>
+</section>
+
+<div id="site-cta"></div>
+</main>
+<div id="site-foot"></div>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+(() => {
+  const { $, $$, toast, observe } = DI;
+  const LANGS = [
+    ["hi", "हिन्दी", "Hindi"], ["te", "తెలుగు", "Telugu"], ["ta", "தமிழ்", "Tamil"], ["kn", "ಕನ್ನಡ", "Kannada"],
+    ["ml", "മലയാളം", "Malayalam"], ["mr", "मराठी", "Marathi"], ["en", "English", "English"],
+  ];
+  const VOICES = [
+    { id: "priya", name: "Priya", g: "f", tone: "Warm, calm", best: ["Healthcare", "Support", "Reminders"] },
+    { id: "kavya", name: "Kavya", g: "f", tone: "Bright, energetic", best: ["Real estate", "Offers", "E-commerce"] },
+    { id: "shubh", name: "Shubh", g: "m", tone: "Friendly, easy-going", best: ["Coaching", "Recruitment", "Follow-ups"] },
+    { id: "rahul", name: "Rahul", g: "m", tone: "Confident, clear", best: ["Loans", "Insurance", "Automotive"] },
+  ];
+  const q = new URLSearchParams(location.search).get("l");
+  let lang = LANGS.find((l) => l[0] === q) || LANGS[0], gender = "all", audio = null, card = null;
+
+  const tabs = $("#langTabs");
+  tabs.innerHTML = LANGS.map((l) => `<button class="${l === lang ? "active" : ""}" data-k="${l[0]}">${l[1]}</button>`).join("");
+  tabs.onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $$("button", tabs).forEach((x) => x.classList.toggle("active", x === b));
+    lang = LANGS.find((l) => l[0] === b.dataset.k); render();
+  };
+  $("#genderSeg").onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $$("#genderSeg button").forEach((x) => x.classList.toggle("on", x === b));
+    gender = b.dataset.g; render();
+  };
+
+  const fmt = (s) => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00";
+  const stop = () => {
+    if (audio) { audio.pause(); audio = null; }
+    if (card) { card.classList.remove("playing"); $(".vp-btn", card).textContent = "▶"; $(".vp-prog i", card).style.width = "0"; card = null; }
+  };
+  const render = () => {
+    stop();
+    const list = VOICES.filter((v) => gender === "all" || v.g === gender);
+    $("#vgrid").innerHTML = list.map((v) => `
+      <div class="vp reveal" data-id="${v.id}">
+        <div class="vp-top"><span class="vp-av ${v.g}">${v.name[0]}</span><div><b>${v.name}</b><small>${v.g === "f" ? "Female" : "Male"} · ${v.tone}</small></div></div>
+        <div class="vp-tags"><span>${lang[2]}${lang[0] === "en" ? "" : " + English"}</span>${v.best.map((b) => `<span>${b}</span>`).join("")}</div>
+        <div class="vp-row"><button class="vp-btn" aria-label="Play ${v.name} in ${lang[2]}">▶</button><div class="vp-prog"><i></i></div><span class="vp-time">0:00</span></div>
+      </div>`).join("");
+    $$(".vp").forEach((c) => {
+      const a = new Audio(`voices/${lang[0]}-${c.dataset.id}.mp3`);
+      a.preload = "metadata";
+      a.onloadedmetadata = () => { $(".vp-time", c).textContent = fmt(a.duration); };
+    });
+    observe();
+  };
+  $("#vgrid").onclick = (e) => {
+    const b = e.target.closest(".vp-btn"); if (!b) return;
+    const c = b.closest(".vp");
+    if (card === c) return stop();
+    stop();
+    const a = new Audio(`voices/${lang[0]}-${c.dataset.id}.mp3`);
+    audio = a; card = c; c.classList.add("playing"); b.textContent = "❚❚";
+    a.ontimeupdate = () => { if (a.duration) $(".vp-prog i", c).style.width = (a.currentTime / a.duration) * 100 + "%"; };
+    a.onended = () => { if (audio === a) stop(); };
+    a.play().catch(() => { stop(); toast("Couldn't play the sample. Check your volume and try again."); });
+  };
+  render();
+
+  const IND = [
+    ["🏦", "Loans & insurance", "Screens eligibility, chases documents and reminds about renewals.", ["EMI reminders", "Policy renewals", "KYC follow-up"]],
+    ["🏢", "Real estate", "Qualifies property leads on budget and purpose, books site visits.", ["New leads", "Site visits", "Old enquiries"]],
+    ["🩺", "Healthcare", "Answers patients, books and reschedules appointments.", ["Appointments", "Reports ready", "Follow-ups"]],
+    ["🎓", "Education", "Explains batches and fees, books demo classes and counselling.", ["Admissions", "Demo classes", "Fee reminders"]],
+    ["🚗", "Automotive", "Follows up enquiries, books test drives and service visits.", ["Test drives", "Service due", "Insurance"]],
+    ["📦", "E-commerce", "Confirms COD orders, recovers carts, collects feedback.", ["COD confirm", "Cart recovery", "NDR calls"]],
+    ["👔", "Recruitment", "Screens candidates on notice period, salary and location.", ["Screening", "Interview slots", "Offer follow-up"]],
+    ["🍽", "Restaurants", "Takes table and party bookings, answers menu questions.", ["Reservations", "Party orders", "Feedback"]],
+  ];
+  $("#indGrid").innerHTML = IND.map(([e, t, d, u]) => `<div class="ind reveal"><span class="e">${e}</span><b>${t}</b><p>${d}</p><div class="uses">${u.map((x) => `<span>${x}</span>`).join("")}</div></div>`).join("");
+  observe();
+})();
+</script>
+</body>
+</html>

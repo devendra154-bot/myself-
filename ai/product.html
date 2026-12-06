@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product | DevInventor AI telecalling</title>
+<meta name="description" content="Instant leads, bulk campaigns and inbound calls: one DevInventor AI employee for every channel.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='36' fill='none' stroke='%237a50dc' stroke-width='14'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div id="site-nav"></div>
+<main id="pmain"></main>
+<div id="site-foot"></div>
+<script src="config.js"></script>
+<script>
+// Product content. product.html?p=instant | campaigns | inbound
+const PRODUCTS = {
+  instant: {
+    tab: "Instant leads", eyebrow: "Instant leads",
+    title: 'Call every new lead <span class="grad">in 30 seconds.</span>',
+    sub: "A lead is hottest the minute they enquire. Your AI employee calls them before they fill in a competitor's form, qualifies them and books the next step.",
+    steps: [
+      ["Connect your lead sources", "Meta Lead Ads, website forms, Google Sheets, Pabbly, Zapier or our Lead API send each enquiry to DevInventor."],
+      ["She calls within 30 seconds", "The AI greets them by name, refers to what they enquired about and speaks their language."],
+      ["Outcome lands in your CRM", "Summary, captured details and the booking go to your webhook, Sheets or CRM the moment the call ends."],
+    ],
+    feats: [
+      ["⏱", "After-hours queue", "Leads that arrive outside calling hours are called as soon as the next window opens."],
+      ["↻", "Auto-retry", "Busy or no answer? She tries again on a schedule, and honours “call me at 5”."],
+      ["🧠", "Repeat enquirers", "Recognises people who enquired before and picks up where the last call left off."],
+      ["📅", "Books on the call", "Site visits, demos, test drives and appointments, booked while they're on the line."],
+      ["💬", "WhatsApp mid-call", "Sends the location, brochure or payment link while still talking."],
+      ["⇄", "Hot-lead transfer", "Ready to buy? She transfers the call to your sales team."],
+    ],
+    listTitle: "Where leads come from",
+    list: ["Meta Lead Ads", "Instagram Lead Ads", "Website forms", "WordPress / Wix", "Google Sheets", "IndiaMART", "JustDial", "Pabbly", "Zapier", "Make", "n8n", "Lead API"],
+  },
+  campaigns: {
+    tab: "Bulk campaigns", eyebrow: "Bulk campaigns",
+    title: 'Hand over the list. <span class="grad">Get back the interested ones.</span>',
+    sub: "Upload a CSV and your AI employee works through it: many calls at once, within your calling hours, with retries, until every number has an outcome.",
+    steps: [
+      ["Upload your list", "CSV or pasted numbers. Every column (name, due date, amount, project) becomes a variable she can use on the call."],
+      ["Set hours and pace", "Choose calling hours, days and how many calls run at once. Holidays and DND numbers are skipped."],
+      ["Get the results", "Interested, call back, not interested, no answer: export as CSV or receive each outcome by webhook."],
+    ],
+    feats: [
+      ["⚡", "Parallel calling", "As many calls at a time as you have channels, so 1,000 numbers take hours, not weeks."],
+      ["🕘", "Calling windows", "Calls only between the hours you allow (never outside 09:00–21:00 IST)."],
+      ["↻", "Smart retries", "Busy and unanswered numbers are retried later, e.g. after 30 min, 2 hours, next day."],
+      ["⏸", "Pause & edit live", "Pause, change the script or pacing while a campaign is running."],
+      ["🚫", "Do-not-call list", "Anyone who says “don't call me” is never called again, by any campaign."],
+      ["📊", "Live progress", "Watch called, interested and pending counts update in real time."],
+    ],
+    listTitle: "What teams run campaigns for",
+    list: ["Payment & EMI reminders", "Policy renewals", "Wake up old enquiries", "Appointment reminders", "Festive offers", "Feedback calls", "Win-back calls", "Event invites", "COD confirmation"],
+  },
+  inbound: {
+    tab: "Inbound", eyebrow: "Inbound",
+    title: 'Every call to your number, <span class="grad">answered. Day and night.</span>',
+    sub: "No more missed calls at lunch, after hours or on Sundays. Your AI employee answers in the caller's language, solves what she can and hands over the rest.",
+    steps: [
+      ["Get a business number", "Complete digital KYC and get a DLT-registered number, or point your existing number at us."],
+      ["Attach your AI employee", "Give her your FAQs, prices, timings and what she's allowed to book."],
+      ["She answers 24/7", "Every call gets a recording, a summary and the details she captured."],
+    ],
+    feats: [
+      ["🌐", "Speaks their language", "Detects whether the caller speaks Telugu, Hindi, Tamil or English and replies in it."],
+      ["📅", "Books appointments", "Checks the slots you allow and books, reschedules or cancels."],
+      ["⇄", "Transfers to your team", "Complaints, big orders or “I want a human” go straight to the right person."],
+      ["💬", "WhatsApp follow-up", "Sends location, menu, price list or payment link during the call."],
+      ["🧠", "Caller memory", "Remembers returning callers and their last conversation."],
+      ["📝", "Summary for every call", "You read a two-line summary instead of listening to recordings."],
+    ],
+    listTitle: "Inbound lines it runs",
+    list: ["Clinic & hospital desks", "Restaurant reservations", "Showroom enquiries", "Coaching admissions", "Order status", "After-hours support", "Missed-call callback"],
+  },
+};
+</script>
+<script>
+(() => {
+  const $ = (x) => document.querySelector(x);
+  const key = new URLSearchParams(location.search).get("p");
+  const k = PRODUCTS[key] ? key : "instant", P = PRODUCTS[k];
+  document.title = `${P.tab} | DevInventor AI telecalling`;
+  const tabs = Object.entries(PRODUCTS).map(([id, p]) => `<a href="product.html?p=${id}" class="${id === k ? "on" : ""}">${p.tab}</a>`).join("");
+  $("#pmain").innerHTML = `
+<section class="page-hero">
+  <div class="grid-bg"></div>
+  <div class="container" style="position:relative">
+    <div class="ptabs reveal">${tabs}</div>
+    <p class="eyebrow center reveal"><i></i>${P.eyebrow}</p>
+    <h1 class="reveal">${P.title}</h1>
+    <p class="sub reveal">${P.sub}</p>
+    <div class="btns reveal"><a href="index.html#build" class="btn btn-brand">Build my employee →</a><a href="voices.html" class="btn btn-line">Hear the voices</a></div>
+  </div>
+</section>
+<section class="sec" style="padding-top:20px">
+  <div class="container">
+    <h2 class="center reveal">How it works</h2>
+    <div class="steps">${P.steps.map(([h, p], i) => `<div class="step reveal"><span class="n">STEP ${i + 1}</span><h4>${h}</h4><p>${p}</p></div>`).join("")}</div>
+  </div>
+</section>
+<section class="sec" style="background:var(--canvas)">
+  <div class="container">
+    <h2 class="center reveal">Built for real calling</h2>
+    <div class="fgrid">${P.feats.map(([i, h, p]) => `<div class="fcard reveal"><span class="i">${i}</span><h4>${h}</h4><p>${p}</p></div>`).join("")}</div>
+  </div>
+</section>
+<section class="sec">
+  <div class="container">
+    <h2 class="center reveal">${P.listTitle}</h2>
+    <div class="uses-list reveal">${P.list.map((x) => `<span>${x}</span>`).join("")}</div>
+  </div>
+</section>
+<div id="site-cta"></div>`;
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>

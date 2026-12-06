@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing | DevInventor AI telecalling</title>
+<meta name="description" content="Pay only for connected talk time. From ₹4.5 per minute, ₹50 free credit, no setup fee, credits never expire.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='36' fill='none' stroke='%237a50dc' stroke-width='14'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div id="site-nav"></div>
+<main>
+<section class="page-hero">
+  <div class="grid-bg"></div>
+  <div class="container" style="position:relative">
+    <p class="eyebrow center reveal"><i></i>Pricing</p>
+    <h1 class="reveal">Pay for talk time. <span class="grad">Nothing else.</span></h1>
+    <p class="sub reveal">One credit is one rupee. Pick a plan per employee and pay only for connected talk time, billed per second. Credits never expire.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:10px">
+  <div class="container">
+    <div class="plans" style="margin-top:0">
+      <div class="plan reveal">
+        <h4>Basic</h4><div class="price">₹4.5<small>/ min</small></div>
+        <p>Quick, simple calls: reminders, confirmations and order checks.</p>
+        <ul><li>Payment & EMI reminders</li><li>Appointment confirmations</li><li>COD order checks</li><li>Short feedback calls</li></ul>
+        <a href="index.html#build" class="btn btn-line">Start free</a>
+      </div>
+      <div class="plan featured reveal"><span class="ribbon">Most chosen</span>
+        <h4>Standard</h4><div class="price">₹6<small>/ min</small></div>
+        <p>Smart sales and support calls: qualifies leads, handles questions, books visits.</p>
+        <ul><li>Lead qualification</li><li>Site visits, demos, test drives</li><li>Handles objections & FAQs</li><li>Inbound support line</li></ul>
+        <a href="index.html#build" class="btn btn-brand">Start free</a>
+      </div>
+      <div class="plan reveal">
+        <h4>Premium</h4><div class="price">₹8<small>/ min</small></div>
+        <p>Our most capable AI, for complex calls like loans, insurance and high-value sales.</p>
+        <ul><li>Loan & insurance screening</li><li>Long, multi-step conversations</li><li>Custom API lookups mid-call</li><li>High-value sales</li></ul>
+        <a href="index.html#build" class="btn btn-line">Start free</a>
+      </div>
+    </div>
+    <div class="perks reveal"><span>₹50 free credit, no card</span><span>No setup or base fee</span><span>Unanswered calls are free</span><span>Billed per second</span><span>Prices exclude 18% GST</span></div>
+  </div>
+</section>
+
+<section class="sec" id="calculator" style="background:var(--canvas)">
+  <div class="container">
+    <h2 class="center reveal">Estimate your monthly bill</h2>
+    <p class="sub center reveal">Move the sliders. You only pay for calls that connect.</p>
+    <div class="calc reveal">
+      <div class="calc-in">
+        <div><label>Plan</label>
+          <div class="seg" id="planSeg"><button data-r="4.5">Basic</button><button data-r="6" class="on">Standard</button><button data-r="8">Premium</button></div>
+        </div>
+        <label>Calls dialled per month <span id="callsV"></span><input type="range" id="calls" min="100" max="50000" step="100" value="3000"></label>
+        <label>Connect rate <span id="connV"></span><input type="range" id="conn" min="20" max="90" step="5" value="60"></label>
+        <label>Average call length <span id="lenV"></span><input type="range" id="len" min="0.5" max="6" step="0.25" value="1.5"></label>
+      </div>
+      <div class="calc-out">
+        <small>Estimated talk time cost / month</small>
+        <div class="total" id="total">₹0 <em>+ GST</em></div>
+        <div class="line"><span>Connected calls</span><b id="oConn"></b></div>
+        <div class="line"><span>Talk minutes</span><b id="oMin"></b></div>
+        <div class="line"><span>Rate</span><b id="oRate"></b></div>
+        <div class="line"><span>Cost per connected call</span><b id="oPer"></b></div>
+        <p class="note">An estimate, not a quote. Your business number is charged at actual cost. Over 50,000 minutes a month? <a href="contact.html" style="color:#fff;text-decoration:underline">Ask for custom rates</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="container">
+    <h2 class="center reveal">Every plan includes everything</h2>
+    <p class="sub center reveal">No feature gates. The plan only decides how smart the AI is on the call.</p>
+    <div class="incl">
+      <div class="reveal"><b>7 Indian languages</b><small>Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, English</small></div>
+      <div class="reveal"><b>Instant leads</b><small>Calls new enquiries within 30 seconds</small></div>
+      <div class="reveal"><b>Bulk campaigns</b><small>CSV upload, calling hours, pacing</small></div>
+      <div class="reveal"><b>Inbound 24/7</b><small>Answers your business number</small></div>
+      <div class="reveal"><b>In-call actions</b><small>Booking, WhatsApp, transfer, custom API</small></div>
+      <div class="reveal"><b>Caller memory</b><small>Remembers earlier conversations</small></div>
+      <div class="reveal"><b>Recordings & summaries</b><small>Transcript and outcome for every call</small></div>
+      <div class="reveal"><b>Auto-retries</b><small>Busy, no answer and “call me later”</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:20px">
+  <div class="container">
+    <h2 class="center reveal">Questions</h2>
+    <div class="faq reveal">
+      <details><summary>What counts as a billable minute?</summary><p>Only connected talk time, from the moment the person answers until the call ends, billed per second. Busy, unanswered and failed calls cost nothing.</p></details>
+      <details><summary>Do credits expire?</summary><p>No. One credit is one rupee and unused credits stay in your account.</p></details>
+      <details><summary>What does the free ₹50 credit get me?</summary><p>About 8–11 minutes of talk time depending on the plan: enough to build an employee and make several test calls to your own phone. No card is needed.</p></details>
+      <details><summary>Can I use different plans for different employees?</summary><p>Yes. The plan is chosen per AI employee. For example, Basic for payment reminders and Premium for loan screening.</p></details>
+      <details><summary>Do I need my own phone number?</summary><p>For real calls you need a business number with KYC and DLT registration. We help you set it up; the number is charged at actual cost.</p></details>
+      <details><summary>Is GST included?</summary><p>No. All prices exclude 18% GST, which is added to your invoice.</p></details>
+    </div>
+  </div>
+</section>
+
+<div id="site-cta"></div>
+</main>
+<div id="site-foot"></div>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+(() => {
+  const { $, $$ } = DI;
+  let rate = 6;
+  const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+  const calc = () => {
+    const calls = +$("#calls").value, conn = +$("#conn").value, len = +$("#len").value;
+    const connected = Math.round(calls * conn / 100), mins = connected * len, cost = mins * rate;
+    $("#callsV").textContent = calls.toLocaleString("en-IN");
+    $("#connV").textContent = conn + "%";
+    $("#lenV").textContent = len + " min";
+    $("#total").innerHTML = `${inr(cost)} <em>+ GST</em>`;
+    $("#oConn").textContent = connected.toLocaleString("en-IN");
+    $("#oMin").textContent = Math.round(mins).toLocaleString("en-IN");
+    $("#oRate").textContent = `₹${rate} / min`;
+    $("#oPer").textContent = "₹" + (len * rate).toFixed(2);
+  };
+  $$("#calculator input").forEach((i) => i.addEventListener("input", calc));
+  $("#planSeg").onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $$("#planSeg button").forEach((x) => x.classList.toggle("on", x === b));
+    rate = +b.dataset.r; calc();
+  };
+  calc();
+})();
+</script>
+</body>
+</html>

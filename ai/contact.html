@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | DevInventor AI telecalling</title>
+<meta name="description" content="Talk to DevInventor about AI telecallers, custom rates and setup help.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='36' fill='none' stroke='%237a50dc' stroke-width='14'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div id="site-nav"></div>
+<main>
+<section class="page-hero">
+  <div class="grid-bg"></div>
+  <div class="container" style="position:relative">
+    <p class="eyebrow center reveal"><i></i>Contact</p>
+    <h1 class="reveal">Let's get your first <span class="grad">AI employee</span> calling.</h1>
+    <p class="sub reveal">Setup help, custom rates for high volume, or just a question. We usually reply within a few hours.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="cways reveal">
+        <a class="cway" id="waLink" target="_blank" rel="noopener"><span class="i">💬</span><div><b>WhatsApp</b><small>Fastest. Chat with us directly.</small></div></a>
+        <a class="cway" id="mailLink"><span class="i">✉</span><div><b>Email</b><small id="mailText"></small></div></a>
+        <a class="cway" href="https://instagram.com/devinventor2010" target="_blank" rel="noopener"><span class="i">📷</span><div><b>Instagram</b><small>@devinventor2010</small></div></a>
+        <a class="cway" href="docs.html"><span class="i">{ }</span><div><b>Developers</b><small>Read the API docs</small></div></a>
+      </div>
+      <form class="card form reveal" id="cform" novalidate>
+        <div class="two">
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="+91"></label>
+        </div>
+        <div class="two">
+          <label>Business<input name="business" autocomplete="organization"></label>
+          <label>Industry
+            <select name="industry"><option>Real estate</option><option>Loans & insurance</option><option>Healthcare</option><option>Education</option><option>Automotive</option><option>E-commerce</option><option>Recruitment</option><option>Restaurants</option><option>Other</option></select>
+          </label>
+        </div>
+        <div class="two">
+          <label>Calls per month
+            <select name="volume"><option>Under 1,000</option><option>1,000–10,000</option><option>10,000–50,000</option><option>Over 50,000</option></select>
+          </label>
+          <label>Language
+            <select name="lang"><option>Telugu</option><option>Hindi</option><option>Tamil</option><option>Kannada</option><option>Malayalam</option><option>Marathi</option><option>English</option></select>
+          </label>
+        </div>
+        <label>What should your AI telecaller do?<textarea name="msg" placeholder="e.g. Call every new property lead, ask budget and book a site visit."></textarea></label>
+        <button class="btn btn-brand" type="submit">Send on WhatsApp →</button>
+        <p class="hint">Opens WhatsApp with your details filled in. Nothing is stored on this page.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<div id="site-foot"></div>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+(() => {
+  const { $, toast, EMAIL, WHATSAPP } = DI;
+  $("#waLink").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi DevInventor! I'd like to know more about AI telecallers.")}`;
+  $("#mailLink").href = `mailto:${EMAIL}`; $("#mailText").textContent = EMAIL;
+  $("#cform").onsubmit = (e) => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    if (!f.name.trim() || f.phone.replace(/\D/g, "").length < 10) return toast("Please add your name and a 10-digit phone number.");
+    const msg = `Hi DevInventor! I'm interested in an AI telecaller.\n\nName: ${f.name}\nPhone: ${f.phone}\nBusiness: ${f.business || "-"}\nIndustry: ${f.industry}\nCalls/month: ${f.volume}\nLanguage: ${f.lang}\n\n${f.msg || ""}`.trim();
+    open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  };
+})();
+</script>
+</body>
+</html>

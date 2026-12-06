@@ -362,7 +362,7 @@
     empTabs.forEach((b, j) => b.classList.toggle("active", i === j));
     const d = EMP[i], body = $("#empBody");
     body.style.animation = "none"; body.offsetHeight; body.style.animation = "";
-    body.innerHTML = `<div><h3>${d.h}</h3><ul>${d.li.map((x) => `<li>${x}</li>`).join("")}</ul><a href="#build" class="link">${d.link} →</a></div>
+    body.innerHTML = `<div><h3>${d.h}</h3><ul>${d.li.map((x) => `<li>${x}</li>`).join("")}</ul><a href="product.html?p=${["instant", "campaigns", "inbound"][i]}" class="link">${d.link} →</a></div>
       <div class="panel"><div class="panel-bar"><i></i><i></i><i></i><span class="logo sm">DEVINVENT<span>O</span>R</span><span class="slash">/</span><span>${["Leads", "Campaigns", "Inbound"][i]}</span><span class="status-dot done"><em></em> Running</span></div><div class="panel-body camp">${d.panel}</div></div>`;
   };
   empTabs.forEach((b, i) => b.onclick = () => setEmp(i));
