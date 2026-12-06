@@ -1,0 +1,18 @@
+{
+  "name": "devinventor-voice-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DevInventor Voice Studio: text to speech, speech to text, voice cloning and translate & speak in Indian languages.",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}

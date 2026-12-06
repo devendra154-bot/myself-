@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevInventor Voice Studio | Text to speech, voice cloning & transcription in Indian languages</title>
+<meta name="description" content="Turn text into natural speech in Telugu, Hindi, Tamil and 8 more languages, transcribe audio, clone your own voice and translate & speak.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='14' y='38' width='10' height='24' rx='5' fill='%237a50dc'/><rect x='34' y='22' width='10' height='56' rx='5' fill='%237a50dc'/><rect x='54' y='30' width='10' height='40' rx='5' fill='%237a50dc'/><rect x='74' y='42' width='10' height='16' rx='5' fill='%237a50dc'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&family=Noto+Sans+Malayalam:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="/" aria-label="Voice Studio home">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Voice Studio<small>by DevInventor</small></span>
+    </a>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="tts" class="on"><svg viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg>Text to Speech</button>
+      <button role="tab" data-tab="stt"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speech to Text</button>
+      <button role="tab" data-tab="clone"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 5a4 4 0 0 1 0 6M20 21a7 7 0 0 0-3-5.7"/></svg>Voice Cloning</button>
+      <button role="tab" data-tab="dub"><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M5 9c1.5 3 4 5 7 6M11 5c-1 4-3.5 7-7 9M13 21l4-9 4 9M14.5 18h5"/></svg>Translate &amp; Speak</button>
+      <button role="tab" data-tab="history"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>History</button>
+    </nav>
+    <div class="side-foot" id="providerStatus"></div>
+  </aside>
+
+  <main>
+    <!-- TEXT TO SPEECH -->
+    <section class="panel on" id="tab-tts">
+      <header class="ph"><h1>Text to Speech</h1><p>Type anything in your language and hear it in a natural voice.</p></header>
+      <div class="grid">
+        <div class="card editor">
+          <textarea id="ttsText" placeholder="ఇక్కడ మీ టెక్స్ట్ టైప్ చేయండి… / Type or paste your text here…" maxlength="2500"></textarea>
+          <div class="editor-foot">
+            <span class="muted" id="ttsCount">0 / 2500</span>
+            <div class="samples" id="samples"></div>
+          </div>
+        </div>
+        <div class="card settings">
+          <label>Engine
+            <div class="seg" id="ttsProvider"><button data-p="sarvam">Sarvam</button><button data-p="elevenlabs">ElevenLabs</button></div>
+          </label>
+          <label>Language <select id="ttsLang"></select></label>
+          <label>Voice <select id="ttsVoice"></select></label>
+          <label>Speed <span class="muted" id="speedVal">1.0×</span>
+            <input type="range" id="ttsSpeed" min="0.5" max="2" step="0.1" value="1">
+          </label>
+          <button class="primary" id="ttsGo"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Generate speech</button>
+          <p class="err" id="ttsErr" role="alert"></p>
+        </div>
+      </div>
+      <div class="card player" id="ttsOut" hidden>
+        <audio id="ttsAudio" controls></audio>
+        <a class="ghost" id="ttsDownload" download>Download</a>
+      </div>
+    </section>
+
+    <!-- SPEECH TO TEXT -->
+    <section class="panel" id="tab-stt">
+      <header class="ph"><h1>Speech to Text</h1><p>Record or upload audio and get the text in seconds. Short clips (under 30 seconds) work best with Sarvam.</p></header>
+      <div class="grid">
+        <div class="card drop" id="sttDrop">
+          <button class="rec" id="recBtn" aria-label="Start recording"><span></span></button>
+          <p id="recLabel">Tap to record</p>
+          <p class="muted">or</p>
+          <label class="ghost file">Upload audio<input type="file" id="sttFile" accept="audio/*,video/*" hidden></label>
+          <p class="muted small" id="sttFileName"></p>
+        </div>
+        <div class="card settings">
+          <label>Engine
+            <div class="seg" id="sttProvider"><button data-p="sarvam">Sarvam</button><button data-p="elevenlabs">ElevenLabs</button></div>
+          </label>
+          <label>Language <select id="sttLang"><option value="">Detect automatically</option></select></label>
+          <button class="primary" id="sttGo" disabled>Transcribe</button>
+          <p class="err" id="sttErr" role="alert"></p>
+        </div>
+      </div>
+      <div class="card result" id="sttOut" hidden>
+        <textarea id="sttText" rows="6"></textarea>
+        <div class="row"><button class="ghost" id="sttCopy">Copy</button><button class="ghost" id="sttToTts">Speak this text</button></div>
+      </div>
+    </section>
+
+    <!-- VOICE CLONING -->
+    <section class="panel" id="tab-clone">
+      <header class="ph"><h1>Voice Cloning</h1><p>Upload 1–2 minutes of clear speech and get a voice that sounds like you. Uses ElevenLabs.</p></header>
+      <form class="card form" id="cloneForm">
+        <label>Voice name <input name="name" maxlength="60" placeholder="e.g. My Telugu voice" required></label>
+        <label>Description <span class="muted">(optional)</span><input name="description" maxlength="200" placeholder="Calm, warm, male, Hyderabad accent"></label>
+        <label>Audio samples <span class="muted">(up to 10 files)</span><input type="file" name="samples" accept="audio/*,video/*" multiple required></label>
+        <label class="check"><input type="checkbox" name="consent" value="yes" required> This is my own voice, or I have the speaker's clear permission to clone it.</label>
+        <button class="primary" type="submit">Create voice</button>
+        <p class="err" id="cloneErr" role="alert"></p>
+        <p class="ok" id="cloneOk"></p>
+      </form>
+      <div class="tips card">
+        <h3>Tips for a great clone</h3>
+        <ul><li>Record in a quiet room, phone close to your mouth.</li><li>Speak naturally, the way you want the voice to sound.</li><li>No music, echo or other people talking.</li></ul>
+      </div>
+    </section>
+
+    <!-- TRANSLATE & SPEAK -->
+    <section class="panel" id="tab-dub">
+      <header class="ph"><h1>Translate &amp; Speak</h1><p>Write in any Indian language or English, translate it, and hear it spoken. Uses Sarvam.</p></header>
+      <div class="grid two">
+        <div class="card"><label>Your text<textarea id="dubIn" rows="8" maxlength="1000" placeholder="Welcome to our shop. Today everything is 20% off."></textarea></label></div>
+        <div class="card"><label>Translated text<textarea id="dubOut" rows="8" placeholder="Translation appears here — you can edit it"></textarea></label></div>
+      </div>
+      <div class="card row wrap">
+        <label class="inline">Translate to <select id="dubLang"></select></label>
+        <label class="inline">Voice <select id="dubVoice"></select></label>
+        <button class="primary" id="dubGo">Translate</button>
+        <button class="ghost" id="dubSpeak">Speak</button>
+        <p class="err" id="dubErr" role="alert"></p>
+      </div>
+      <div class="card player" id="dubOutAudio" hidden><audio id="dubAudio" controls></audio><a class="ghost" id="dubDownload" download>Download</a></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="panel" id="tab-history">
+      <header class="ph"><h1>History</h1><p>Your last 30 generations, saved only in this browser.</p></header>
+      <div class="row"><button class="ghost" id="histClear">Clear history</button></div>
+      <ul class="hist" id="histList"></ul>
+    </section>
+  </main>
+</div>
+
+<dialog id="codeDlg">
+  <form method="dialog" id="codeForm">
+    <h3>Enter access code</h3>
+    <p class="muted">This studio is private. Ask the owner for the code.</p>
+    <input id="codeInput" autocomplete="off" required>
+    <button class="primary" value="ok">Continue</button>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

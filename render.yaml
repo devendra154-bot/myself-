@@ -100,3 +100,25 @@ services:
       # Your admin password: type it in the Render dashboard when asked (never commit it)
       - key: ADMIN_PASSWORD
         sync: false
+
+  # Voice Studio: text to speech, speech to text, voice cloning, translate & speak
+  - type: web
+    name: devinventor-studio
+    runtime: node
+    rootDir: studio
+    plan: starter
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      # Optional: a code visitors must enter before generating audio
+      - key: STUDIO_ACCESS_CODE
+        sync: false
+      - key: HOURLY_LIMIT
+        value: "60"
