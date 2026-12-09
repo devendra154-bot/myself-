@@ -35,17 +35,17 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Te,Noto Serif Telugu,74,&H00FFFFFF,&H00FFFFFF,&H00A0602A,&H96000000,-1,0,0,0,100,100,0,0,1,3,0,5,40,40,0,1
-Style: Ro,Noto Serif Display,46,&H00B8E6FF,&H00FFFFFF,&H00000000,&H00000000,0,-1,0,0,100,100,4,0,1,0,0,5,40,40,0,1
+Style: Te,Noto Serif Telugu,100,&H00FFFFFF,&H00FFFFFF,&H00FFD7A0,&H96000000,-1,0,0,0,100,100,0,0,1,3,0,5,30,30,0,1
+Style: Ro,Noto Serif Display,56,&H00D8F0FF,&H00FFFFFF,&H00FFC890,&H00000000,0,-1,0,0,100,100,4,0,1,2,0,5,30,30,0,1
 Style: Title,Noto Serif Display,96,&H00FFFFFF,&H00FFFFFF,&H00A0602A,&H00000000,0,0,0,0,100,100,18,0,1,2,0,5,40,40,0,1
 Style: Sub,Noto Serif Telugu,46,&H00B8E6FF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,0,0,5,40,40,0,1
-Style: Glow,Noto Serif Telugu,74,&H00FFD9A8,&H00FFFFFF,&H00FFC27A,&H00000000,-1,0,0,0,100,100,0,0,1,10,0,5,40,40,0,1
+Style: Glow,Noto Serif Telugu,100,&H00FFE2B8,&H00FFFFFF,&H00FFB060,&H00000000,-1,0,0,0,100,100,0,0,1,16,0,5,30,30,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 ev=[]
-CX=540; YT=1650; YR=1745
+CX=540; YT=1640; YR=1770
 for k,(s,e,te,ro) in enumerate(timed):
     st=s-0.25
     nxt=timed[k+1][0]-0.25 if k+1<len(timed) else 1e9
@@ -53,9 +53,9 @@ for k,(s,e,te,ro) in enumerate(timed):
     dur=int((en-st)*1000)
     fade=r"\fad(350,300)"
     # glow layer (blurred, low alpha) behind main text
-    ev.append(f"Dialogue: 0,{ts(st)},{ts(en)},Glow,,0,0,0,,{{\\an5\\move({CX},{YT+18},{CX},{YT},0,500)\\blur14\\alpha&HB0&{fade}}}{te}")
-    ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},Te,,0,0,0,,{{\\an5\\move({CX},{YT+18},{CX},{YT},0,500)\\blur8\\t(0,450,\\blur1.2){fade}}}{te}")
-    ev.append(f"Dialogue: 1,{ts(st+0.12)},{ts(en)},Ro,,0,0,0,,{{\\an5\\move({CX},{YR+14},{CX},{YR},0,500)\\blur0.6\\fsp12\\t(0,700,\\fsp4){fade}}}{ro.upper()}")
+    ev.append(f"Dialogue: 0,{ts(st)},{ts(en)},Glow,,0,0,0,,{{\\an5\\move({CX},{YT+18},{CX},{YT},0,500)\\blur22\\alpha&H70&\\t(0,1200,\\alpha&H90&){fade}}}{te}")
+    ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},Te,,0,0,0,,{{\\an5\\move({CX},{YT+18},{CX},{YT},0,500)\\blur10\\t(0,450,\\blur3){fade}}}{te}")
+    ev.append(f"Dialogue: 1,{ts(st+0.12)},{ts(en)},Ro,,0,0,0,,{{\\an5\\move({CX},{YR+14},{CX},{YR},0,500)\\blur4\\3a&H60&\\fsp12\\t(0,700,\\fsp4){fade}}}{ro.upper()}")
 # intro title
 ev.append(f"Dialogue: 2,{ts(0.6)},{ts(4.3)},Title,,0,0,0,,{{\\an5\\pos(540,1660)\\fad(700,500)\\blur6\\t(0,800,\\blur0.8)\\fsp30\\t(0,3700,\\fsp16)}}UDAYINCHINA")
 ev.append(f"Dialogue: 2,{ts(1.2)},{ts(4.3)},Sub,,0,0,0,,{{\\an5\\pos(540,1770)\\fad(700,500)}}కలుసుకోవాలని  ·  2002")
