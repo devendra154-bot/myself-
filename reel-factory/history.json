@@ -1,1 +1,21 @@
-[{"date":"2026-12-13","slug":"what-is-mcp","title":"What is MCP?","topic_type":"ai-concept","note":"sample"}]
+[
+ {
+  "date": "2026-12-13",
+  "slug": "what-is-mcp",
+  "title": "What is MCP?",
+  "topic_type": "ai-concept",
+  "note": "sample"
+ },
+ {
+  "date": "2026-12-13",
+  "slug": "what-is-an-llm",
+  "title": "What is an LLM?",
+  "topic_type": "ai-concept"
+ },
+ {
+  "date": "2026-12-13",
+  "slug": "notebooklm-podcast-hack",
+  "title": "Notes to Podcast: NotebookLM study hack",
+  "topic_type": "ai-hack"
+ }
+]

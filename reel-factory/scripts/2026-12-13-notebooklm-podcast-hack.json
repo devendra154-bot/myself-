@@ -1,0 +1,29 @@
+{
+ "slug": "notebooklm-podcast-hack",
+ "topic": "AI HACK",
+ "post_caption": "Exam tomorrow and 200 pages left? 🎧 Turn your notes into a podcast with Google NotebookLM: upload your PDFs, click Audio Overview, and revise while you travel. Free with a Google account.\n\nShare this with your exam batch 📚\nFollow @devinventor for daily AI hacks, ECE and tech tips.",
+ "hashtags": ["#NotebookLM","#AIHacks","#StudyHack","#ExamPrep","#AITools","#GoogleAI","#ECE","#EngineeringStudents","#BTech","#TechTelugu","#DevInventor","#reels"],
+ "scenes": [
+  {"label":"STUDY HACK","title":"Notes → *Podcast*","preset":"emoji","emoji":"🎧","chips":[{"t":"FREE","c":"fg"},{"t":"by Google","c":"y"}],
+   "voice":"[excited] Exam కి ముందు 200 pages చదవలేకపోతున్నావా? ఈ free AI hack నీ notes ని podcast గా మార్చేస్తుంది!",
+   "caption":"200 pages before exams? This *free* AI hack turns notes into a *podcast*."},
+  {"label":"THE TOOL","title":"Google *NotebookLM*","preset":"big","big":"📓","sub":"notebooklm.google.com",
+   "voice":"Tool పేరు NotebookLM, Google నుంచి. Browser లో open చెయ్, అంతే.",
+   "caption":"The tool: Google *NotebookLM*. Just open it in your browser."},
+  {"label":"3 STEPS","title":"How to *use* it","preset":"steps","steps":[{"e":"📂","t":"Upload PDFs & notes"},{"e":"🎧","t":"Click *Audio Overview*"},{"e":"🚶","t":"Listen anywhere"}],
+   "voice":"నీ PDFs, notes, slides upload చెయ్. Audio Overview click చెయ్. ఇద్దరు AI hosts నీ topic ని podcast లాగా discuss చేస్తారు.",
+   "caption":"Upload notes, click *Audio* *Overview*, and two AI hosts discuss it like a *podcast*."},
+  {"label":"BONUS","title":"Ask your *notes*","preset":"chat","msgs":[{"me":true,"t":"Explain op-amp in simple words"},{"t":"From your Unit 3 notes: an op-amp *amplifies* the difference between its two inputs. [1]"}],
+   "voice":"Doubt వస్తే chat లో అడుగు. Answer నీ notes నుంచే ఇస్తుంది, sources తో సహా.",
+   "caption":"Got a doubt? It answers from *your* notes, with *sources*."},
+  {"label":"USE IT FOR","title":"Made for *ECE* exams","preset":"list","items":[{"e":"📡","t":"Signals & Systems"},{"e":"⚡","t":"Analog circuits"},{"e":"🎤","t":"Viva prep"}],
+   "voice":"Signals, analog circuits, viva prep… bus లో, gym లో, ఎక్కడైనా విను.",
+   "caption":"Signals, circuits, viva prep… listen on the bus or *anywhere*."},
+  {"label":"BEST PART","title":"Cost?","preset":"big","big":"₹0","sub":"Free with a *Google* account",
+   "voice":"And best part, ఇది free. Google account ఉంటే చాలు.",
+   "caption":"Best part? It's *free* with a Google account."},
+  {"preset":"cta","label":"SHARE THIS","title":"Send to your *exam batch*",
+   "voice":"[excited] ఈ hack ని నీ exam batch తో share చెయ్! ఇలాంటి AI hacks కోసం Dev Inventor ని follow అవ్వండి!",
+   "caption":"Share with your exam batch & follow *Dev* *Inventor!*"}
+ ]
+}

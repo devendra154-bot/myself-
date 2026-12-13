@@ -1,0 +1,29 @@
+{
+ "slug": "what-is-an-llm",
+ "topic": "AI EXPLAINED",
+ "post_caption": "What is an LLM? 🧠 The brain behind ChatGPT, Claude and Gemini, explained in 45 seconds: tokens, next-word prediction and why AI can still be confidently wrong.\n\nSave this and share it with a friend who uses ChatGPT daily 🚀\nFollow @devinventor for daily AI, ECE and tech tips.",
+ "hashtags": ["#LLM","#AI","#ChatGPT","#ClaudeAI","#Gemini","#GenerativeAI","#AIExplained","#TechTelugu","#ECE","#EngineeringStudents","#DevInventor","#reels"],
+ "scenes": [
+  {"label":"AI 101","title":"What is an *LLM*?","preset":"emoji","emoji":"🧠","chips":[{"t":"ChatGPT","c":"g"},{"t":"Claude","c":"y"},{"t":"Gemini","c":"b"}],
+   "voice":"[excited] ChatGPT, Claude, Gemini… వీటన్నిటి వెనక ఉన్నది ఒక్కటే, LLM! అసలు LLM అంటే ఏంటి?",
+   "caption":"ChatGPT, Claude, Gemini… all run on one thing: an *LLM*."},
+  {"label":"LLM =","title":"Large *Language* Model","html":"<div class='row'><div class='panel y col' data-a='pop' style='width:280px'><span class='em e1'>📚</span><span class='mono k' style='font-size:40px;font-weight:800'>LARGE</span></div><div class='panel g col' data-a='pop' style='width:280px'><span class='em e1'>🗣️</span><span class='mono kg' style='font-size:40px;font-weight:800'>LANGUAGE</span></div><div class='panel b col' data-a='pop' style='width:280px'><span class='em e1'>🧮</span><span class='mono kb' style='font-size:40px;font-weight:800'>MODEL</span></div></div>",
+   "voice":"LLM అంటే Large Language Model. కోట్లాది books, websites చదివి language నేర్చుకున్న ఒక AI brain.",
+   "caption":"Large Language Model. An AI brain trained on *billions* of words."},
+  {"label":"THE SECRET","title":"It predicts the *next word*","preset":"terminal","file":"llm.predict()","text":"> The sky is ___\n\n  blue    *92%*\n  clear    5%\n  falling  1%",
+   "voice":"దాని secret చాలా simple: next word ఏంటో guess చేయడం. The sky is అంటే, next blue అని predict చేస్తుంది.",
+   "caption":"The secret? It predicts the *next* *word*. The sky is… *blue*."},
+  {"label":"TOKENS","title":"Text becomes *tokens*","html":"<div class='row'><span class='chip y' data-a='pop' style='font-size:44px'>Dev</span><span class='chip g' data-a='pop' style='font-size:44px'>In</span><span class='chip b' data-a='pop' style='font-size:44px'>ventor</span></div><div class='arr' data-a='fade'>↓</div><div class='row'><span class='chip fy' data-a='pop' style='font-size:44px'>4291</span><span class='chip fy' data-a='pop' style='font-size:44px'>818</span><span class='chip fy' data-a='pop' style='font-size:44px'>11290</span></div>",
+   "voice":"ముందు మీ text ని tokens అనే చిన్న ముక్కలుగా కట్ చేస్తుంది. తర్వాత వాటిని numbers గా మార్చి లెక్కలు వేస్తుంది.",
+   "caption":"It cuts text into *tokens*, then turns them into *numbers*."},
+  {"label":"HOW IT ANSWERS","title":"Word by *word*","preset":"steps","steps":[{"e":"✍️","t":"Your prompt"},{"e":"🧩","t":"Tokens"},{"e":"🔮","t":"Predict next word"},{"e":"🔁","t":"Repeat → *answer*"}],
+   "voice":"ఇలా ఒక్కో word predict చేస్తూ మొత్తం answer ని build చేస్తుంది. అందుకే answer typing లాగా వస్తుంది!",
+   "caption":"Word by word it builds the answer. That's why it *types*!"},
+  {"label":"BUT...","title":"Smart, not *perfect*","preset":"vs","left":{"who":"WATCH OUT","emoji":"⚠️","chips":["Wrong facts","Made-up links"]},"right":{"who":"GREAT AT","emoji":"🚀","chips":["Writing","Coding","Explaining"]},
+   "voice":"కానీ గుర్తుపెట్టుకో భాయ్, LLM కొన్నిసార్లు confident గా తప్పులు చెప్తుంది. అందుకే important facts ఎప్పుడూ check చెయ్.",
+   "caption":"But it can be *confidently* wrong. Always *double-check* facts."},
+  {"preset":"cta","label":"SAVE THIS","title":"Now you *know* LLMs",
+   "voice":"[excited] Save చేసుకో, friend కి share చెయ్. ఇలాంటి AI tips కోసం Dev Inventor ని follow అవ్వండి!",
+   "caption":"Save it, share it, and follow *Dev* *Inventor!*"}
+ ]
+}
