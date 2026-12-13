@@ -6,6 +6,16 @@ Each scheduled run follows this file. Owner: Dev Inventor (Instagram **@devinven
 - Every day: **1 reel**. Sunday: **2 reels** (two different topics).
 - Delivery: email to **2465devendra@gmail.com** by **7:00 PM IST**.
 
+## Design theme (one per week, automatic)
+`make_reel.py` picks the week's theme from the IST date, so every reel in a Mon to Sun week shares one look. Do not override it unless asked.
+| Week starting | Theme | Look |
+|---|---|---|
+| 14 Dec 2026 (+4n weeks) | `elegance` | deep midnight, champagne-gold accents, Playfair serif titles, gold rules (classic) |
+| 21 Dec 2026 (+4n) | `neon` | teal/blue glow, glass cards, gradient keywords (Calling Agent edit style) |
+| 28 Dec 2026 (+4n) | `paper` | cream editorial paper, ink serif headlines, red accent, offset shadows |
+| 04 Jan 2027 (+4n) | `grid` | dark grid, yellow mono chips (reference reels style) |
+Within the week, vary the layouts (presets and custom html) from reel to reel so no two reels look identical.
+
 ## Topic rotation (IST weekday)
 | Day | Reel |
 |---|---|

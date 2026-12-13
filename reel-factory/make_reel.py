@@ -6,11 +6,20 @@ Usage: python3 make_reel.py scripts/<file>.json [--out out/]
 Voice: ElevenLabs "Bunty - Punchy, Crisp and Reel King" (Tenglish), model eleven_v3.
 The api.elevenlabs.io key is injected by the environment proxy; a dummy key is sent.
 """
-import base64, glob, hashlib, json, os, random, re, subprocess, sys, urllib.request, urllib.error
+import base64, datetime, glob, hashlib, json, os, random, re, subprocess, sys, urllib.request, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VOICE_ID = "FZkK3TvQ0pjyDmT8fzIW"  # Bunty - Punchy, Crisp and Reel King
 MODELS = ["eleven_v3", "eleven_multilingual_v2"]
+# One design theme per week, rotating (weeks start Monday, IST). Week of 14 Dec 2026 = elegance.
+THEMES = ["elegance", "neon", "paper", "grid"]
+ROTATION_START = datetime.date(2026, 12, 14)
+
+
+def theme_for(day=None):
+    ist = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
+    d = day or ist.date()
+    return THEMES[((d - ROTATION_START).days // 7) % len(THEMES)]
 DEFAULT_CTA = {
     "preset": "cta", "label": "FOLLOW", "title": "Daily *AI* & *Tech* tips",
     "voice": "[excited] ఇలాంటి AI tips and tech updates కోసం, Dev Inventor ని follow అవ్వండి!",
@@ -85,6 +94,10 @@ def main():
     src = args[0]
     outroot = args[args.index("--out") + 1] if "--out" in args else os.path.join(HERE, "out")
     S = json.load(open(src))
+    if "--theme" in args:
+        S["theme"] = args[args.index("--theme") + 1]
+    S.setdefault("theme", theme_for())
+    print("theme:", S["theme"])
     slug = S.get("slug") or os.path.splitext(os.path.basename(src))[0]
     work = os.path.join(outroot, slug); os.makedirs(work, exist_ok=True)
     cache = os.path.join(HERE, ".tts_cache"); os.makedirs(cache, exist_ok=True)
@@ -110,6 +123,10 @@ def main():
         t += s["_dur"]
     S["_total"], S["_caps"] = t, caps
     json.dump(S, open(f"{work}/data.json", "w"), ensure_ascii=False, indent=1)
+    if "--preview" in args:  # only render still frames near the end of each scene's speech
+        ts = ",".join(f"{s['_start'] + min(s['_dur'] - 0.4, s['_speech'][1] - 0.2):.2f}" for s in scenes)
+        sh("node", os.path.join(HERE, "render.js"), f"{work}/data.json", f"{work}/preview.png", "30", ts)
+        print(f"{work}/preview.png"); return
     print(f"{len(scenes)} scenes, {t:.1f}s")
 
     # ---- video
