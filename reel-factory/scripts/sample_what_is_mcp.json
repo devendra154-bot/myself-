@@ -1,0 +1,29 @@
+{
+ "slug": "what-is-mcp",
+ "topic": "AI EXPLAINED",
+ "post_caption": "MCP explained in 40 seconds 🔌 The USB-C port for AI: one standard plug that lets Claude, ChatGPT and Cursor work with your Gmail, GitHub, Figma and more.\n\nSave this for later and share it with your tech friend 🚀\nFollow @devinventor for daily AI, ECE and tech tips.",
+ "hashtags": ["#MCP","#AI","#ArtificialIntelligence","#AITools","#ClaudeAI","#ChatGPT","#TechTelugu","#ECE","#Engineering","#DevInventor","#reels"],
+ "scenes": [
+  {"label":"AI 101","title":"What is *MCP*?","preset":"emoji","emoji":"🔌","chips":[{"t":"Claude","c":"y"},{"t":"ChatGPT","c":"g"},{"t":"Cursor","c":"b"}],
+   "voice":"[excited] అందరూ MCP, MCP అంటున్నారు… అసలు MCP అంటే ఏంటి? Forty seconds లో చెప్తా!",
+   "caption":"Everyone's talking about *MCP*. What is it? Here's *40* seconds."},
+  {"label":"THE PROBLEM","title":"AI is smart, but *stuck*","html":"<div class='panel r col' data-a='pop' style='width:520px'><span class='em e2'>🤖</span><span class='chip r'>LOCKED IN A BOX 🔒</span></div><div class='row'><span class='chip r' data-a='pop'>Gmail ✗</span><span class='chip r' data-a='pop'>Drive ✗</span><span class='chip r' data-a='pop'>GitHub ✗</span></div>",
+   "voice":"మీ AI చాలా smart, కానీ మీ Gmail, Drive, GitHub ని touch కూడా చేయలేదు. ఒక box లో lock అయిపోయింది.",
+   "caption":"Your AI is smart, but it can't touch your *Gmail*, *Drive* or *GitHub*."},
+  {"label":"MCP =","title":"Model *Context* Protocol","preset":"emoji","emoji":"🔌","chips":[{"t":"USB-C for AI","c":"fy"}],
+   "voice":"MCP అంటే Model Context Protocol. Simple గా చెప్పాలంటే, AI కి USB-C port లాంటిది.",
+   "caption":"MCP means Model Context Protocol. A *USB-C* port for AI."},
+  {"label":"HOW IT WORKS","title":"One plug, *every* tool","preset":"hub","left":["Claude","ChatGPT"],"center":"MCP","right":["Gmail","GitHub","Figma"],
+   "voice":"ఒక్కటే standard plug. ఏ AI అయినా, ఏ tool కి అయినా, direct గా connect అవుతుంది.",
+   "caption":"One standard plug. *Any* AI connects to *any* tool."},
+  {"label":"REAL EXAMPLE","title":"Just *ask* it","preset":"chat","msgs":[{"me":true,"t":"Mail the project report to sir"},{"t":"Done ✅ Sent from your Gmail"}],
+   "voice":"Report ని sir కి mail చెయ్ అని అడిగితే చాలు, AI నేరుగా మీ Gmail నుంచి పంపిస్తుంది.",
+   "caption":"Ask it to mail your report, and it sends it from your *Gmail*."},
+  {"label":"WHY IT MATTERS","title":"AI that *does* the work","preset":"list","items":[{"t":"Reads your files","e":"📂"},{"t":"Sends your emails","e":"📧"},{"t":"Builds your code","e":"💻"}],
+   "voice":"అంటే AI ఇక మాట్లాడటం మాత్రమే కాదు భాయ్, మీ పని కూడా చేస్తుంది.",
+   "caption":"AI doesn't just talk anymore. It *does* the work."},
+  {"preset":"cta","label":"SAVE THIS","title":"Save & *share*",
+   "voice":"[excited] Save చేసుకో, friend కి share చెయ్. ఇలాంటి AI tips కోసం Dev Inventor ని follow అవ్వండి!",
+   "caption":"Save it, share it, and follow *Dev* *Inventor!*"}
+ ]
+}
