@@ -1,0 +1,35 @@
+{
+ "1": {"tag":"LLM","title":"AI Skills Roadmap","chunks":[
+  ["Mana Ravi ki pedda doubt ra...","మన రవి కి పెద్ద doubt రా...", {"k":"hero","big":"RAVI'S DOUBT","sub":"🤔"}],
+  ["AI nerchukovali, kani ekkada start cheyali?","AI నేర్చుకోవాలి, కానీ ఎక్కడ start చేయాలి?", {"k":"question","big":"Where to start?"}],
+  ["Simple ra mama — Step 1: LLM!","Simple రా మామ, Step one: LLM!", {"k":"step","n":"01","big":"LLM"}],
+  ["LLM ante Large Language Model.","LLM అంటే Large Language Model.", {"k":"expand","big":"L · L · M","sub":"Large Language Model"}],
+  ["ChatGPT, Claude — anni LLMs ye.","ChatGPT, Claude, అన్నీ LLMs ఏ.", {"k":"chips","items":["ChatGPT","Claude","Gemini","Llama"]}],
+  ["Kotla words chadivi, next word guess chestundi.","కోట్ల words చదివి, next word guess చేస్తుంది.", {"k":"predict","big":"AI is ___","sub":"→ awesome"}],
+  ["Nerchuko: Prompting, Tokens, API calls.","నేర్చుకో: Prompting, Tokens, API calls.", {"k":"carousel","items":["Prompting","Tokens","API Calls"]}],
+  ["Kani oka problem undi...","కానీ ఒక problem ఉంది...", {"k":"alert","big":"BUT..."}],
+  ["LLM ki nee company data teliyadu!","LLM కి నీ company data తెలియదు!", {"k":"alert","big":"No Private Data ❌"}],
+  ["Solution? Part 2 lo cheptha. Follow chey!","Solution? Part two లో చెప్తా. Follow చెయ్!", {"k":"outro","big":"PART 2 →","sub":"Follow for more"}]
+ ]},
+ "2": {"tag":"DB + RAG","title":"AI Skills Roadmap","chunks":[
+  ["Ravi back! Problem gurthunda?","రవి back! Problem గుర్తుందా?", {"k":"hero","big":"RAVI IS BACK","sub":"Part 2"}],
+  ["LLM ki nee data teliyadu.","LLM కి నీ data తెలియదు.", {"k":"alert","big":"No Private Data ❌"}],
+  ["Step 2: Database nerchuko.","Step two: Database నేర్చుకో.", {"k":"step","n":"02","big":"DATABASE"}],
+  ["SQL tho data store chey, Vector DB tho meaning store chey.","SQL తో data store చెయ్, Vector DB తో meaning store చెయ్.", {"k":"chips","items":["SQL","PostgreSQL","Vector DB","pgvector"]}],
+  ["Step 3: RAG — Retrieval Augmented Generation.","Step three: RAG, Retrieval Augmented Generation.", {"k":"step","n":"03","big":"RAG"}],
+  ["Question vachinappudu, DB nunchi correct info techi...","Question వచ్చినప్పుడు, DB నుంచి correct info తెచ్చి...", {"k":"flow","items":["Question","Database","Context"]}],
+  ["LLM ki istham. Appudu answer perfect!","LLM కి ఇస్తాం. అప్పుడు answer perfect!", {"k":"flow","items":["Context","LLM","Answer ✅"]}],
+  ["Nerchuko: Embeddings, Chunking, Retrieval.","నేర్చుకో: Embeddings, Chunking, Retrieval.", {"k":"carousel","items":["Embeddings","Chunking","Retrieval"]}],
+  ["Kani AI ki chetulu levu ra... Part 3 lo!","కానీ AI కి చేతులు లేవు రా... Part three లో!", {"k":"outro","big":"PART 3 →","sub":"Follow for more"}]
+ ]},
+ "3": {"tag":"MCP","title":"AI Skills Roadmap","chunks":[
+  ["Final part! AI matladutundi, kani pani cheyyadu.","Final part! AI మాట్లాడుతుంది, కానీ పని చేయదు.", {"k":"hero","big":"FINAL PART","sub":"Part 3"}],
+  ["Step 4: MCP — Model Context Protocol.","Step four: MCP, Model Context Protocol.", {"k":"step","n":"04","big":"MCP"}],
+  ["AI ki USB cable laantidi ra idi!","AI కి USB cable లాంటిది రా ఇది!", {"k":"expand","big":"AI ⇄ TOOLS","sub":"Like a USB cable for AI"}],
+  ["Gmail, Calendar, Database — anni tools ki connect avutundi.","Gmail, Calendar, Database, అన్నీ tools కి connect అవుతుంది.", {"k":"chips","items":["Gmail","Calendar","Database","GitHub"]}],
+  ["Nerchuko: MCP server build cheyadam, Tools, APIs.","నేర్చుకో: MCP server build చేయడం, Tools, APIs.", {"k":"carousel","items":["MCP Server","Tools","APIs"]}],
+  ["Roadmap: LLM → Database → RAG → MCP.","Roadmap: LLM, Database, RAG, MCP.", {"k":"roadmap","items":["LLM","Database","RAG","MCP"]}],
+  ["Ravi ippudu AI Engineer! Nuvvu kuda avvachu.","రవి ఇప్పుడు AI Engineer! నువ్వు కూడా అవ్వచ్చు.", {"k":"hero","big":"AI ENGINEER 🚀","sub":"You can too"}],
+  ["Save chey, share chey!","Save చెయ్, share చెయ్!", {"k":"outro","big":"SAVE & SHARE","sub":"Follow for more"}]
+ ]}
+}
