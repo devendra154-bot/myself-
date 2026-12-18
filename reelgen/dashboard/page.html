@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevInventor reel studio</title>
+<meta name="claude:search" content="A dark, orange-accented reel studio dashboard for a 30-day Instagram plan of AI-in-Telugu reels, from 19 December to 17 January. It shows posting progress, a countdown to the next post, a content-mix donut, a calendar of suggested topics with scripts and Telugu captions, and an Upload button that publishes a ready reel. Like a content calendar or social media scheduler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--side:#111114;--card:#16161a;--card2:#1d1d22;--line:#26262d;--ink:#f5f3f0;--mut:#9a97a0;--or:#ff7a1a;--or2:#ffa04d;--gr:#3ddc6a;--rd:#ff5a4a;--bl:#5b8cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Anek Telugu",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--or2)}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:600;color:var(--ink);background:var(--card2)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh}
+.logo{display:flex;gap:10px;align-items:center}
+.logo svg{flex:none}
+.logo b{display:block;font-size:20px;line-height:1.1}
+.logo small{color:var(--mut);font-size:13px}
+.lbl{color:var(--mut);font-size:13px;margin:4px 8px -10px}
+nav{display:grid;gap:4px}
+nav a{display:flex;gap:12px;align-items:center;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:10px;min-height:44px}
+nav a:hover{background:var(--card2)}
+nav a.on{background:var(--or);color:#fff;font-weight:600}
+nav svg{width:18px;height:18px;flex:none}
+.promo{margin-top:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.promo b{display:block;margin-bottom:4px}
+.promo p{margin:0 0 10px;color:var(--mut);font-size:14px;line-height:1.4}
+.btn{background:var(--or);color:#fff;width:100%}
+.btn:hover{background:var(--or2)}
+.me{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--or),#c2410c);display:grid;place-items:center;font-weight:800;flex:none}
+.me small{display:block;color:var(--mut);font-size:13px}
+main{padding:22px clamp(14px,2.4vw,28px) 40px;display:grid;gap:18px;align-content:start}
+.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.top p{margin:0;color:var(--mut)}
+.top h1{margin:2px 0 0;font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:600}
+.pill{display:flex;gap:10px;align-items:center}
+.datep{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+.bell{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.bell i{position:absolute;top:4px;right:4px;background:var(--or);color:#fff;font-style:normal;font-size:12px;border-radius:999px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;animation:up .5s both}
+.card h2{font-size:18px;font-weight:600;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kpi{position:relative;overflow:hidden}
+.kpi .ic{position:absolute;right:16px;top:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--or);background:#ff7a1a22;color:var(--or)}
+.kpi .ic.g{border-color:var(--gr);background:#3ddc6a22;color:var(--gr)}
+.kpi span{color:var(--mut);font-size:15px}
+.kpi b{display:block;font-size:30px;line-height:1.2;margin:6px 0 2px;font-weight:600}
+.kpi small{font-size:14px;color:var(--mut)}
+.kpi small em{font-style:normal;color:var(--gr)}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c2410c,var(--or));border-radius:99px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar.g i{background:linear-gradient(90deg,#15803d,var(--gr))}
+.row2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.next h3{font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:6px 0 4px;font-weight:600}
+.tg{display:inline-block;background:#ff7a1a22;color:var(--or2);border:1px solid #ff7a1a55;border-radius:999px;padding:2px 12px;font-size:14px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.cd div{background:var(--card2);border-radius:12px;text-align:center;padding:10px 0}
+.cd b{display:block;font-size:30px;line-height:1.1;color:var(--or)}
+.cd small{color:var(--mut);font-size:13px}
+.cd .wide{grid-column:1/-1}
+.up{background:var(--or);color:#fff;width:100%;font-size:17px;min-height:52px;position:relative;overflow:hidden}
+.up::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff5 50%,transparent 70%);transform:translateX(-100%);animation:shine 2.6s infinite}
+.up:disabled{background:var(--card2);color:var(--mut);cursor:not-allowed}
+.up:disabled::after{display:none}
+.up.live{animation:pulse 1.2s infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #ff7a1a33}}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.two{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.two>*{flex:1 1 150px}
+.donut{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center}
+.donut svg{width:100%;max-width:200px}
+.leg{display:grid;gap:10px}
+.leg div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.leg i{width:10px;height:10px;border-radius:50%}
+.leg b{font-weight:500;color:var(--mut)}
+.legend{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.s-sug{background:#ffffff14;color:var(--mut)}.s-own{background:#5b8cff26;color:#9db8ff}.s-ready{background:#3ddc6a22;color:var(--gr)}.s-posted{background:#ff7a1a26;color:var(--or2)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:14px}
+.wk .h{color:var(--mut);text-align:center;font-size:14px}
+.cell{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:140px;display:flex;flex-direction:column;gap:6px;text-align:left;font-weight:400;position:relative;overflow:hidden;animation:up .45s both;transition:transform .2s,border-color .2s}
+.cell:hover{transform:translateY(-3px);border-color:var(--or)}
+.cell::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
+.cell .d{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.cell .d b{font-size:24px;line-height:1;color:var(--or)}
+.cell .d span{font-size:13px;color:var(--mut)}
+.cell .t{font-size:15px;line-height:1.25;flex:1}
+.cell .f{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.cell.today{border-color:var(--or);box-shadow:0 0 0 3px #ff7a1a33}
+.cell.empty{visibility:hidden}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.list{display:grid;gap:12px}
+.li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;background:none;padding:0;min-height:44px;text-align:left;font-weight:400}
+.li .n{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff}
+.li small{display:block;color:var(--mut);font-size:13px}
+.li .r{text-align:right;font-size:14px}
+.goal{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:16px}
+.goal .gi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ff7a1a22;color:var(--or)}
+.goal .gl{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.goal .gl b{font-weight:500}
+.goal .bar{margin-top:6px}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.4;counter-increment:s}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:800}
+.steps b{display:block}
+.ins{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;position:relative;overflow:hidden}
+.ins p{margin:0;color:var(--mut);max-width:60em}
+.ins h2{justify-content:flex-start}
+.ins .btn{width:auto}
+.ins svg.bg{position:absolute;right:220px;bottom:0;opacity:.18;pointer-events:none}
+dialog{border:1px solid var(--line);border-radius:20px;padding:0;width:min(760px,94vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #000a}
+dialog::backdrop{background:#000b}
+dialog[open]{animation:up .3s both}
+.dh{padding:20px 22px 16px;border-bottom:1px solid var(--line);position:relative;background:linear-gradient(135deg,#ff7a1a22,transparent 60%)}
+.dh h4{font-size:26px;line-height:1.15;margin:8px 50px 0 0;font-weight:600}
+.dh .meta{color:var(--mut);font-size:14px}
+.db{padding:18px 22px 22px;display:grid;gap:14px}
+.box{background:var(--card2);border-radius:14px;padding:14px}
+.box h5{margin:0 0 6px;font-size:16px;color:var(--or2);font-weight:600}
+.script p{margin:0 0 6px;padding-left:12px;border-left:3px solid var(--or)}
+pre{white-space:pre-wrap;margin:0;font:inherit}
+label{display:grid;gap:4px;font-size:15px;color:var(--mut)}
+input,textarea{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);width:100%}
+.x{position:absolute;right:14px;top:14px;min-width:44px;padding:0}
+.ok{background:var(--gr);color:#08210f}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;transition:transform .3s;z-index:9;max-width:90vw}
+.toast.on{transform:translate(-50%,0)}
+.conf{position:fixed;top:-20px;width:9px;height:13px;z-index:8;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.tog{display:flex;gap:10px;align-items:center;color:var(--ink);min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--or)}
+.rules{display:grid;gap:8px;margin:10px 0}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 44px;gap:8px}
+.rule button{padding:0}
+.auto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.thumb{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center}
+.thumb img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.req{background:#5b8cff26;color:#9db8ff}
+.cell.free .t{color:var(--mut)}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row3{grid-template-columns:1fr 1fr}.row3>:last-child{grid-column:1/-1}.auto{grid-template-columns:1fr}}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}aside .lbl,aside .promo,aside .me,.search{display:none}nav{display:flex;overflow-x:auto;flex:1 1 100%}nav a{flex:none}.row2,.row3,.thumb{grid-template-columns:1fr}.row3>:last-child{grid-column:auto}.donut{grid-template-columns:140px minmax(0,1fr)}.wk{grid-template-columns:repeat(2,minmax(0,1fr))}.wk .h,.cell.empty{display:none}.cell{min-height:110px}.ins{grid-template-columns:1fr}.ins svg.bg{display:none}}
+@media(max-width:480px){.kpis{grid-template-columns:1fr}.cd b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#ff7a1a"/><path d="M12 10h9a10 10 0 0 1 0 20h-9z" fill="none" stroke="#fff" stroke-width="4"/><circle cx="21" cy="20" r="3.4" fill="#fff"/></svg>
+    <div><b>DevInventor</b><small>Reel Studio</small></div>
+  </div>
+  <p class="lbl">Main menu</p>
+  <nav id="nav">
+    <a href="#overview" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Dashboard</a>
+    <a href="#calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+    <a href="#upcoming"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Upcoming</a>
+    <a href="#goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Goals</a>
+    <a href="#automation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Automation</a>
+    <a href="#howto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>How to post</a>
+  </nav>
+  <div class="promo"><b>🚀 Today's reel</b><p id="promoT">ఈరోజు reel చూసి Upload చేయండి.</p><button class="btn" id="promoB">Open today</button></div>
+  <div class="me"><div class="av">D</div><div><b>DevInventor</b><small>@devinventor2010</small></div></div>
+</aside>
+
+<main>
+  <div class="top" id="overview">
+    <div><p>నమస్తే, DevInventor 👋</p><h1>ఈరోజు మీ reel plan ఇదే.</h1></div>
+    <div class="pill"><div class="datep" id="today"></div><div class="bell" title="Videos ready"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i id="bellN">0</i></div></div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="row2">
+    <div class="card next" id="now" style="animation-delay:.1s"><p>Loading…</p></div>
+    <div class="card" style="animation-delay:.15s">
+      <h2>Content mix <span class="chip s-sug">30 reels</span></h2>
+      <div class="donut"><svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Content mix by pillar"></svg><div class="leg" id="leg"></div></div>
+    </div>
+  </div>
+
+  <div class="card" id="calendar" style="animation-delay:.2s">
+    <h2>Calendar · Dec 19 – Jan 17 <span class="legend"><span class="chip s-sug">Suggested</span><span class="chip s-own">My own</span><span class="chip s-ready">Ready</span><span class="chip s-posted">Posted</span></span></h2>
+    <div class="wk" id="cal"></div>
+  </div>
+
+  <div class="row3">
+    <div class="card" id="upcoming"><h2>Upcoming reels</h2><div class="list" id="up"></div></div>
+    <div class="card" id="goals"><h2>Goals progress</h2><div id="gl"></div></div>
+    <div class="card" id="howto"><h2>Post చేసే విధానం</h2>
+      <ol class="steps">
+        <li><span><b>టైమ్‌కి open చేయండి</b>Default 7 PM. Video ready అయితే button మెరుస్తుంది.</span></li>
+        <li><span><b>Check చేయండి</b>Video, తెలుగు caption ఒకసారి చూడండి.</span></li>
+        <li><span><b>Upload నొక్కండి</b>Confirm చేశాక Reel గా వెంటనే post.</span></li>
+        <li><span><b>30 నిమిషాలు active</b>Comments కి reply, Story share, 3 friends కి DM.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card" id="automation">
+    <h2>Automation <span class="chip s-sug" id="autoState">Off</span></h2>
+    <div class="auto">
+      <div class="box">
+        <h5>Auto post</h5>
+        <label class="tog"><input type="checkbox" id="aPost"> Video ready అయితే set చేసిన టైమ్‌కి auto post</label>
+        <label class="tog"><input type="checkbox" id="aStory"> Post తర్వాత Story కూడా పెట్టు</label>
+        <label class="tog"><input type="checkbox" id="aMake"> ప్రతి రోజు 5 PM కి ఆ రోజు video తయారు చేయి</label>
+      </div>
+      <div class="box">
+        <h5>Auto replies — comments</h5>
+        <label class="tog"><input type="checkbox" id="aReply"> Comments కి auto reply ఇవ్వు</label>
+        <label>Reply style (prompt)<textarea id="aPrompt" rows="3" placeholder="ఉదా: friendly గా Tanglish లో, short గా reply ఇవ్వు. Questions కి answer చెప్పు, follow అడుగు."></textarea></label>
+      </div>
+      <div class="box">
+        <h5>Keyword replies</h5>
+        <p class="note" style="margin:0">Comment లో ఈ word ఉంటే ఈ reply వెళ్తుంది.</p>
+        <div class="rules" id="rules"></div>
+        <button id="addRule">+ Rule add చేయి</button>
+      </div>
+    </div>
+    <div class="two" style="margin-top:14px"><button class="btn" id="aSave" style="flex:0 1 220px">Save automation</button><p class="note" id="aNote" style="flex:1 1 300px">ఇవి Claude scheduled task ద్వారా నడుస్తాయి. మీరు approve చేసిన తర్వాతే ఆన్ అవుతాయి.</p></div>
+  </div>
+
+  <div class="card" id="thumbs">
+    <h2>Thumbnail style — cinematic poster</h2>
+    <div class="thumb"><img id="thumbImg" alt="Sample cinematic poster cover for Day 1" src="__THUMB__"><div><p style="margin:0 0 8px">ప్రతి reel కి movie poster లాంటి cover: dark cinematic background, orange rim light, పెద్ద Telugu title, tagline, "release date" లాగా post date, కింద credits block. Marvel లాంటి blockbuster posters feel, కానీ మీ సొంత design — వేరే సినిమాల characters, logos వాడం.</p><p class="note">ప్రతి day లో "Thumbnail style" మార్చుకోవచ్చు.</p></div></div>
+  </div>
+
+  <div class="card ins">
+    <svg class="bg" width="220" height="110" viewBox="0 0 220 110" aria-hidden="true"><g fill="#ff7a1a"><rect x="20" y="80" width="22" height="30" rx="3" opacity=".5"/><rect x="60" y="62" width="22" height="48" rx="3" opacity=".65"/><rect x="100" y="44" width="22" height="66" rx="3" opacity=".8"/><rect x="140" y="24" width="22" height="86" rx="3"/></g><path d="M10 96 C70 90 120 60 180 14" stroke="#ffa04d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M168 10l16 2-4 15" stroke="#ffa04d" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <div><h2>✨ Growth insight</h2><p>Non-followers కి reach ఎక్కువగా DM shares వల్ల వస్తుంది. ప్రతి reel మొదటి 2 సెకన్లలో result చూపించి, చివర్లో "friend కి send చేయండి" అని అడగండి. Gap లేకుండా రోజూ 7 PM కి post చేయండి — గతంలో 16 రోజుల gap లో reach పడిపోయింది.</p></div>
+    <button class="btn" id="insB">Next reel script</button>
+  </div>
+</main>
+</div>
+
+<dialog id="dlg">
+  <div class="dh"><button class="x" id="dx" aria-label="Close">✕</button><div class="meta" id="dmeta"></div><h4 id="dt"></h4></div>
+  <div class="db">
+    <div class="box"><h5>ఎందుకు ఈ topic</h5><p id="dwhy" style="margin:0"></p></div>
+    <div class="box script"><h5>Script · Bunty voice · Tanglish</h5><div id="dscript"></div></div>
+    <div class="box"><h5>Instagram caption</h5><pre id="dcap"></pre><div class="two"><button id="dcopy">Copy caption</button></div></div>
+    <div class="box"><h5>Video</h5><p id="dvid" style="margin:0"></p></div>
+    <div class="box">
+      <h5>మార్చాలా? మీ సొంత content</h5>
+      <div style="display:grid;gap:10px">
+        <div class="two"><label>Post time<input type="time" id="ftime"></label><label>Topic<input id="ftitle" placeholder="మీ topic"></label></div>
+        <label>Caption<textarea id="fcap" rows="4" placeholder="ఖాళీగా వదిలేస్తే suggested caption వాడతాం"></textarea></label>
+        <div class="two"><label>Post date<input type="date" id="fdate" min="2026-12-19" max="2027-01-17"></label><label>Voice tone<select id="ftone"><option value="punchy">Punchy (Bunty default)</option><option value="calm">Calm teacher</option><option value="hype">High energy hype</option><option value="story">Storytelling</option><option value="funny">Funny / meme</option></select></label></div>
+        <div class="two"><label>Thumbnail style<select id="fthumb"><option value="poster">Cinematic movie poster</option><option value="bold">Bold big text</option><option value="minimal">Clean minimal</option></select></label><label>Story<select id="fstory"><option value="">Story వద్దు</option><option value="after">Post తర్వాత Story</option><option value="before">Post కి 1 గంట ముందు teaser Story</option></select></label></div>
+        <label>Video కి మీ మార్పులు (Claude కి note)<textarea id="fnote" rows="2" placeholder="ఉదా: 2nd scene లో ChatGPT బదులు Gemini చూపించు"></textarea></label>
+        <label>Video link (public https MP4)<input id="furl" type="url" placeholder="https://…/my-reel.mp4"></label>
+        <div class="two"><button class="ok" id="fsave">Save</button><button class="btn" id="fmake">Save + video తయారు చేయి</button><button id="freset">Suggestion కి తిరిగి</button></div>
+      </div>
+    </div>
+    <button class="up" id="dup">Instagram కి Upload</button>
+  </div>
+</dialog>
+
+<dialog id="ask" style="width:min(460px,92vw)">
+  <div class="db">
+    <h4 style="font-size:24px;margin:0">ఇప్పుడే post చేయాలా?</h4>
+    <p id="askt" style="margin:0;color:var(--mut)"></p>
+    <div class="two"><button class="up" id="askyes">అవును, Post చేయి</button><button id="askno">వద్దు</button></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="plan" type="application/json">__PLAN__</script>
+<script>
+{
+const PLAN=JSON.parse(document.getElementById('plan').textContent);
+const IG='17841438668007868', SRV='Windsor.ai for Social Media';
+const START_FOLLOWERS=134, START_VIEWS=13700;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const id=n=>'d'+pad(n);
+let S={}, db=null, mcp=null, cur=null;
+const parse=(ds,t)=>{const[y,m,d]=ds.split('-').map(Number);const[h,mi]=(t||'19:00').split(':').map(Number);return new Date(y,m-1,d,h,mi)};
+const todayStr=()=>{const n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())};
+const view=p=>{const s=S[id(p.n)]||{};return{...p,date:s.date||p.date,tone:s.tone||'punchy',thumb:s.thumb||'poster',story:s.story||'',note:s.note||'',request:s.request||null,time:s.time||p.time,title:s.title||p.title,cap:s.cap||p.cap,url:s.url||'',posted:s.posted||null,own:!!(s.title||s.cap||(s.url&&!s.auto))}};
+const status=v=>v.posted?['posted','Posted']:v.url?['ready','Ready']:v.request?['req','Video request']:v.own?['own','My own']:['sug','Suggested'];
+const fmtD=ds=>parse(ds).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const t12=t=>{const[h,m]=t.split(':').map(Number);return (h%12||12)+':'+pad(m)+(h<12?' AM':' PM')};
+const okUrl=u=>/^https:\/\/\S+$/i.test(u);
+const ICON={
+ post:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>',
+ ready:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>',
+ clock:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ grow:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>'};
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),3500)}
+function confetti(){const cs=['#ff7a1a','#ffa04d','#3ddc6a','#fff','#c2410c'];for(let i=0;i<60;i++){const e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=cs[i%5];e.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}}
+const fill=()=>requestAnimationFrame(()=>document.querySelectorAll('.bar i[data-w]').forEach(i=>i.style.width=i.dataset.w));
+
+const sorted=()=>PLAN.map(view).sort((a,b)=>parse(a.date,a.time)-parse(b.date,b.time));
+function nextDay(){const now=new Date();return sorted().find(v=>!v.posted&&parse(v.date,v.time).getTime()+6*36e5>now)||null}
+
+function drawKpis(){const vs=PLAN.map(view);const p=vs.filter(v=>v.posted).length,r=vs.filter(v=>v.url&&!v.posted).length,o=vs.filter(v=>v.own).length;const nx=nextDay();
+  $('bellN').textContent=r;
+  const k=[
+   ['Reels posted',p+' / 30',`<em>${Math.round(p/30*100)}%</em> of the plan`,ICON.post,'',p/30],
+   ['Videos ready',r,'Upload కి సిద్ధంగా ఉన్నాయి',ICON.ready,'g',r/30],
+   ['Next post',nx?`Day ${nx.n}`:'Done',nx?`${fmtD(nx.date)} · ${t12(nx.time)}`:'అన్నీ పూర్తయ్యాయి',ICON.clock,'',null],
+   ['My own topics',o,'మిగతావి suggested',ICON.grow,'g',o/30]];
+  $('kpis').innerHTML=k.map(([l,v,s,ic,c,w],i)=>`<div class="card kpi" style="animation-delay:${i*60}ms"><div class="ic ${c}">${ic}</div><span>${l}</span><b>${esc(v)}</b><small>${s}</small>${w==null?'':`<div class="bar ${c}"><i data-w="${Math.max(2,w*100)}%"></i></div>`}</div>`).join('')}
+
+function drawNow(){const v=nextDay();const el=$('now');
+  if(!v){el.innerHTML='<h2>Next reel</h2><h3>30 రోజులూ పూర్తయ్యాయి! 🎉</h2>';return}
+  el.innerHTML=`<h2>Next reel <span class="tg">Day ${v.n} · ${esc(fmtD(v.date))} · ${esc(t12(v.time))}</span></h2><h3>${esc(v.title)}</h3>
+  <div class="cd" id="cd"></div>
+  <button class="up" id="nowup">Instagram కి Upload</button>
+  <p class="note" id="nownote"></p>
+  <div class="two"><button id="nowopen">Script & caption</button></div>`;
+  $('nowopen').onclick=()=>openDay(v.n);$('nowup').onclick=()=>askPost(v.n);
+  $('promoT').textContent=`Day ${v.n}: ${v.title}`;
+  tick()}
+function tick(){const v=nextDay();if(!v||!$('cd'))return;const ms=parse(v.date,v.time)-new Date();const live=ms<=0;
+  const s=Math.max(0,ms/1e3|0);$('cd').innerHTML=live?'<div class="wide"><b>ఇప్పుడే!</b><small>post టైమ్ వచ్చింది</small></div>':
+   [[s/86400|0,'రోజులు'],[s/3600%24|0,'గంటలు'],[s/60%60|0,'నిమిషాలు'],[s%60,'సెకన్లు']].map(([n,l])=>`<div><b>${pad(n)}</b><small>${l}</small></div>`).join('');
+  const b=$('nowup');b.disabled=!v.url;b.classList.toggle('live',!!v.url&&live);
+  $('nownote').textContent=v.url?(live?'Video ready — Upload నొక్కండి.':'Video ready. ముందే post చేయాలన్నా చేయొచ్చు.'):'ఈ రోజు video ఇంకా ready కాలేదు. Day తెరిచి video link పెట్టండి.'}
+
+function drawDonut(){const m={};PLAN.forEach(p=>{const k=p.pillar.split(/[:(]/)[0].trim();m[k]=(m[k]||0)+1});
+  let e=Object.entries(m).sort((a,b)=>b[1]-a[1]);if(e.length>5){const rest=e.slice(4).reduce((a,x)=>a+x[1],0);e=e.slice(0,4).concat([['Other',rest]])}
+  const cs=['#ff7a1a','#ffa04d','#c2410c','#ffd0a1','#5a2a10'];const R=70,C=2*Math.PI*R;let off=0;
+  $('donut').innerHTML=e.map(([k,n],i)=>{const L=n/30*C;const s=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${cs[i]}" stroke-width="28" stroke-dasharray="${L-2} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"><animate attributeName="stroke-dasharray" from="0 ${C}" to="${L-2} ${C}" dur=".9s" fill="freeze"/></circle>`;off+=L;return s}).join('')+
+   `<text x="100" y="98" text-anchor="middle" fill="#f5f3f0" font-size="30" font-weight="600">30</text><text x="100" y="120" text-anchor="middle" fill="#9a97a0" font-size="13">reels</text>`;
+  $('leg').innerHTML=e.map(([k,n],i)=>`<div><i style="background:${cs[i]}"></i><span>${esc(k)}</span><b>${n} · ${Math.round(n/30*100)}%</b></div>`).join('')}
+
+function drawCal(){const first=parse(PLAN[0].date);const lead=(first.getDay()+6)%7;const ts=todayStr();
+  const heads=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(h=>`<div class="h">${h}</div>`).join('');
+  const blanks=Array.from({length:lead},()=>'<div class="cell empty"></div>').join('');
+  const by={};sorted().forEach(v=>(by[v.date]=by[v.date]||[]).push(v));
+  $('cal').innerHTML=heads+blanks+PLAN.map((p,i)=>{const ds=p.date,list=by[ds]||[];const v=list[0];
+    if(!v)return `<div class="cell free" style="--c:#333;animation-delay:${i*20}ms"><div class="d"><b>·</b><span>${esc(fmtD(ds))}</span></div><div class="t">Free day</div></div>`;
+    const[k,l]=status(v);
+    return `<button class="cell${ds===ts?' today':''}" data-n="${v.n}" style="--c:${esc(v.c[0])};animation-delay:${i*20}ms">
+      <div class="d"><b>${v.n}</b><span>${esc(fmtD(ds))}</span></div>
+      <div class="t">${esc(v.title)}${list.length>1?` <small style="color:var(--or2)">+${list.length-1} more</small>`:''}</div>
+      <div class="f"><span>${esc(t12(v.time))}</span><span class="chip s-${k}">${l}</span></div></button>`}).join('')}
+
+function drawUp(){const now=new Date();const vs=sorted().filter(v=>!v.posted&&parse(v.date,v.time).getTime()+6*36e5>now).slice(0,5);
+  $('up').innerHTML=vs.length?vs.map(v=>{const[k,l]=status(v);return `<button class="li" data-n="${v.n}"><span class="n" style="background:${esc(v.c[0])}">${v.n}</span><span>${esc(v.title)}<small>${esc(fmtD(v.date))} · ${esc(t12(v.time))}</small></span><span class="r"><span class="chip s-${k}">${l}</span></span></button>`}).join(''):'<p class="note">అన్ని reels post అయ్యాయి.</p>'}
+$('up').addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(c)openDay(+c.dataset.n)});
+
+function drawGoals(){const p=PLAN.map(view).filter(v=>v.posted).length;
+  const g=[[ICON.grow,'Followers goal',`${START_FOLLOWERS} → 1,000`,'start: 134',START_FOLLOWERS/1000],
+           [ICON.post,'Views goal',`${(START_VIEWS/1000).toFixed(1)}K → 1M`,'last 30 days: ~13.7K',START_VIEWS/1e6],
+           [ICON.clock,'Daily streak',`${p} / 30 days`,'gap లేకుండా రోజూ',p/30]];
+  $('gl').innerHTML=g.map(([ic,l,v,s,w])=>`<div class="goal"><div class="gi">${ic}</div><div><div class="gl"><b>${l}</b><span>${v}</span></div><div class="bar"><i data-w="${Math.max(1.5,w*100)}%"></i></div><small class="note" style="margin:4px 0 0;display:block">${s}</small></div></div>`).join('')+
+   '<p class="note">Starting numbers: Instagram insights, Dec 2026. Upload ల తర్వాత progress update అవుతుంది.</p>'}
+
+$('cal').addEventListener('click',e=>{const c=e.target.closest('.cell[data-n]');if(c)openDay(+c.dataset.n)});
+$('promoB').onclick=$('insB').onclick=()=>{const v=nextDay();if(v)openDay(v.n)};
+
+function openDay(n){cur=n;const p=PLAN[n-1],v=view(p),[k,l]=status(v);const d=$('dlg');
+  $('dmeta').innerHTML=`<span class="chip s-${k}">${l}</span> Day ${n} · ${esc(fmtD(v.date))} · ${esc(t12(v.time))} · ${esc(p.pillar)}`;
+  $('dt').textContent=v.title;$('dwhy').textContent=p.why;
+  $('dscript').innerHTML=p.script.length?p.script.map(s=>`<p>${esc(s)}</p>`).join(''):'<p>ఈ రోజుకి video ఇప్పటికే తయారుగా ఉంది (Claude Code desktop setup reel).</p>';
+  $('dcap').textContent=v.cap;
+  $('dvid').innerHTML=v.posted?`Posted ✓ ${esc(new Date(v.posted.at).toLocaleString('en-IN'))}`:v.url?`Ready: <a href="${esc(v.url)}" target="_blank" rel="noopener">video తెరవండి</a>`:v.request?`Video request పంపారు (${esc(new Date(v.request.at).toLocaleString('en-IN'))}). Claude తయారు చేశాక ఇక్కడ link వస్తుంది.`:'Video ఇంకా ready కాలేదు. Auto video తయారైతే ఇక్కడ link వస్తుంది, లేదా కింద మీ link పెట్టండి.';
+  const s=S[id(n)]||{};$('fdate').value=v.date;$('ftone').value=v.tone;$('fthumb').value=v.thumb;$('fstory').value=v.story;$('fnote').value=v.note;$('ftime').value=v.time;$('ftitle').value=s.title||'';$('fcap').value=s.cap||'';$('furl').value=s.url||'';
+  $('dup').disabled=!v.url||!!v.posted;$('dup').textContent=v.posted?'Already posted ✓':'Instagram కి Upload';
+  if(!d.open)d.showModal()}
+$('dx').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('dcopy').onclick=async()=>{try{await navigator.clipboard.writeText(view(PLAN[cur-1]).cap);toast('Caption copy అయింది')}catch{toast('Copy కుదరలేదు — text select చేసి copy చేయండి')}};
+$('dup').onclick=()=>askPost(cur);
+
+async function save(n,patch){const k=id(n);const next={...(S[k]||{}),...patch};for(const f in next)if(next[f]===''||next[f]==null)delete next[f];
+  if(!db){toast('Save కుదరలేదు — sign in అవసరం');return false}
+  try{await db.doc('days/'+k).set(next);S[k]=next;redraw();return true}catch(e){toast('Save fail: '+(e.message||e));return false}}
+async function saveForm(extra){const u=$('furl').value.trim();if(u&&!okUrl(u)){toast('Video link https:// తో మొదలవ్వాలి');return false}
+  const P=PLAN[cur-1],t=$('ftime').value||P.time,dt=$('fdate').value||P.date,s=S[id(cur)]||{};
+  return save(cur,{time:t===P.time?'':t,date:dt===P.date?'':dt,tone:$('ftone').value==='punchy'?'':$('ftone').value,thumb:$('fthumb').value==='poster'?'':$('fthumb').value,story:$('fstory').value,note:$('fnote').value.trim(),
+    title:$('ftitle').value.trim(),cap:$('fcap').value.trim(),url:u,auto:u&&u===s.url?s.auto:'',...extra})}
+$('fsave').onclick=async()=>{if(await saveForm({})){toast('Saved ✓');openDay(cur)}};
+$('fmake').onclick=async()=>{if(await saveForm({request:{at:Date.now(),state:'waiting'}})){toast('Video request saved — Claude తదుపరి run లో తయారు చేస్తుంది');openDay(cur)}};
+$('freset').onclick=async()=>{const s=S[id(cur)]||{};if(await save(cur,{time:'',date:'',tone:'',thumb:'',story:'',note:'',request:'',title:'',cap:'',url:s.auto?s.url:''})){toast('Suggestion కి మార్చాం');openDay(cur)}};
+
+function askPost(n){const v=view(PLAN[n-1]);if(!v.url){toast('ముందు video link కావాలి');return}
+  cur=n;$('askt').textContent=`Day ${n}: "${v.title}" ఇప్పుడే @devinventor2010 లో Reel గా publish అవుతుంది. ఇది వెనక్కి తీసుకోలేం.`;$('ask').showModal()}
+$('askno').onclick=()=>$('ask').close();
+$('askyes').onclick=async()=>{const n=cur,v=view(PLAN[n-1]);const b=$('askyes');b.disabled=true;b.textContent='Posting…';
+  try{if(!mcp)throw new Error('Windsor connector అందుబాటులో లేదు');
+    const r=await mcp.callTool(SRV,'instagram_create_video_post',{account:IG,video_url:v.url,caption:v.cap,share_to_feed:true,is_ai_generated:true});
+    const pl=r?.payload;const mid=(pl&&typeof pl==='object')?(pl.id||pl.media_id||pl.data?.id||''):'';
+    await save(n,{posted:{at:Date.now(),id:String(mid||'')}});$('ask').close();$('dlg').open&&$('dlg').close();confetti();toast('Posted! 🎉 ఇప్పుడు 30 నిమిషాలు comments కి reply ఇవ్వండి');
+  }catch(e){toast('Post కాలేదు: '+(e?.message||e?.code||e))}
+  b.disabled=false;b.textContent='అవును, Post చేయి'};
+
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x===a))}));
+$('today').textContent='📅 '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+
+let A={rules:[]};
+function drawRules(){$('rules').innerHTML=(A.rules||[]).map((r,i)=>`<div class="rule"><input aria-label="Keyword" data-i="${i}" data-k="kw" value="${esc(r.kw)}" placeholder="AI30"><input aria-label="Reply" data-i="${i}" data-k="reply" value="${esc(r.reply)}" placeholder="DM చేశాను! 🚀"><button data-del="${i}" aria-label="Remove rule">✕</button></div>`).join('')||'<p class="note" style="margin:0">ఇంకా rules లేవు.</p>'}
+function drawAuto(){['aPost','aStory','aMake','aReply'].forEach(k=>$(k).checked=!!A[k]);if(document.activeElement!==$('aPrompt'))$('aPrompt').value=A.prompt||'';drawRules();
+  const on=['aPost','aStory','aMake','aReply'].filter(k=>A[k]).length;$('autoState').textContent=on?on+' on':'Off';$('autoState').className='chip '+(on?'s-ready':'s-sug');
+  $('aNote').textContent=A.approved?'Claude scheduled task నడుస్తోంది — ఇక్కడ మార్పులు తదుపరి run లో apply అవుతాయి.':'ఇవి Claude scheduled task ద్వారా నడుస్తాయి. Chat లో మీరు approve చేసిన తర్వాతే ఆన్ అవుతాయి.'}
+$('rules').addEventListener('input',e=>{const t=e.target;if(t.dataset.i!=null)A.rules[+t.dataset.i][t.dataset.k]=t.value});
+$('rules').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){A.rules.splice(+d.dataset.del,1);drawRules()}});
+$('addRule').onclick=()=>{A.rules=[...(A.rules||[]),{kw:'',reply:''}];drawRules();$('rules').querySelector('.rule:last-child input')?.focus()};
+$('aSave').onclick=async()=>{if(!db){toast('Save కుదరలేదు — sign in అవసరం');return}
+  const next={...A,prompt:$('aPrompt').value.trim(),rules:(A.rules||[]).filter(r=>r.kw.trim()&&r.reply.trim()).map(r=>({kw:r.kw.trim(),reply:r.reply.trim()}))};['aPost','aStory','aMake','aReply'].forEach(k=>next[k]=$(k).checked);
+  try{await db.doc('auto/settings').set(next);A=next;drawAuto();toast('Automation saved ✓')}catch(e){toast('Save fail: '+(e.message||e))}};
+drawAuto();
+function redraw(){drawKpis();drawNow();drawDonut();drawCal();drawUp();drawGoals();fill()}
+redraw();setInterval(tick,1000);
+
+(async()=>{
+  const timer=setTimeout(()=>toast('Saved data load అవ్వడం ఆలస్యం అవుతోంది…'),10000);
+  try{db=await claude.use('db');
+    if(db)db.collection('days').onSnapshot(q=>{clearTimeout(timer);S={};q.docs.forEach(d=>S[d.id]=d.data());redraw();if(cur&&$('dlg').open)openDay(cur)},e=>{clearTimeout(timer);toast('Load fail: '+(e.message||e))});
+    if(db)db.doc('auto/settings').onSnapshot(s=>{if(s.exists){A={rules:[],...s.data()};A.rules=(A.rules||[]).map(r=>({...r}));drawAuto()}},()=>{});
+    else clearTimeout(timer);
+  }catch(e){clearTimeout(timer)}
+  try{mcp=await claude.use('mcp')}catch(e){}
+})();
+}
+</script>
+HOTSCRIPT
+</body>
+</html>

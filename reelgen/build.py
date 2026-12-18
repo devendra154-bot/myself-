@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Build one day's reel.
+
+    python3 build.py content/days.json 3            # renders out/day-03.mp4
+    python3 build.py content/days.json 3 --preview  # stills only
+
+Voice: ElevenLabs "Bunty - Punchy, Crisp and Reel King" (eleven_v3, Telugu).
+The ElevenLabs key is added by the environment's proxy; no key lives here.
+"""
+import json, subprocess, sys, os, hashlib, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+VOICE = "FZkK3TvQ0pjyDmT8fzIW"
+OUT = os.path.join(HERE, "out")
+os.makedirs(os.path.join(OUT, "vo"), exist_ok=True)
+
+
+def dur(f):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f],
+                                capture_output=True, text=True, check=True).stdout)
+
+
+def tts(text):
+    key = hashlib.sha1(text.encode()).hexdigest()[:16]
+    raw, wav = f"{OUT}/vo/{key}.mp3", f"{OUT}/vo/{key}.wav"
+    if not os.path.exists(wav):
+        body = json.dumps({"text": text, "model_id": "eleven_v3", "language_code": "te",
+                           "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}}).encode()
+        r = subprocess.run(["curl", "-sS", "-f", "-X", "POST", "--max-time", "180",
+                            f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128",
+                            "-H", "Content-Type: application/json", "-H", "xi-api-key: proxy-injected",
+                            "--data-binary", "@-", "-o", raw], input=body, capture_output=True)
+        if r.returncode:
+            raise SystemExit(f"voice failed: {r.stderr.decode()[:300]}")
+        trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", trim, wav], check=True)
+    return wav
+
+
+def main():
+    days_path, n = sys.argv[1], int(sys.argv[2])
+    preview = "--preview" in sys.argv
+    day = next(d for d in json.load(open(days_path)) if d["day"] == n)
+    spec = {"badge": day.get("badge", f"DAY {n}/30"), "palette": day.get("palette"), "scenes": []}
+    wavs = []
+    for sc in day["scenes"]:
+        sc = dict(sc)
+        wav = tts(sc["v"])
+        d = dur(wav)
+        sc["voiceDur"] = d
+        sc["dur"] = round(max(sc.get("min", 2.2), d + 0.55), 2)
+        sc.setdefault("cap", sc["v"])
+        spec["scenes"].append(sc)
+        wavs.append((wav, d))
+    total = sum(s["dur"] for s in spec["scenes"])
+    spec_path = f"{OUT}/day-{n:02d}.spec.json"
+    json.dump(spec, open(spec_path, "w"), ensure_ascii=False)
+    if preview:
+        cuts, t = [], 0
+        for s in spec["scenes"]:
+            cuts.append(round(t + s["dur"] * 0.7, 2)); t += s["dur"]
+        subprocess.run(["node", f"{HERE}/render.js", spec_path, f"{OUT}/day-{n:02d}", ",".join(map(str, cuts))], check=True)
+        print("preview", total); return
+    silent = f"{OUT}/day-{n:02d}.silent.mp4"
+    subprocess.run(["node", f"{HERE}/render.js", spec_path, silent], check=True)
+    # audio: voice per scene + music bed + whoosh at each cut
+    inp = ["-i", f"{HERE}/assets/music1.mp3"]
+    f = [f"[0:a]atrim=0:{total},volume=0.18,afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.5)}:d=1.5[m]"]
+    lab, k, t = ["[m]"], 1, 0.0
+    for (wav, d), s in zip(wavs, spec["scenes"]):
+        ms = int((t + 0.12) * 1000)
+        inp += ["-i", wav]; f.append(f"[{k}:a]volume=1.6,adelay={ms}|{ms}[a{k}]"); lab.append(f"[a{k}]"); k += 1
+        if t > 0:
+            wm = int(max(0, t - 0.25) * 1000)
+            inp += ["-i", f"{HERE}/assets/whoosh.mp3"]; f.append(f"[{k}:a]volume=0.45,adelay={wm}|{wm}[a{k}]"); lab.append(f"[a{k}]"); k += 1
+        t += s["dur"]
+    f.append("".join(lab) + f"amix=inputs={len(lab)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[out]")
+    mix = f"{OUT}/day-{n:02d}.m4a"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inp, "-filter_complex", ";".join(f), "-map", "[out]",
+                    "-t", str(total), "-ar", "44100", "-c:a", "aac", "-b:a", "192k", mix], check=True)
+    final = f"{OUT}/day-{n:02d}.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", mix, "-map", "0:v", "-map", "1:a",
+                    "-c", "copy", "-shortest", "-movflags", "+faststart", final], check=True)
+    print(final, round(total, 1))
+
+
+if __name__ == "__main__":
+    main()

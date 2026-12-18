@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anek Telugu";font-weight:500;src:url(node_modules/@fontsource/anek-telugu/files/anek-telugu-telugu-500-normal.woff2) format("woff2");unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC;}
+@font-face{font-family:"Anek Telugu";font-weight:700;src:url(node_modules/@fontsource/anek-telugu/files/anek-telugu-telugu-700-normal.woff2) format("woff2");unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC;}
+@font-face{font-family:"Anek Telugu";font-weight:800;src:url(node_modules/@fontsource/anek-telugu/files/anek-telugu-telugu-800-normal.woff2) format("woff2");unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#07070c}
+body{font-family:"Inter","Anek Telugu",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.blob{position:absolute;width:1100px;height:1100px;border-radius:50%;filter:blur(120px);opacity:.55}
+#b1{background:radial-gradient(circle,var(--c1) 0%,transparent 65%)}
+#b2{background:radial-gradient(circle,var(--c2) 0%,transparent 65%)}
+#b3{background:radial-gradient(circle,var(--c3) 0%,transparent 65%);opacity:.3}
+#grid{position:absolute;left:-200px;right:-200px;bottom:-200px;height:1300px;background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px);background-size:90px 90px;transform-origin:50% 0;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 40%)}
+.dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.25}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.65) 100%)}
+#brand{position:absolute;left:70px;top:150px;font:700 30px Inter;color:rgba(255,255,255,.78)}
+#brand b{color:var(--acc)}
+#series{position:absolute;right:70px;top:142px;font:800 28px Inter;padding:8px 20px;border-radius:30px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2)}
+#topbar{position:absolute;left:70px;right:70px;top:210px;height:10px;border-radius:10px;background:rgba(255,255,255,.12);overflow:hidden}
+#topfill{height:100%;width:0;background:linear-gradient(90deg,var(--acc),#ffd84d)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;mix-blend-mode:overlay}
+.scene{position:absolute;inset:0;opacity:0}
+.col{position:absolute;left:70px;right:70px;top:300px}
+.pill{display:inline-block;padding:14px 30px;border-radius:60px;font:800 34px Inter;letter-spacing:2px;background:var(--acc);color:#14080a}
+.big{font:900 104px/1.05 "Inter","Anek Telugu";letter-spacing:-2px}
+.mid{font:800 70px/1.12 "Inter","Anek Telugu";letter-spacing:-1px}
+.hl{display:inline-block;background:#ffd84d;color:#111;padding:0 18px;border-radius:14px;transform:rotate(-2deg)}
+.acc{color:var(--acc)}
+.emo{height:1em;width:1em;vertical-align:-0.13em;display:inline-block}
+.item{display:flex;align-items:center;gap:28px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);border-radius:28px;padding:26px 30px;margin-top:26px;font:800 50px/1.2 "Inter","Anek Telugu"}
+.item .n{flex:none;width:84px;height:84px;border-radius:22px;background:var(--acc);color:#14080a;display:flex;align-items:center;justify-content:center;font:900 46px Inter}
+.item .ie{flex:none;font-size:64px}
+.item small{display:block;font:600 34px/1.3 "Inter","Anek Telugu";color:rgba(255,255,255,.72);margin-top:6px}
+.vs{display:flex;gap:26px;margin-top:40px}
+.vs>div{flex:1;border-radius:30px;padding:34px 28px;text-align:center;font:800 46px/1.25 "Inter","Anek Telugu"}
+.vs .l{background:rgba(255,90,110,.14);border:3px solid #ff5a6e}
+.vs .r{background:rgba(61,220,151,.14);border:3px solid #3ddc97}
+.vs .lab{font:900 34px Inter;letter-spacing:3px;margin-bottom:18px}
+.vsx{text-align:center;font:900 60px Inter;margin-top:30px;color:#ffd84d}
+.card{border-radius:30px;padding:40px 36px;margin-top:34px;font:800 56px/1.25 "Inter","Anek Telugu"}
+.card .lab{font:900 36px Inter;letter-spacing:4px;margin-bottom:16px}
+.myth{background:rgba(255,90,110,.14);border:3px solid #ff5a6e}.myth .lab{color:#ff5a6e}
+.real{background:rgba(61,220,151,.14);border:3px solid #3ddc97}.real .lab{color:#3ddc97}
+.prompt{margin-top:34px;background:#0f0f16;border:2px solid var(--acc);border-radius:28px;padding:34px;font:600 40px/1.45 "JetBrains Mono","Anek Telugu";color:#e9e9f5;white-space:pre-wrap}
+.caret{display:inline-block;width:5px;height:1em;background:#ffd84d;vertical-align:-0.12em}
+.ctab{display:inline-flex;align-items:center;gap:18px;margin-top:40px;padding:30px 50px;border-radius:30px;background:var(--acc);color:#14080a;font:900 52px "Inter","Anek Telugu"}
+.cap{position:absolute;left:60px;right:60px;top:1440px;text-align:center}
+.capbox{display:inline-block;background:rgba(0,0,0,.74);border:2px solid rgba(255,255,255,.14);padding:20px 30px;border-radius:26px;font:700 50px/1.35 "Anek Telugu","Inter";max-width:960px}
+.capbox .w{opacity:.45}.capbox .w.on{opacity:1}.capbox .w.cur{color:#ffd84d;opacity:1}
+</style></head>
+<body><div id="stage">
+<div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+<div id="grid"></div><div id="dots"></div><div id="vig"></div>
+<div id="brand">@devinventor2010 · <b>AI TELUGU</b></div><div id="series"></div>
+<div id="topbar"><div id="topfill"></div></div>
+<div id="scenes"></div>
+<div class="cap"><div class="capbox" id="cap"></div></div>
+<div id="flash"></div>
+</div>
+<script>
+const SPEC = window.SPEC;
+const W = 1080, TR = 0.26;
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const E = {out: (x) => 1 - Math.pow(1 - x, 3), in: (x) => x * x * x, io: (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+  back: (x) => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); },
+  elastic: (x) => (x <= 0 ? 0 : x >= 1 ? 1 : Math.pow(2, -10 * x) * Math.sin((x * 10 - .75) * (2 * Math.PI) / 3) + 1)};
+const P = (t, s, d) => cl((t - s) / d);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+// **word** => highlight, *word* => accent
+const fmt = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>').replace(/\*(.+?)\*/g, '<span class="acc">$1</span>');
+const pal = SPEC.palette || ['#ff7a3d', '#6d4bff', '#13c4a3', '#ff8a4c'];
+const st = document.documentElement.style;
+st.setProperty('--c1', pal[0]); st.setProperty('--c2', pal[1]); st.setProperty('--c3', pal[2]); st.setProperty('--acc', pal[3]);
+document.getElementById('series').textContent = SPEC.badge || '';
+
+// build scenes
+let t0 = 0; const scenes = [];
+const root = document.getElementById('scenes');
+SPEC.scenes.forEach((sc, i) => {
+  const el = document.createElement('section'); el.className = 'scene';
+  const A = (html, a, at, extra = '') => `<div data-a="${a}" data-t="${at}" ${extra}>${html}</div>`;
+  let h = '<div class="col">';
+  const d = sc.dur;
+  if (sc.k === 'hook') {
+    h += (sc.pill ? A(`<span class="pill">${esc(sc.pill)}</span>`, 'pop', 0.05) : '');
+    (sc.lines || []).forEach((ln, j) => { h += A(`<div class="big" style="margin-top:${j ? 18 : 40}px">${fmt(ln)}</div>`, j === (sc.lines.length - 1) ? 'slam' : 'drop', 0.15 + j * 0.3); });
+    if (sc.emoji) h += A(`<div style="font-size:190px;margin-top:40px">${esc(sc.emoji)}</div>`, 'pop', 0.25 + (sc.lines || []).length * 0.3);
+  } else if (sc.k === 'list' || sc.k === 'steps') {
+    if (sc.title) h += A(`<div class="mid">${fmt(sc.title)}</div>`, 'up', 0.05);
+    const n = sc.items.length, gap = Math.min(1.1, Math.max(0.35, (d - 1.2) / n));
+    sc.items.forEach((it, j) => {
+      const lead = sc.k === 'steps' ? `<span class="n">${j + 1}</span>` : `<span class="ie">${esc(it.e || '✅')}</span>`;
+      h += A(`<div class="item">${lead}<div>${fmt(it.t)}${it.s ? `<small>${fmt(it.s)}</small>` : ''}</div></div>`, 'left', 0.5 + j * gap);
+    });
+  } else if (sc.k === 'vs') {
+    if (sc.title) h += A(`<div class="mid">${fmt(sc.title)}</div>`, 'up', 0.05);
+    h += `<div class="vs">${A(`<div class="lab">${esc(sc.l.lab)}</div>${fmt(sc.l.t)}`, 'left', 0.4, 'class="l"')}${A(`<div class="lab">${esc(sc.r.lab)}</div>${fmt(sc.r.t)}`, 'right', 0.8, 'class="r"')}</div>`;
+    if (sc.verdict) h += A(`<div class="vsx">${fmt(sc.verdict)}</div>`, 'pop', Math.max(1.4, d * 0.55));
+  } else if (sc.k === 'myth') {
+    h += A(`<div class="card myth"><div class="lab">MYTH ❌</div>${fmt(sc.myth)}</div>`, 'left', 0.1);
+    h += A(`<div class="card real"><div class="lab">REALITY ✅</div>${fmt(sc.real)}</div>`, 'rise', Math.max(1.2, d * 0.42));
+  } else if (sc.k === 'prompt') {
+    if (sc.title) h += A(`<div class="mid">${fmt(sc.title)}</div>`, 'up', 0.05);
+    h += A(`<div class="prompt"><span class="type" data-text="${esc(sc.prompt)}"></span></div>`, 'rise', 0.35);
+  } else if (sc.k === 'cta') {
+    (sc.lines || []).forEach((ln, j) => { h += A(`<div class="mid" style="margin-top:${j ? 16 : 30}px">${fmt(ln)}</div>`, 'pop', 0.05 + j * 0.25); });
+    if (sc.button) h += A(`<div class="ctab">${fmt(sc.button)}</div>`, 'slam', 0.7);
+    h += A(`<div class="ctab" style="background:#fff;margin-top:26px">🔔 Follow @devinventor2010</div>`, 'up', 1.2);
+  }
+  h += '</div>';
+  el.innerHTML = h; root.appendChild(el);
+  scenes.push({el, s: t0, e: t0 + d, tr: i % 3 === 0 ? 'zoom' : 'whip', sc});
+  t0 += d;
+});
+window.TOTAL = t0;
+
+// emoji → twemoji images
+(function () {
+  const re = /\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*/gu;
+  const tw = document.createTreeWalker(document.getElementById('stage'), NodeFilter.SHOW_TEXT); const nodes = [];
+  while (tw.nextNode()) nodes.push(tw.currentNode);
+  nodes.forEach((n) => {
+    const txt = n.textContent; re.lastIndex = 0; if (!re.test(txt)) return; re.lastIndex = 0;
+    const frag = document.createDocumentFragment(); let last = 0, m;
+    while ((m = re.exec(txt))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+      let e = m[0]; if (!e.includes('\u200D')) e = e.replace(/\uFE0F/g, '');
+      const img = document.createElement('img'); img.className = 'emo'; img.src = 'node_modules/@twemoji/svg/' + [...e].map((c) => c.codePointAt(0).toString(16)).join('-') + '.svg';
+      frag.appendChild(img); last = m.index + m[0].length;
+    }
+    if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last))); n.replaceWith(frag);
+  });
+})();
+
+const anims = []; scenes.forEach((s) => s.el.querySelectorAll('[data-a]').forEach((el) => anims.push({el, s, a: el.dataset.a, t: +el.dataset.t, d: 0.55})));
+const types = []; scenes.forEach((s) => s.el.querySelectorAll('.type').forEach((el) => types.push({el, s, text: el.dataset.text})));
+function style(a, p) {
+  switch (a) {
+    case 'pop': { const e = E.back(p); return [cl(p * 3), `translateY(${(1 - E.out(p)) * 40}px) scale(${0.4 + 0.6 * e})`]; }
+    case 'drop': { const e = E.back(p); return [cl(p * 3), `translateY(${(1 - e) * -120}px) rotate(${(1 - e) * -6}deg)`]; }
+    case 'slam': { const e = E.elastic(p); return [cl(p * 4), `scale(${2.2 - 1.2 * e})`]; }
+    case 'up': return [cl(p * 2), `translateY(${(1 - E.out(p)) * 70}px)`];
+    case 'left': return [cl(p * 2.5), `translateX(${(1 - E.back(p)) * -180}px)`];
+    case 'right': return [cl(p * 2.5), `translateX(${(1 - E.back(p)) * 180}px)`];
+    case 'rise': { const e = 1 - Math.pow(2, -10 * p); return [cl(p * 2), `translateY(${(1 - e) * 220}px) scale(${0.92 + 0.08 * e})`]; }
+    default: return [E.out(p), 'none'];
+  }
+}
+// captions: words timed across the scene's voice
+const capEl = document.getElementById('cap');
+let capScene = -1, capWords = [];
+function setCaption(i) {
+  if (capScene === i) return; capScene = i; capEl.replaceChildren(); capWords = [];
+  const words = String(SPEC.scenes[i].cap || '').split(/\s+/).filter(Boolean);
+  words.forEach((w, j) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w + (j < words.length - 1 ? ' ' : ''); capEl.appendChild(s); capWords.push(s); });
+  capEl.style.display = words.length ? '' : 'none';
+}
+const dots = document.getElementById('dots'); const DOTS = [];
+for (let i = 0; i < 24; i++) { const d = document.createElement('div'); d.className = 'dot'; dots.appendChild(d); DOTS.push({el: d, x: (i * 397) % 1080, y: (i * 733) % 1920, sp: 20 + (i * 13) % 50}); }
+
+window.render = function (t) {
+  document.getElementById('b1').style.transform = `translate(${-300 + Math.sin(t * .5) * 180}px,${-250 + Math.cos(t * .4) * 160}px)`;
+  document.getElementById('b2').style.transform = `translate(${350 + Math.cos(t * .45) * 200}px,${1100 + Math.sin(t * .35) * 200}px)`;
+  document.getElementById('b3').style.transform = `translate(${-100 + Math.sin(t * .3 + 1) * 300}px,${600 + Math.cos(t * .5) * 250}px)`;
+  document.getElementById('grid').style.transform = `perspective(700px) rotateX(62deg) translateY(${(t * 60) % 90}px)`;
+  DOTS.forEach((d) => { const y = ((d.y - t * d.sp) % 1920 + 1920) % 1920; d.el.style.transform = `translate(${d.x}px,${y}px)`; });
+  document.getElementById('topfill').style.width = cl(t / window.TOTAL) * 100 + '%';
+  let fl = 0;
+  scenes.forEach((s, i) => {
+    if (i > 0) fl = Math.max(fl, cl(1 - Math.abs(t - s.s) / 0.15));
+    if (t < s.s || t > s.e) { s.el.style.opacity = 0; s.el.style.visibility = 'hidden'; return; }
+    s.el.style.visibility = 'visible';
+    const lt = t - s.s, len = s.e - s.s;
+    const pin = i === 0 ? 1 : E.out(P(lt, 0, TR)), pout = i === scenes.length - 1 ? 0 : E.in(P(lt, len - TR, TR)), dir = i % 2 ? -1 : 1;
+    if (s.tr === 'zoom') { s.el.style.opacity = Math.min(pin, 1 - pout); s.el.style.transform = `scale(${(1.3 - .3 * pin) * (1 - .3 * pout)})`; }
+    else { s.el.style.opacity = cl(Math.min(pin * 1.4, (1 - pout) * 1.4)); s.el.style.transform = `translateX(${(1 - pin) * W * .9 * dir - pout * W * .9 * dir}px) skewX(${(-(1 - pin) + pout) * 8 * dir}deg)`; }
+    const bl = (1 - pin) * 14 + pout * 14; s.el.style.filter = bl > 0.5 ? `blur(${bl}px)` : 'none';
+    setCaption(i);
+    const prog = cl((lt - 0.1) / Math.max(0.5, (s.sc.voiceDur || len) - 0.1)); const cur = Math.floor(prog * capWords.length);
+    capWords.forEach((w, j) => { w.className = 'w' + (j < cur ? ' on' : j === cur ? ' cur' : ''); });
+  });
+  document.getElementById('flash').style.opacity = fl * 0.5;
+  anims.forEach((an) => { const p = P(t - an.s.s, an.t, an.d); const [o, tf] = style(an.a, p); an.el.style.opacity = o; an.el.style.transform = tf; });
+  types.forEach((ty) => { const lt = t - ty.s.s; const n = Math.floor(cl((lt - 0.6) * 28, 0, ty.text.length)); ty.el.innerHTML = esc(ty.text.slice(0, n)) + (n < ty.text.length || Math.floor(lt * 2.5) % 2 ? '<span class="caret"></span>' : ''); });
+};
+window.__ready = (async () => {
+  await Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
+  await Promise.all([...document.fonts].map((f) => f.load().catch(() => 0)));
+  await document.fonts.ready; window.render(0); return true;
+})();
+</script>
+</body></html>
