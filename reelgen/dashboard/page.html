@@ -620,7 +620,7 @@ redraw();drawRefsLib();drawTpl();drawAuto();drawRefs();drawThumb();setInterval(t
   const timer=setTimeout(()=>toast('Saved data is slow to load…'),10000);
   try{db=await claude.use('db');
     if(db){const done=()=>clearTimeout(timer),err=e=>{done();toast('Load failed: '+(e.message||e))};
-      db.collection('days').onSnapshot(q=>{done();S={};q.docs.forEach(d=>S[d.id]=d.data());redraw();if(cur&&$('dlg').open)openDay(cur)},err);
+      db.collection('days').onSnapshot(q=>{done();S={};q.docs.forEach(d=>S[d.id]=d.data());redraw();const ap=(location.hash.match(/approve=([\w-]+)/)||[])[1];if(ap&&!window._ap){window._ap=1;const v=byKey(ap);if(v&&v.url&&!v.posted)askPost(ap)}if(cur&&$('dlg').open)openDay(cur)},err);
       db.collection('plan').onSnapshot(q=>{EX={};q.docs.forEach(d=>EX[d.id]={...d.data(),key:d.id,date:d.data().date||d.id});redraw()},()=>{});
       db.collection('refill').onSnapshot(q=>{RF={};q.docs.forEach(d=>RF[d.id]=d.data());drawCal()},()=>{});
       db.collection('refs').onSnapshot(q=>{RFX=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.at-b.at);drawRefsLib()},()=>{});

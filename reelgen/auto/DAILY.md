@@ -27,7 +27,12 @@ Search the web for AI/tech launches or viral AI hacks from the last 24 h. If som
 ## Send for approval (do NOT post to Instagram)
 1. `URL=$(auto/upload.sh out/day-NN.mp4 <date>.mp4)`
 2. Save `days/<key>` in the dashboard db: url = URL, cap = final caption with hashtags (English letters). The dashboard then shows it as Ready.
-3. Gmail `send_message` to 2465devendra@gmail.com, subject "Today's reel is ready: <title>", htmlBody with: the title, a link to watch the video (URL), the full caption with hashtags, and a big link "Open dashboard to Approve & post" -> https://claude.ai/artifact/4DhnTcML7wbuRS58DvGHc5 . Say it will not go live until they press Approve & post.
+3. Gmail `send_message` to 2465devendra@gmail.com, subject "Approve today's reel: <title>". htmlBody (simple inline-styled HTML):
+   - title, date, "Goes live only after you approve"
+   - a "▶ Watch video" link to URL
+   - the full caption + hashtags in a box
+   - a big orange button (a link styled as a button: background #ff7a1a, white bold text, padding 16px 28px, border-radius 12px) "✅ Approve & post on Instagram" -> https://claude.ai/artifact/4DhnTcML7wbuRS58DvGHc5#approve=<key>
+   - one line: "The button opens your dashboard; tap 'Approve & post now' to confirm. Don't want it? Just ignore this email."
 4. If the db tools are missing, still send the email with the video link and caption.
 
 ## When the Windsor trial ends (owner's rule)
