@@ -46,6 +46,12 @@ main{padding:22px clamp(14px,2.4vw,28px) 40px;display:grid;gap:18px;align-conten
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;animation:up .5s both}
 .card h2{font-size:18px;font-weight:600;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
+.lvh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lvh button,.cr button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#ffffff0d;color:inherit;font:inherit;font-size:13px;cursor:pointer;min-height:40px}
+.lvk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.lk{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:12px}.lk small{color:var(--mut);display:block}.lk b{font-size:26px;display:block;font-variant-numeric:tabular-nums}.lk span{color:var(--mut);font-size:12px}
+.lvc svg{width:100%;height:150px;margin-top:14px;display:block}.lg{display:flex;gap:16px;font-size:12px;color:var(--mut);margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.lt{width:100%;border-collapse:collapse;font-size:13px}.lt th,.lt td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.lt th:nth-child(-n+2),.lt td:nth-child(-n+2){text-align:left}.lt .cap{white-space:normal;min-width:140px}.lt a{color:inherit}
+.cms{display:grid;gap:8px;max-height:420px;overflow:auto;margin-top:8px}.cm{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}.cm p{margin:2px 0 0}.cm small{color:var(--mut)}.cr{display:flex;gap:6px}.cr input{flex:1;min-width:0}
+@media(max-width:860px){.lvk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .kpi{position:relative;overflow:hidden}
 .kpi .ic{position:absolute;right:16px;top:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--or);background:#ff7a1a22;color:var(--or)}
@@ -189,6 +195,7 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
   <p class="lbl">Main menu</p>
   <nav id="nav">
     <a href="#overview" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Dashboard</a>
+    <a href="#live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg>Insta stats</a>
     <a href="#calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
     <a href="#refs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>References</a>
     <a href="#templates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Templates</a>
@@ -208,6 +215,18 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
   </div>
 
   <div class="kpis" id="kpis"></div>
+
+  <div class="card" id="live">
+    <div class="lvh"><h2 style="margin:0">Instagram live</h2><button id="lvRef">↻ Refresh</button></div>
+    <p class="note" id="lvMsg" style="margin:6px 0 12px">Loading…</p>
+    <div class="lvk" id="lvK"></div>
+    <div id="lvC" class="lvc"></div>
+    <div class="row2" style="margin-top:14px">
+      <div><h5 style="margin:0 0 8px">Latest reels</h5><div style="overflow-x:auto"><table class="lt"><thead><tr><th>Date</th><th>Reel</th><th>Views</th><th>Reach</th><th>Likes</th><th>Comments</th></tr></thead><tbody id="lvM"></tbody></table></div></div>
+      <div><div class="lvh"><h5 style="margin:0">Comments</h5><button id="lvAuto">⚡ Auto-reply with my rules</button></div><div id="lvCm" class="cms"></div></div>
+    </div>
+  </div>
+
 
   <div class="row2">
     <div class="card next" id="now"><p>Loading…</p></div>
@@ -452,7 +471,7 @@ function drawUp(){const vs=nextUp().slice(0,5);
 $('up').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c)openDay(c.dataset.k)});
 
 function drawGoals(){const p=items().filter(v=>v.posted).length;
-  const g=[[ICON.grow,'Followers goal',`${START_F} → 1,000`,'Start: 134',START_F/1000],[ICON.post,'Views goal',`${(START_V/1000).toFixed(1)}K → 1M`,'Last 30 days: ~13.7K',START_V/1e6],[ICON.clock,'Posting streak',`${p} reels`,'Post daily, no gaps',p/30]];
+  const LF=LIVE?.f||START_F,LV=LIVE&&LIVE.media.length?LIVE.media.reduce((a,x)=>a+(+x.media_views||0),0):START_V;const g=[[ICON.grow,'Followers goal',`${LF} → 1,000`,'Start: 134'+(LIVE?' · live':''),LF/1000],[ICON.post,'Views goal',`${(LV/1000).toFixed(1)}K → 1M`,'Last 30 days'+(LIVE?' · live':': ~13.7K'),LV/1e6],[ICON.clock,'Posting streak',`${p} reels`,'Post daily, no gaps',p/30]];
   $('gl').innerHTML=g.map(([ic,l,v,s,w])=>`<div class="goal"><div class="gi">${ic}</div><div><div class="gl"><b>${l}</b><span>${v}</span></div><div class="bar"><i data-w="${Math.max(1.5,Math.min(1,w)*100)}%"></i></div><small class="note" style="margin:4px 0 0;display:block">${s}</small></div></div>`).join('')+
    '<p class="note">Starting numbers from Instagram insights, Dec 2026.</p>'}
 
@@ -597,6 +616,50 @@ $('tSave').onclick=async()=>{const k=$('tDay').value;if(!k)return toast('Pick a 
   try{cv._exp=1;drawThumb();const blob=await new Promise((r,j)=>{try{cv.toBlob(b=>b?r(b):j(new Error('Could not export')),'image/jpeg',.9)}catch(er){j(er)}});cv._exp=0;drawThumb();
     const a=await assets.upload(blob);if(await save(k,{thumbUrl:a.url,thumbId:a.id,thumbLayers:JSON.stringify(LY)}))toast('Thumbnail saved to the reel ✓')}catch(e){cv._exp=0;drawThumb();toast('Save failed: '+(e.message||e))}};
 
+// live Instagram stats + comments (Windsor get_data while the trial/plan is active)
+let LIVE=null,REPLIED={};
+async function wd(fields,preset){const a={connector:'instagram',accounts:[IG],fields,reasoning:'reel studio dashboard stats'};if(preset)a.date_preset=preset;
+  for(let i=0;i<4;i++){const r=await mcp.callTool(SRV,'get_data',a);let p=r?.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}
+    if(p&&p.status==='done')return p.data||[];if(p&&Array.isArray(p.data)&&p.status!=='pending')return p.data;if(i<3)await new Promise(z=>setTimeout(z,5000))}
+  throw new Error('Instagram data is still loading — tap Refresh in a minute')}
+const nf=n=>n==null||isNaN(n)?'–':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':Math.round(n).toLocaleString('en-IN');
+async function loadLive(){if(!mcp){$('lvMsg').textContent='Open this dashboard in Claude (signed in) to see live stats.';return}
+  $('lvMsg').textContent='Loading live Instagram data…';$('lvRef').disabled=true;
+  try{const [u,d,m,c]=await Promise.all([wd(['followers_count','media_count']),wd(['date','reach','follower_count'],'last_30d'),
+      wd(['date','media_id','media_caption','media_permalink','media_reach','media_views','media_like_count','media_comments_count'],'last_30d'),
+      wd(['date','media_id','comment_id','comment_text','comment_username','comment_timestamp'],'last_30d')]);
+    LIVE={f:+(u[0]?.followers_count||0),posts:+(u[0]?.media_count||0),days:d.sort((a,b)=>a.date<b.date?-1:1),media:m.sort((a,b)=>a.date<b.date?1:-1),
+      comments:c.filter(x=>x.comment_id).sort((a,b)=>(a.comment_timestamp||'')<(b.comment_timestamp||'')?1:-1),at:Date.now()};
+    drawLive();drawGoals();if(db)try{await db.doc('stats/'+new Date().toISOString().slice(0,10)).set({f:LIVE.f,posts:LIVE.posts,reach:LIVE.days.slice(-1)[0]?.reach||0,at:Date.now()})}catch(e){}
+  }catch(e){const msg=String(e?.message||e?.code||e);$('lvMsg').textContent=/plan|trial|subscri|limit|402|403/i.test(msg)?'Windsor free trial has ended — stats pause until you buy a plan. Your last saved numbers are below.':'Could not load: '+msg;loadSaved()}
+  $('lvRef').disabled=false}
+async function loadSaved(){if(!db)return;try{const q=await db.collection('stats').get();const s=q.docs.map(d=>({date:d.id,...d.data()})).sort((a,b)=>a.date<b.date?-1:1);
+  if(s.length&&!LIVE){const l=s[s.length-1];LIVE={f:l.f,posts:l.posts,days:s.map(x=>({date:x.date,reach:x.reach,follower_count:0})),media:[],comments:[],at:l.at,saved:1};drawLive();drawGoals()}}catch(e){}}
+function drawLive(){const L=LIVE;if(!L)return;const days=L.days,nw=days.reduce((s,x)=>s+(+x.follower_count||0),0),rs=days.map(x=>+x.reach||0),avg=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0,
+  views=L.media.reduce((s,x)=>s+(+x.media_views||0),0);
+  $('lvMsg').textContent=(L.saved?'Saved numbers from ':'Live from Instagram · updated ')+new Date(L.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  $('lvK').innerHTML=[['Followers',nf(L.f),nw?'+'+nw+' in 30 days':'30-day change'],['Avg daily reach',nf(avg),'last 30 days'],['Reel views',nf(views),'posts from last 30 days'],['Total posts',nf(L.posts),'on your profile']]
+    .map(([a,b,c])=>`<div class="lk"><small>${a}</small><b>${b}</b><span>${esc(c)}</span></div>`).join('');
+  // followers progression = today's total minus new followers after each day
+  let run=L.f;const fl=[];for(let i=days.length-1;i>=0;i--){fl.unshift(run);run-=(+days[i].follower_count||0)}
+  const W=600,H=150,mx=Math.max(...rs,1),fmin=Math.min(...fl),fmax=Math.max(...fl,fmin+1),n=Math.max(days.length,1),bw=W/n;
+  const bars=rs.map((r,i)=>`<rect x="${(i*bw+bw*.15).toFixed(1)}" y="${(H-r/mx*(H-20)).toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${(r/mx*(H-20)).toFixed(1)}" rx="3" fill="#ff7a1a55"><title>${esc(days[i].date)}: reach ${r}</title></rect>`).join('');
+  const pts=fl.map((f,i)=>`${(i*bw+bw/2).toFixed(1)},${(H-12-(f-fmin)/(fmax-fmin)*(H-40)).toFixed(1)}`).join(' ');
+  $('lvC').innerHTML=days.length?`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Followers and reach, last 30 days">${bars}<polyline points="${pts}" fill="none" stroke="#3ddc6a" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="lg"><span><i style="background:#3ddc6a"></i>Followers ${nf(fl[0])} → ${nf(L.f)}</span><span><i style="background:#ff7a1a"></i>Daily reach</span></div>`:'';
+  $('lvM').innerHTML=L.media.slice(0,6).map(x=>`<tr><td>${esc(fmtD(x.date))}</td><td class="cap">${String(x.media_permalink||'').startsWith('https://')?`<a href="${esc(x.media_permalink)}" target="_blank" rel="noopener">${esc((x.media_caption||'Reel').slice(0,40))}</a>`:esc((x.media_caption||'Reel').slice(0,40))}</td><td>${nf(+x.media_views)}</td><td>${nf(+x.media_reach)}</td><td>${nf(+x.media_like_count)}</td><td>${nf(+x.media_comments_count)}</td></tr>`).join('')||'<tr><td colspan="6" class="note">No posts in the last 30 days.</td></tr>';
+  drawComments()}
+function ruleFor(t){t=String(t||'').toLowerCase();return (A.rules||[]).find(r=>r.kw&&t.includes(String(r.kw).toLowerCase()))}
+function drawComments(){const cs=(LIVE?.comments||[]).filter(c=>c.comment_username!=='devinventor2010').slice(0,20);
+  $('lvCm').innerHTML=cs.map(c=>{const r=ruleFor(c.comment_text),done=REPLIED[c.comment_id];return `<div class="cm"><div><b>@${esc(c.comment_username||'someone')}</b> <small>${esc(String(c.comment_timestamp||'').slice(0,10))}</small><p>${esc(c.comment_text)}</p></div>
+    ${done?'<span class="chip s-posted">Replied ✓</span>':`<div class="cr"><input aria-label="Reply" data-cid="${esc(c.comment_id)}" value="${esc(r?r.reply:'')}" placeholder="Write a reply…"><button data-send="${esc(c.comment_id)}">Reply</button></div>`}</div>`}).join('')||'<p class="note" style="margin:0">No comments in the last 30 days.</p>'}
+async function reply(cid,msg){await mcp.callTool(SRV,'instagram_reply_to_comment',{account:IG,comment_id:cid,message:msg});REPLIED[cid]=1;if(db)try{await db.doc('replied/'+cid).set({at:Date.now(),msg})}catch(e){}}
+$('lvCm').addEventListener('click',async e=>{const b=e.target.closest('[data-send]');if(!b)return;const cid=b.dataset.send,inp=document.querySelector(`input[data-cid="${CSS.escape(cid)}"]`),msg=inp.value.trim();
+  if(!msg)return toast('Write a reply first');b.disabled=true;b.textContent='Sending…';try{await reply(cid,msg);toast('Reply posted ✓');drawComments()}catch(er){toast('Not sent: '+(er?.message||er));b.disabled=false;b.textContent='Reply'}});
+$('lvAuto').onclick=async()=>{const todo=(LIVE?.comments||[]).filter(c=>!REPLIED[c.comment_id]&&c.comment_username!=='devinventor2010'&&ruleFor(c.comment_text));
+  if(!todo.length)return toast('No new comments match your keyword rules');if(!confirm(`Reply to ${todo.length} comment(s) using your keyword rules?`))return;
+  let ok=0;for(const c of todo){try{await reply(c.comment_id,ruleFor(c.comment_text).reply);ok++}catch(e){}}toast(`Replied to ${ok} comment(s) ✓`);drawComments()};
+$('lvRef').onclick=loadLive;
+
 // automation
 function drawRules(){$('rules').innerHTML=(A.rules||[]).map((r,i)=>`<div class="rule"><input aria-label="Keyword" data-i="${i}" data-k="kw" value="${esc(r.kw)}" placeholder="AI30"><input aria-label="Reply" data-i="${i}" data-k="reply" value="${esc(r.reply)}" placeholder="Sent you a DM! 🚀"><button data-del="${i}" aria-label="Remove rule">✕</button></div>`).join('')||'<p class="note" style="margin:0">No rules yet.</p>'}
 const AK=['aPost','aStory','aMake','aFill','aReply'];
@@ -630,6 +693,8 @@ redraw();drawRefsLib();drawTpl();drawAuto();drawRefs();drawThumb();setInterval(t
     }else clearTimeout(timer);
   }catch(e){clearTimeout(timer)}
   try{mcp=await claude.use('mcp')}catch(e){}
+  if(db)try{const q=await db.collection('replied').get();q.docs.forEach(x=>REPLIED[x.id]=1)}catch(e){}
+  loadLive();
   try{assets=await claude.use('assets')}catch(e){}
 })();
 }
