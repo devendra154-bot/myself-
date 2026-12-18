@@ -77,9 +77,11 @@ conda activate musetalk
 python -m pip install -q --upgrade pip
 python -m pip install -q torch==2.0.1 torchvision==0.15.2 torchaudio==2.0.2 --index-url https://download.pytorch.org/whl/cu118
 python -m pip install -q -r "$MUSETALK_DIR/requirements.txt"
-python -m pip install -q --no-cache-dir -U openmim "huggingface_hub[cli]" gdown
+python -m pip install -q --no-cache-dir -U openmim "huggingface_hub[cli]" gdown "setuptools<81"
 mim install -q mmengine
 mim install -q "mmcv==2.0.1"
+# chumpy (an mmpose dependency) cannot build in an isolated build environment.
+python -m pip install -q --no-build-isolation chumpy
 mim install -q "mmdet==3.1.0"
 mim install -q "mmpose==1.1.0"
 
@@ -92,7 +94,7 @@ huggingface-cli download stabilityai/sd-vae-ft-mse --local-dir $M/sd-vae --inclu
 huggingface-cli download openai/whisper-tiny --local-dir $M/whisper --include "config.json" "pytorch_model.bin" "preprocessor_config.json"
 huggingface-cli download yzd-v/DWPose --local-dir $M/dwpose --include "dw-ll_ucoco_384.pth"
 huggingface-cli download ByteDance/LatentSync --local-dir $M/syncnet --include "latentsync_syncnet.pt"
-[ -s $M/face-parse-bisent/79999_iter.pth ] || gdown --id 154JgKpzCPW82qINcVieuPH3fZ2e0P812 -O $M/face-parse-bisent/79999_iter.pth
+[ -s $M/face-parse-bisent/79999_iter.pth ] || gdown 154JgKpzCPW82qINcVieuPH3fZ2e0P812 -O $M/face-parse-bisent/79999_iter.pth
 [ -s $M/face-parse-bisent/resnet18-5c106cde.pth ] || curl -fL https://download.pytorch.org/models/resnet18-5c106cde.pth -o $M/face-parse-bisent/resnet18-5c106cde.pth
 MUSETALK_PYTHON="$(env_python musetalk)"
 conda deactivate

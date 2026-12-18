@@ -17,7 +17,7 @@ class Engines:
             return
         self.tts = IndicF5Tts(settings.tts_model, settings.gpu_id)
         musetalk = MuseTalk(settings.musetalk_dir, settings.musetalk_python,
-                            settings.ffmpeg, settings.gpu_id)
+                            settings.ffmpeg, settings.gpu_id, settings.musetalk_fp16)
         self.video_animator = musetalk
         if settings.photo_engine == "sadtalker":
             self.photo_animator = SadTalker(settings.sadtalker_dir, settings.sadtalker_python)

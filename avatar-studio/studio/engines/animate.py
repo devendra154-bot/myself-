@@ -29,8 +29,10 @@ def _check_dir(path: Path | None, name: str, marker: str) -> Path:
 
 
 class MuseTalk:
-    def __init__(self, repo: Path | None, python: str, ffmpeg: str, gpu_id: int = 0):
+    def __init__(self, repo: Path | None, python: str, ffmpeg: str, gpu_id: int = 0,
+                 fp16: bool = True):
         self.repo, self.python, self.ffmpeg, self.gpu_id = repo, python, ffmpeg, gpu_id
+        self.fp16 = fp16
 
     def render(self, source: Path, speech_wav: Path, out_mp4: Path, work: Path) -> Path:
         repo = _check_dir(self.repo, "MuseTalk", "scripts/inference.py")
@@ -53,10 +55,11 @@ class MuseTalk:
             "--unet_model_path", "models/musetalkV15/unet.pth",
             "--unet_config", "models/musetalkV15/musetalk.json",
             "--version", "v15",
-            "--use_float16",
             "--gpu_id", str(self.gpu_id),
             "--ffmpeg_path", str(ffmpeg_dir),
         ]
+        if self.fp16:
+            cmd.append("--use_float16")
         _run_in(repo, cmd)
         produced = result_dir / "v15" / "out.mp4"
         if not produced.is_file():

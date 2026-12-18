@@ -38,6 +38,8 @@ class Settings:
     photo_engine: str
     tts_model: str
     gpu_id: int
+    # Half precision: faster on NVIDIA GPUs; turn off (0) on CPU.
+    musetalk_fp16: bool
     max_script_chars: int
     host: str
     port: int
@@ -67,6 +69,7 @@ def load_settings() -> Settings:
         photo_engine=photo_engine,
         tts_model=os.environ.get("TTS_MODEL", "ai4bharat/IndicF5"),
         gpu_id=int(os.environ.get("GPU_ID", "0")),
+        musetalk_fp16=os.environ.get("MUSETALK_FP16", "1").strip() not in ("0", "false", "no"),
         max_script_chars=int(os.environ.get("MAX_SCRIPT_CHARS", "3000")),
         host=os.environ.get("HOST", "127.0.0.1"),
         port=int(os.environ.get("PORT", "8700")),
