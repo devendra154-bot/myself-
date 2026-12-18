@@ -4,6 +4,8 @@
 @font-face{font-family:"Anek Telugu";font-weight:500;src:url(node_modules/@fontsource/anek-telugu/files/anek-telugu-telugu-500-normal.woff2) format("woff2");unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC;}
 @font-face{font-family:"Anek Telugu";font-weight:700;src:url(node_modules/@fontsource/anek-telugu/files/anek-telugu-telugu-700-normal.woff2) format("woff2");unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC;}
 @font-face{font-family:"Anek Telugu";font-weight:800;src:url(node_modules/@fontsource/anek-telugu/files/anek-telugu-telugu-800-normal.woff2) format("woff2");unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC;}
+@font-face{font-family:PF;font-weight:800;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-800-italic.woff2)}
+@font-face{font-family:PF;font-weight:700;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#07070c}
 body{font-family:"Inter","Anek Telugu",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
@@ -57,6 +59,20 @@ body{font-family:"Inter","Anek Telugu",sans-serif;color:#fff;-webkit-font-smooth
 .exp .eq{text-align:center;font:900 90px Inter;color:var(--acc)}
 .exnote{margin-top:44px;font:700 46px/1.3 "Inter","Anek Telugu";padding:26px 30px;border-left:10px solid var(--acc);background:rgba(255,255,255,.06);border-radius:0 24px 24px 0}
 #bars{display:none}
+.ti-clay .big,.ti-clay .mid{background:linear-gradient(180deg,#a78bfa,#7c3aed 60%,#5b21b6);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 #c4b5fd) drop-shadow(0 14px 18px #7c3aed55)}
+.ti-clay .hl{-webkit-text-fill-color:#1e1b4b}
+.ti-serif .big,.ti-serif .mid{font-family:PF,serif;font-style:italic;letter-spacing:0;font-weight:800}
+.ti-serif .acc{color:var(--acc)}
+.t-pill .cap{left:60px;right:60px;text-align:left}.t-pill .capbox .w.cur{background:var(--acc);color:#fff!important}
+#orbs i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,var(--oc) 45%,color-mix(in srgb,var(--oc),#000 25%));box-shadow:0 30px 60px #0002}
+#desk{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(#6b3f1f,#3a2210);border-top:8px solid #8a5a33}
+#desk:before{content:"";position:absolute;left:250px;right:250px;bottom:300px;height:330px;border-radius:22px 22px 6px 6px;background:#1c1c1e;border:10px solid #2b2b2e;box-shadow:0 0 120px #ffb36b66}
+#desk:after{content:"";position:absolute;left:190px;right:190px;bottom:270px;height:34px;border-radius:6px 6px 26px 26px;background:#3a3a3e}
+.chat{display:flex;flex-direction:column;gap:22px;margin-top:30px}
+.bub{max-width:80%;padding:24px 30px;border-radius:30px;font:800 48px/1.25 "Inter","Anek Telugu";box-shadow:var(--sh);border:4px solid var(--cbr)}
+.bub.a{align-self:flex-start;background:var(--cb);color:var(--ink);border-bottom-left-radius:6px}
+.bub.b{align-self:flex-end;background:var(--acc);color:#111;border-bottom-right-radius:6px}
+.who{font:900 26px Inter;letter-spacing:2px;opacity:.6;margin-bottom:6px}
 /* THEME: every template sets these variables (styles.json) */
 #stage{background:var(--bg);color:var(--ink)}
 #brand{color:var(--ink);opacity:.8}
@@ -78,6 +94,7 @@ body{font-family:"Inter","Anek Telugu",sans-serif;color:#fff;-webkit-font-smooth
 .grid-flat #grid{inset:0;height:auto;transform:none!important;-webkit-mask-image:none;background-image:linear-gradient(var(--gc) 2px,transparent 2px),linear-gradient(90deg,var(--gc) 2px,transparent 2px);background-size:60px 60px}
 .grid-persp #grid{background-image:linear-gradient(var(--gc) 2px,transparent 2px),linear-gradient(90deg,var(--gc) 2px,transparent 2px)}
 .light #vig{display:none}
+.p-person .cap{right:380px;text-align:left;top:1120px}.p-avatar .cap{top:1380px}.p-friends .cap{top:1050px}
 .has-mascot .cap{right:330px;text-align:left}.has-mascot .capbox{border-radius:26px 26px 6px 26px}
 .bars #bars{display:block}.bars #bars i{position:absolute;left:0;right:0;height:120px;background:#000;z-index:5}
 .bars #brand,.bars #series,.bars #topbar{z-index:6}
@@ -88,11 +105,12 @@ body{font-family:"Inter","Anek Telugu",sans-serif;color:#fff;-webkit-font-smooth
 </style></head>
 <body><div id="stage">
 <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
-<div id="grid"></div><div id="dots"></div><div id="vig"></div>
+<div id="orbs"></div><div id="desk" style="display:none"></div><div id="grid"></div><div id="dots"></div><div id="vig"></div>
 <div id="brand">@devinventor2010 · <b>AI TELUGU</b></div><div id="series"></div>
 <div id="topbar"><div id="topfill"></div></div>
 <div id="scenes"></div>
 <div class="cap"><div class="capbox" id="cap"></div></div>
+<div id="people"></div>
 <svg id="mascot" viewBox="0 0 200 260" style="display:none;position:absolute;right:40px;top:1040px;width:300px;z-index:4">
 <rect x="96" y="6" width="8" height="26" rx="4" fill="var(--acc)"/><circle cx="100" cy="8" r="10" fill="var(--acc)"/>
 <rect x="30" y="30" width="140" height="110" rx="34" fill="#f8fafc" stroke="#111" stroke-width="6"/>
@@ -126,13 +144,33 @@ const TH = SPEC.theme || {};
   r.setProperty('--capbg', cap[0]); r.setProperty('--capink', cap[1]); r.setProperty('--capbr', cap[2]);
   document.body.className = ['t-' + th.cap, 'grid-' + th.grid, 'ti-' + th.title, th.blobs ? '' : 'no-blobs', th.bars ? 'bars' : '', light ? 'light' : ''].join(' ');
   if (th.blobs) SPEC.palette = [th.blobs[0], th.blobs[1], th.blobs[2], th.acc];
-  window.TR_MODE = th.tr; if (th.mascot) { document.getElementById('mascot').style.display = 'block'; document.body.classList.add('has-mascot'); }
+  window.TR_MODE = th.tr;
+  if (th.orbs) { const o = document.getElementById('orbs'); [[80,420,150,'#c4b5fd'],[860,300,110,'#fbcfe8'],[900,1180,170,'#a5f3fc'],[120,1300,90,'#fde68a'],[520,1650,130,'#bbf7d0'],[700,820,70,'#fca5a5']].forEach(([x,y,s,c]) => { const i = document.createElement('i'); i.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${s}px;--oc:${c}`; o.appendChild(i); }); }
+  if (th.desk) document.getElementById('desk').style.display = 'block';
+  if (th.mascot && th.mascot !== 1) { window.PEOPLE = th.mascot; } else if (th.mascot) { document.getElementById('mascot').style.display = 'block'; document.body.classList.add('has-mascot'); }
 })();
 const pal = SPEC.palette || ['#ff7a3d', '#6d4bff', '#13c4a3', '#ff8a4c'];
 const st = document.documentElement.style;
 st.setProperty('--c1', pal[0]); st.setProperty('--c2', pal[1]); st.setProperty('--c3', pal[2]);
 document.getElementById('series').textContent = SPEC.badge || '';
 
+// cartoon people (presenter / avatar / two friends)
+const person = (id, skin, hair, shirt, pants, w) => `<svg id="${id}" viewBox="0 0 200 420" style="position:absolute;width:${w}px;overflow:visible">
+<ellipse cx="100" cy="412" rx="70" ry="10" fill="#0003"/><rect x="62" y="250" width="32" height="150" rx="14" fill="${pants}"/><rect x="106" y="250" width="32" height="150" rx="14" fill="${pants}"/>
+<rect x="52" y="398" width="46" height="18" rx="9" fill="#222"/><rect x="102" y="398" width="46" height="18" rx="9" fill="#222"/>
+<path d="M50 150 q50-30 100 0 l8 110 h-116z" fill="${shirt}"/><g class="armR"><rect x="146" y="150" width="24" height="100" rx="12" fill="${shirt}"/><circle cx="158" cy="252" r="13" fill="${skin}"/></g>
+<rect x="30" y="150" width="24" height="100" rx="12" fill="${shirt}"/><circle cx="42" cy="252" r="13" fill="${skin}"/>
+<rect x="88" y="118" width="24" height="30" fill="${skin}"/><circle cx="100" cy="88" r="46" fill="${skin}"/><path d="M54 84 q4-52 50-50 q44 2 44 46 q-10-22-40-24 q-30 0-54 28z" fill="${hair}"/>
+<circle cx="84" cy="90" r="5" fill="#222"/><circle cx="116" cy="90" r="5" fill="#222"/><path d="M78 76 h14 M108 76 h14" stroke="${hair}" stroke-width="4" stroke-linecap="round"/>
+<rect class="mouth" x="90" y="110" width="20" height="5" rx="3" fill="#7a2e2e"/></svg>`;
+(function () {
+  const P = window.PEOPLE; if (!P) return; const box = document.getElementById('people');
+  if (P === 'person') { box.innerHTML = person('pA', '#f1c7a1', '#2b1d14', '#f5f5f5', '#6b7da8', 330); document.getElementById('pA').style.cssText += 'right:30px;top:1020px'; }
+  if (P === 'avatar') { box.innerHTML = person('pA', '#d9a37a', '#1b1b1b', '#2563eb', '#1e293b', 300); document.getElementById('pA').style.cssText += 'left:40px;top:1560px'; }
+  if (P === 'friends') { box.innerHTML = person('pA', '#f1c7a1', '#2b1d14', '#ff7a1a', '#334155', 300) + person('pB', '#c98d62', '#111', '#2563eb', '#475569', 300);
+    document.getElementById('pA').style.cssText += 'left:30px;top:1240px'; document.getElementById('pB').style.cssText += 'right:30px;top:1240px;transform:scaleX(-1)'; }
+  document.body.classList.add('has-people', 'p-' + P);
+})();
 // build scenes
 let t0 = 0; const scenes = [];
 const root = document.getElementById('scenes');
@@ -166,6 +204,9 @@ SPEC.scenes.forEach((sc, i) => {
     h += A(`<div class="mid">${fmt(sc.title || 'Simple ga cheppalante 👇')}</div>`, 'up', 0.05);
     h += `<div class="exp">${A(`<small>${esc(sc.al || 'IDI')}</small>${fmt(sc.a)}`, 'left', 0.45, 'class="bx"')}${A('=', 'pop', 0.85, 'class="eq"')}${A(`<small>${esc(sc.bl || 'ANTE')}</small>${fmt(sc.b)}`, 'right', 1.1, 'class="bx b"')}</div>`;
     if (sc.ex) h += A(`<div class="exnote">${fmt(sc.ex)}</div>`, 'rise', Math.max(1.6, d * 0.5));
+  } else if (sc.k === 'chat') {
+    if (sc.title) h += A(`<div class="mid">${fmt(sc.title)}</div>`, 'up', 0.05);
+    h += '<div class="chat">' + (sc.lines || []).map((l, j) => A(`<div class="who">${esc(l.who === 'b' ? (sc.nb || 'FRIEND') : (sc.na || 'DEV'))}</div>${fmt(l.t)}`, l.who === 'b' ? 'right' : 'left', 0.3 + j * Math.max(0.6, (d - 1) / (sc.lines.length || 1)), `class="bub ${l.who === 'b' ? 'b' : 'a'}"`)).join('') + '</div>';
   } else if (sc.k === 'cta') {
     (sc.lines || []).forEach((ln, j) => { h += A(`<div class="mid" style="margin-top:${j ? 16 : 30}px">${fmt(ln)}</div>`, 'pop', 0.05 + j * 0.25); });
     if (sc.button) h += A(`<div class="ctab">${fmt(sc.button)}</div>`, 'slam', 0.7);
@@ -245,7 +286,13 @@ window.render = function (t) {
     [...capEl.children].forEach((e, j) => { e.className = 'w' + (ch * CH + j === cur ? ' cur' : ''); });
     const pp = E.back(cl((t - capChunkT) / 0.18)); capEl.style.transform = `scale(${0.7 + 0.3 * pp})`; capEl.style.opacity = cl((t - capChunkT) / 0.08);
   });
-  if (TH.mascot) { const m = document.getElementById('mascot'); const talk = Math.abs(Math.sin(t * 14)) * (Math.sin(t * 3.1) > -0.6 ? 1 : 0.1); m.style.transform = `translateY(${Math.sin(t * 2.2) * 10}px) rotate(${Math.sin(t * 1.3) * 3}deg)`; document.getElementById('mouth').setAttribute('height', 4 + talk * 16); document.getElementById('mouth').setAttribute('y', 100 - talk * 4); document.getElementById('armR').setAttribute('transform', `rotate(${-25 - Math.abs(Math.sin(t * 2)) * 30} 150 159)`); const bl = (t % 3.3) < 0.12 ? 0.15 : 1; ['eyeL', 'eyeR'].forEach((e) => document.getElementById(e).setAttribute('transform', `translate(0 ${82 * (1 - bl)}) scale(1 ${bl})`)); }
+  if (window.PEOPLE) { const si = scenes.findIndex((s) => t >= s.s && t <= s.e), sc = si >= 0 ? scenes[si].sc : {}; let who = sc.who || 'a';
+    if (sc.k === 'chat' && sc.lines && sc.lines.length) { const lt = t - scenes[si].s, step = Math.max(0.6, (sc.dur - 1) / sc.lines.length); who = sc.lines[Math.min(sc.lines.length - 1, Math.max(0, Math.floor((lt - 0.3) / step)))].who || 'a'; }
+    ['pA', 'pB'].forEach((id, k) => { const el = document.getElementById(id); if (!el) return; const on = (k === 0 ? 'a' : 'b') === who || window.PEOPLE !== 'friends';
+      const talk = on ? Math.abs(Math.sin(t * 13)) : 0; el.querySelector('.mouth').setAttribute('height', 5 + talk * 14);
+      const fl = id === 'pB' ? 'scaleX(-1) ' : ''; el.style.transform = fl + `translateY(${on ? Math.sin(t * 4) * 8 : 0}px) scale(${on ? 1.04 : 0.96})`; el.style.opacity = on ? 1 : 0.75;
+      el.querySelector('.armR').setAttribute('transform', on ? `rotate(${-20 - Math.abs(Math.sin(t * 2.4)) * 35} 158 160)` : ''); }); }
+  if (TH.mascot === 1) { const m = document.getElementById('mascot'); const talk = Math.abs(Math.sin(t * 14)) * (Math.sin(t * 3.1) > -0.6 ? 1 : 0.1); m.style.transform = `translateY(${Math.sin(t * 2.2) * 10}px) rotate(${Math.sin(t * 1.3) * 3}deg)`; document.getElementById('mouth').setAttribute('height', 4 + talk * 16); document.getElementById('mouth').setAttribute('y', 100 - talk * 4); document.getElementById('armR').setAttribute('transform', `rotate(${-25 - Math.abs(Math.sin(t * 2)) * 30} 150 159)`); const bl = (t % 3.3) < 0.12 ? 0.15 : 1; ['eyeL', 'eyeR'].forEach((e) => document.getElementById(e).setAttribute('transform', `translate(0 ${82 * (1 - bl)}) scale(1 ${bl})`)); }
   document.getElementById('flash').style.opacity = fl * (TR_MODE === 'slide' ? 0 : 0.5);
   anims.forEach((an) => { const p = P(t - an.s.s, an.t, an.d); const [o, tf] = style(an.a, p); an.el.style.opacity = o; an.el.style.transform = tf; });
   types.forEach((ty) => { const lt = t - ty.s.s; const n = Math.floor(cl((lt - 0.6) * 28, 0, ty.text.length)); ty.el.innerHTML = esc(ty.text.slice(0, n)) + (n < ty.text.length || Math.floor(lt * 2.5) % 2 ? '<span class="caret"></span>' : ''); });

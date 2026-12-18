@@ -169,6 +169,12 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
 #tcv{width:100%;max-width:340px;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);background:#000;cursor:crosshair;display:block}
 .file{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--card2);cursor:pointer;font-weight:600}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.rt{background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.rt video,.rt img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.rt div{padding:8px 10px}.rt b{display:block;font-size:14px;line-height:1.2}.rt small{color:var(--mut);font-size:12px}
+.rt .acct{aspect-ratio:9/16;display:grid;place-items:center;font-size:40px;font-weight:800;background:linear-gradient(135deg,#ff7a1a33,#16161a)}
+.rt .del{position:absolute;top:6px;right:6px;min-height:32px;min-width:32px;padding:0;border-radius:50%;background:#000a}
 @media(max-width:860px){.thumbs{grid-template-columns:1fr}}
 </style>
 </head>
@@ -183,6 +189,7 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
   <nav id="nav">
     <a href="#overview" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Dashboard</a>
     <a href="#calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+    <a href="#refs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>References</a>
     <a href="#templates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Templates</a>
     <a href="#thumbs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>Thumbnails</a>
     <a href="#automation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Automation</a>
@@ -231,6 +238,14 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
     </div>
   </div>
 
+  <div class="card" id="refs">
+    <h2>Style references <span class="chip s-sug" id="refN"></span></h2>
+    <p class="note" style="margin:0">The reels and accounts Claude copies the editing style from. Tap a video to play. Add more reels, images or account names any time.</p>
+    <div class="rg" id="rg"></div>
+    <div class="two" style="margin-top:14px"><label class="file" style="flex:0 1 220px">+ Upload reel or image<input type="file" id="rfUp" accept="video/mp4,video/quicktime,image/*" multiple></label>
+      <input id="rfAcct" placeholder="Instagram account, e.g. @codewithswaroop" style="flex:1 1 220px"><button id="rfAdd" style="flex:0 1 160px">Add account</button></div>
+  </div>
+
   <div class="card" id="templates">
     <h2>Video templates <span class="chip s-sug" id="tplN">0 chosen</span></h2>
     <p class="note" style="margin:0">Pick your favourite editing styles. Reels rotate through the ones you choose. To force a style on one day, open that day and pick it.</p>
@@ -254,6 +269,9 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
             <label>Small line<input id="tSub" placeholder="Learn AI in Telugu"></label>
             <div class="two"><label>Highlight colour<select id="tCol"><option value="#ffd84d">Yellow</option><option value="#ff7a1a">Orange</option><option value="#3ddc6a">Green</option><option value="#ff4f8b">Pink</option><option value="#38bdf8">Blue</option></select></label>
               <label>Arrow<select id="tArr"><option value="1">Show arrow</option><option value="0">No arrow</option></select></label></div>
+            <div class="two"><label>Corner badge<input id="tBadge" placeholder="NEW / FREE / DAY 31"></label>
+              <label>Sticker<select id="tStk"><option value="">None</option><option>🔥</option><option>🤯</option><option>🚀</option><option>✅</option><option>💸</option><option>⚡</option></select></label></div>
+            <label class="tog"><input type="checkbox" id="tGlass" checked> Glass widget card with the small line</label>
             <p class="note" style="margin:0">Tap the preview to point the arrow at something.</p>
             <div class="two"><button class="ok" id="tSave">Save thumbnail to this reel</button></div>
           </div>
@@ -467,6 +485,17 @@ $('tpl').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b
 $('tplClear').onclick=()=>{TPL=[];drawTpl()};
 $('tplSave').onclick=async()=>{if(!db)return toast('Sign in to save');try{await db.doc('auto/templates').set({chosen:TPL});TPLsaved=[...TPL];toast('Templates saved ✓ ('+TPL.length+')');redraw()}catch(e){toast('Save failed: '+(e.message||e))}};
 
+// style references
+const BUILTIN=[['reel5','Glass clay 3D','Your reference reel'],['reel6','Desk scene windows','Your reference reel'],['reel7','Avatar dashboard','Your reference reel'],['reel8','Elegant serif navy','Your reference reel'],['reel9','Red numbered steps','Your reference reel']];
+const ACCTS=['@codewithswaroop','@mentiby.official','Dan AI Telugu','Money character explainer'];let RFX=[];
+function drawRefsLib(){const tiles=BUILTIN.map(([f,n,s])=>`<div class="rt"><video src="refs/${f}.mp4" poster="refs/${f}.jpg" muted loop playsinline preload="none"></video><div><b>${n}</b><small>${s}</small></div></div>`)
+  .concat(ACCTS.map(a=>`<div class="rt"><div class="acct">@</div><div><b>${esc(a)}</b><small>Reference account</small></div></div>`))
+  .concat(RFX.map(r=>`<div class="rt">${r.kind==='video'?`<video src="${esc(r.url)}" muted loop playsinline preload="metadata"></video>`:r.url?`<img src="${esc(r.url)}" alt="">`:'<div class="acct">@</div>'}<div><b>${esc(r.name)}</b><small>${r.url?'Uploaded':'Reference account'}</small></div><button class="del" data-del="${esc(r.id)}" aria-label="Remove">✕</button></div>`));
+  $('rg').innerHTML=tiles.join('');$('refN').textContent=tiles.length+' references'}
+$('rg').addEventListener('click',async e=>{const d=e.target.closest('[data-del]');if(d){try{await db.doc('refs/'+d.dataset.del).delete()}catch(er){toast('Remove failed')}return}
+  const v=e.target.closest('.rt')?.querySelector('video');if(v){v.paused?v.play().catch(()=>{}):v.pause()}});
+$('rfUp').onchange=async e=>{if(!assets)return toast('Uploads need editor access');for(const f of e.target.files){try{const a=await assets.upload(f);await db.doc('refs/'+a.id).set({url:a.url,name:f.name,kind:f.type.startsWith('video')?'video':'image',at:Date.now()});toast('Added '+f.name)}catch(er){toast(er?.message||'Upload failed')}}e.target.value=''};
+$('rfAdd').onclick=async()=>{const a=$('rfAcct').value.trim();if(!a)return;if(!db)return toast('Sign in to save');try{await db.doc('refs/a'+Date.now()).set({name:a,kind:'account',at:Date.now()});$('rfAcct').value='';toast('Account added')}catch(e){toast('Save failed')}};
 // thumbnail maker
 let refSel=null,arrow={x:820,y:700},bgImg=null;const cv=$('tcv'),cx=cv.getContext('2d');
 function drawRefs(){$('refs').innerHTML=REFS.length?REFS.map(r=>`<button class="${refSel===r.id?'on':''}" data-r="${esc(r.id)}" aria-label="Use reference"><img src="${esc(r.url)}" alt=""></button>`).join(''):'<p class="note" style="grid-column:1/-1;margin:0">No references yet.</p>'}
@@ -483,12 +512,16 @@ function drawThumb(){const W=1080,H=1920,col=$('tCol').value;cx.clearRect(0,0,W,
   cx.font='900 128px Inter, "Anek Telugu", system-ui, sans-serif';cx.textBaseline='top';const L=wrap(head,940).slice(0,4);let y=H-260-L.length*140;
   L.forEach((l,i)=>{const w=cx.measureText(l).width;if(i===L.length-1){cx.fillStyle=col;cx.save();cx.translate(70,y);cx.rotate(-.02);cx.fillRect(-14,-6,w+28,140);cx.restore();cx.fillStyle='#111'}else cx.fillStyle='#fff';
     cx.shadowColor='#000a';cx.shadowBlur=i===L.length-1?0:18;cx.fillText(l,70,y);cx.shadowBlur=0;y+=140});
-  cx.font='700 48px Inter, system-ui, sans-serif';cx.fillStyle='#fff';cx.fillText(sub,70,y+30);
+  if($('tGlass').checked){cx.font='700 46px Inter, system-ui, sans-serif';const sw=Math.min(940,cx.measureText(sub).width+80);cx.fillStyle='#ffffff2e';cx.strokeStyle='#ffffff80';cx.lineWidth=3;
+    cx.beginPath();cx.roundRect(60,y+20,sw,96,28);cx.fill();cx.stroke();cx.fillStyle='#fff';cx.fillText(sub,100,y+44)}else{cx.font='700 48px Inter, system-ui, sans-serif';cx.fillStyle='#fff';cx.fillText(sub,70,y+30)}
+  const bd=$('tBadge').value.trim().toUpperCase();if(bd){cx.font='900 54px Inter, system-ui, sans-serif';const bw=cx.measureText(bd).width+60;cx.fillStyle=col;cx.beginPath();cx.roundRect(W-bw-60,90,bw,90,45);cx.fill();cx.fillStyle='#111';cx.fillText(bd,W-bw-30,106)}
+  cx.font='800 40px Inter, system-ui, sans-serif';cx.fillStyle='#ffffffd9';cx.fillText('@devinventor2010',70,100);
+  const st=$('tStk').value;if(st){cx.font='220px serif';cx.fillText(st,W-300,H-760)}
   if($('tArr').value==='1'){const fx=540,fy=H-300-L.length*140,tx=arrow.x,ty=arrow.y,an=Math.atan2(ty-fy,tx-fx);cx.strokeStyle=col;cx.lineWidth=26;cx.lineCap='round';
     cx.beginPath();cx.moveTo(fx,fy);cx.quadraticCurveTo((fx+tx)/2+120,(fy+ty)/2,tx,ty);cx.stroke();cx.fillStyle=col;cx.beginPath();cx.moveTo(tx+Math.cos(an)*30,ty+Math.sin(an)*30);
     cx.lineTo(tx-Math.cos(an-.5)*90,ty-Math.sin(an-.5)*90);cx.lineTo(tx-Math.cos(an+.5)*90,ty-Math.sin(an+.5)*90);cx.fill()}}
 cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();arrow={x:(e.clientX-r.left)/r.width*1080,y:(e.clientY-r.top)/r.height*1920};drawThumb()});
-['tDay','tHead','tSub','tCol','tArr'].forEach(i=>$(i).addEventListener('input',drawThumb));
+['tDay','tHead','tSub','tCol','tArr','tBadge','tStk','tGlass'].forEach(i=>$(i).addEventListener('input',drawThumb));
 $('tSave').onclick=async()=>{const k=$('tDay').value;if(!k)return toast('Pick a reel first');if(!assets)return toast('Uploads need editor access');
   try{const blob=await new Promise((r,j)=>{try{cv.toBlob(b=>b?r(b):j(new Error('Could not export')),'image/jpeg',.9)}catch(er){j(er)}});
     const a=await assets.upload(blob);if(await save(k,{thumbUrl:a.url,thumbId:a.id}))toast('Thumbnail saved to the reel ✓')}catch(e){toast('Save failed: '+(e.message||e))}};
@@ -511,7 +544,7 @@ $('promoB').onclick=$('insB').onclick=()=>{const v=nextUp()[0];if(v)openDay(v.ke
 $('today').textContent='📅 '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 
 function redraw(){drawKpis();drawNow();drawDonut();drawCal();drawUp();drawGoals();tDays();fill()}
-redraw();drawTpl();drawAuto();drawRefs();drawThumb();setInterval(tick,1000);
+redraw();drawRefsLib();drawTpl();drawAuto();drawRefs();drawThumb();setInterval(tick,1000);
 (async()=>{
   const timer=setTimeout(()=>toast('Saved data is slow to load…'),10000);
   try{db=await claude.use('db');
@@ -519,6 +552,7 @@ redraw();drawTpl();drawAuto();drawRefs();drawThumb();setInterval(tick,1000);
       db.collection('days').onSnapshot(q=>{done();S={};q.docs.forEach(d=>S[d.id]=d.data());redraw();if(cur&&$('dlg').open)openDay(cur)},err);
       db.collection('plan').onSnapshot(q=>{EX={};q.docs.forEach(d=>EX[d.id]={...d.data(),key:d.id,date:d.data().date||d.id});redraw()},()=>{});
       db.collection('refill').onSnapshot(q=>{RF={};q.docs.forEach(d=>RF[d.id]=d.data());drawCal()},()=>{});
+      db.collection('refs').onSnapshot(q=>{RFX=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.at-b.at);drawRefsLib()},()=>{});
       db.collection('thumbs').onSnapshot(q=>{REFS=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);drawRefs()},()=>{});
       db.doc('auto/templates').onSnapshot(s=>{if(s.exists){TPL=[...(s.data().chosen||[])];TPLsaved=[...TPL];drawTpl();redraw()}},()=>{});
       db.doc('auto/settings').onSnapshot(s=>{if(s.exists){A={rules:[],...s.data()};A.rules=(A.rules||[]).map(r=>({...r}));drawAuto()}},()=>{});

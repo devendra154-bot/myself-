@@ -33,14 +33,15 @@ def dur(f):
                                 capture_output=True, text=True, check=True).stdout)
 
 
-def tts(text):
-    key = hashlib.sha1(text.encode()).hexdigest()[:16]
+def tts(text, voice=None):
+    voice = voice or VOICE
+    key = hashlib.sha1((text if voice == VOICE else voice + text).encode()).hexdigest()[:16]
     raw, wav = f"{OUT}/vo/{key}.mp3", f"{OUT}/vo/{key}.wav"
     if not os.path.exists(wav):
         body = json.dumps({"text": text, "model_id": "eleven_v3", "language_code": "te",
                            "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}}).encode()
         r = subprocess.run(["curl", "-sS", "-f", "-X", "POST", "--max-time", "180",
-                            f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128",
+                            f"https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128",
                             "-H", "Content-Type: application/json", "-H", "xi-api-key: proxy-injected",
                             "--data-binary", "@-", "-o", raw], input=body, capture_output=True)
         if r.returncode:
@@ -56,9 +57,13 @@ def main():
     day = next(d for d in json.load(open(days_path)) if d["day"] == n)
     spec = {"theme": pick_theme(day), "badge": day.get("badge", f"DAY {n}/30"), "palette": day.get("palette"), "scenes": []}
     wavs = []
-    for sc in day["scenes"]:
+    scenes = [dict(s) for s in day["scenes"]]
+    # every reel ends with the follow ask for DevInventor
+    if scenes and "follow" not in scenes[-1].get("v", "").lower():
+        scenes[-1]["v"] = scenes[-1].get("v", "") + " ఇలాంటి AI content కోసం DevInventor ని follow చేయండి!"
+    for sc in scenes:
         sc = dict(sc)
-        wav = tts(sc["v"])
+        wav = tts(sc["v"], sc.get("voice"))
         d = dur(wav)
         sc["voiceDur"] = d
         sc["dur"] = round(max(sc.get("min", 2.2), d + 0.55), 2)
