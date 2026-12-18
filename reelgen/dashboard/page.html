@@ -47,7 +47,7 @@ main{padding:22px clamp(14px,2.4vw,28px) 40px;display:grid;gap:18px;align-conten
 .card h2{font-size:18px;font-weight:600;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 .lvh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lvh button,.cr button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#ffffff0d;color:inherit;font:inherit;font-size:13px;cursor:pointer;min-height:40px}
-.lvk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.lk{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:12px}.lk small{color:var(--mut);display:block}.lk b{font-size:26px;display:block;font-variant-numeric:tabular-nums}.lk span{color:var(--mut);font-size:12px}
+.lvk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.lk{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:12px}.lk small{color:var(--mut);display:block}.lk b{font-size:26px;display:block;font-variant-numeric:tabular-nums}.lk span{color:var(--mut);font-size:12px}
 .lvc svg{width:100%;height:150px;margin-top:14px;display:block}.lg{display:flex;gap:16px;font-size:12px;color:var(--mut);margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .lt{width:100%;border-collapse:collapse;font-size:13px}.lt th,.lt td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.lt th:nth-child(-n+2),.lt td:nth-child(-n+2){text-align:left}.lt .cap{white-space:normal;min-width:140px}.lt a{color:inherit}
 .cms{display:grid;gap:8px;max-height:420px;overflow:auto;margin-top:8px}.cm{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}.cm p{margin:2px 0 0}.cm small{color:var(--mut)}.cr{display:flex;gap:6px}.cr input{flex:1;min-width:0}
@@ -625,10 +625,10 @@ async function wd(fields,preset){const a={connector:'instagram',accounts:[IG],fi
 const nf=n=>n==null||isNaN(n)?'–':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':Math.round(n).toLocaleString('en-IN');
 async function loadLive(){if(!mcp){$('lvMsg').textContent='Open this dashboard in Claude (signed in) to see live stats.';return}
   $('lvMsg').textContent='Loading live Instagram data…';$('lvRef').disabled=true;
-  try{const [u,d,m,c]=await Promise.all([wd(['followers_count','media_count']),wd(['date','reach','follower_count'],'last_30d'),
+  try{const [u,d,m,c]=await Promise.all([wd(['followers_count','follows_count','media_count']),wd(['date','reach','follower_count'],'last_30d'),
       wd(['date','media_id','media_caption','media_permalink','media_reach','media_views','media_like_count','media_comments_count'],'last_30d'),
       wd(['date','media_id','comment_id','comment_text','comment_username','comment_timestamp'],'last_30d')]);
-    LIVE={f:+(u[0]?.followers_count||0),posts:+(u[0]?.media_count||0),days:d.sort((a,b)=>a.date<b.date?-1:1),media:m.sort((a,b)=>a.date<b.date?1:-1),
+    LIVE={f:+(u[0]?.followers_count||0),fw:+(u[0]?.follows_count||0),posts:+(u[0]?.media_count||0),days:d.sort((a,b)=>a.date<b.date?-1:1),media:m.sort((a,b)=>a.date<b.date?1:-1),
       comments:c.filter(x=>x.comment_id).sort((a,b)=>(a.comment_timestamp||'')<(b.comment_timestamp||'')?1:-1),at:Date.now()};
     drawLive();drawGoals();if(db)try{await db.doc('stats/'+new Date().toISOString().slice(0,10)).set({f:LIVE.f,posts:LIVE.posts,reach:LIVE.days.slice(-1)[0]?.reach||0,at:Date.now()})}catch(e){}
   }catch(e){const msg=String(e?.message||e?.code||e);$('lvMsg').textContent=/plan|trial|subscri|limit|402|403/i.test(msg)?'Windsor free trial has ended — stats pause until you buy a plan. Your last saved numbers are below.':'Could not load: '+msg;loadSaved()}
@@ -638,7 +638,7 @@ async function loadSaved(){if(!db)return;try{const q=await db.collection('stats'
 function drawLive(){const L=LIVE;if(!L)return;const days=L.days,nw=days.reduce((s,x)=>s+(+x.follower_count||0),0),rs=days.map(x=>+x.reach||0),avg=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0,
   views=L.media.reduce((s,x)=>s+(+x.media_views||0),0);
   $('lvMsg').textContent=(L.saved?'Saved numbers from ':'Live from Instagram · updated ')+new Date(L.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-  $('lvK').innerHTML=[['Followers',nf(L.f),nw?'+'+nw+' in 30 days':'30-day change'],['Avg daily reach',nf(avg),'last 30 days'],['Reel views',nf(views),'posts from last 30 days'],['Total posts',nf(L.posts),'on your profile']]
+  $('lvK').innerHTML=[['Followers',nf(L.f),nw?'+'+nw+' in 30 days':'30-day change'],['Avg daily reach',nf(avg),'last 30 days'],['Reel views',nf(views),'posts from last 30 days'],['Following',nf(L.fw),'accounts you follow'],['Total posts',nf(L.posts),'on your profile']]
     .map(([a,b,c])=>`<div class="lk"><small>${a}</small><b>${b}</b><span>${esc(c)}</span></div>`).join('');
   // followers progression = today's total minus new followers after each day
   let run=L.f;const fl=[];for(let i=days.length-1;i>=0;i--){fl.unshift(run);run-=(+days[i].follower_count||0)}
@@ -658,7 +658,7 @@ $('lvCm').addEventListener('click',async e=>{const b=e.target.closest('[data-sen
 $('lvAuto').onclick=async()=>{const todo=(LIVE?.comments||[]).filter(c=>!REPLIED[c.comment_id]&&c.comment_username!=='devinventor2010'&&ruleFor(c.comment_text));
   if(!todo.length)return toast('No new comments match your keyword rules');if(!confirm(`Reply to ${todo.length} comment(s) using your keyword rules?`))return;
   let ok=0;for(const c of todo){try{await reply(c.comment_id,ruleFor(c.comment_text).reply);ok++}catch(e){}}toast(`Replied to ${ok} comment(s) ✓`);drawComments()};
-$('lvRef').onclick=loadLive;
+$('lvRef').onclick=loadLive;setInterval(()=>{if(mcp&&!document.hidden)loadLive()},600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mcp&&LIVE&&Date.now()-LIVE.at>120000)loadLive()});
 
 // automation
 function drawRules(){$('rules').innerHTML=(A.rules||[]).map((r,i)=>`<div class="rule"><input aria-label="Keyword" data-i="${i}" data-k="kw" value="${esc(r.kw)}" placeholder="AI30"><input aria-label="Reply" data-i="${i}" data-k="reply" value="${esc(r.reply)}" placeholder="Sent you a DM! 🚀"><button data-del="${i}" aria-label="Remove rule">✕</button></div>`).join('')||'<p class="note" style="margin:0">No rules yet.</p>'}
