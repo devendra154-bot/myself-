@@ -156,6 +156,20 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
 @media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}aside .lbl,aside .promo,aside .me,.search{display:none}nav{display:flex;overflow-x:auto;flex:1 1 100%}nav a{flex:none}.row2,.row3,.thumb{grid-template-columns:1fr}.row3>:last-child{grid-column:auto}.donut{grid-template-columns:140px minmax(0,1fr)}.wk{grid-template-columns:repeat(2,minmax(0,1fr))}.wk .h,.cell.empty{display:none}.cell{min-height:110px}.ins{grid-template-columns:1fr}.ins svg.bg{display:none}}
 @media(max-width:480px){.kpis{grid-template-columns:1fr}.cd b{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mnav b{font-size:18px;min-width:150px;text-align:center}
+.mnav button{min-width:44px;padding:0 12px}
+.cell.empty{visibility:visible;border-style:dashed;background:transparent}.cell.empty .d b{color:var(--mut)}.cell.empty .t{color:var(--mut);font-size:14px}
+.cell.out{visibility:hidden}
+.thumbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin:10px 0}
+.refs button{padding:0;min-height:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#000;position:relative}
+.refs button.on{border-color:var(--or)}
+.refs img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+#tcv{width:100%;max-width:340px;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);background:#000;cursor:crosshair;display:block}
+.file{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--card2);cursor:pointer;font-weight:600}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+@media(max-width:860px){.thumbs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -169,55 +183,84 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
   <nav id="nav">
     <a href="#overview" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Dashboard</a>
     <a href="#calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
-    <a href="#upcoming"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Upcoming</a>
-    <a href="#goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Goals</a>
     <a href="#templates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Templates</a>
+    <a href="#thumbs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>Thumbnails</a>
     <a href="#automation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Automation</a>
+    <a href="#goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Goals</a>
     <a href="#howto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>How to post</a>
   </nav>
-  <div class="promo"><b>🚀 Today's reel</b><p id="promoT">ఈరోజు reel చూసి Upload చేయండి.</p><button class="btn" id="promoB">Open today</button></div>
+  <div class="promo"><b>🚀 Next reel</b><p id="promoT">Open the next reel and upload it.</p><button class="btn" id="promoB">Open next reel</button></div>
   <div class="me"><div class="av">D</div><div><b>DevInventor</b><small>@devinventor2010</small></div></div>
 </aside>
 
 <main>
   <div class="top" id="overview">
-    <div><p>నమస్తే, DevInventor 👋</p><h1>ఈరోజు మీ reel plan ఇదే.</h1></div>
+    <div><p>Welcome back, DevInventor 👋</p><h1>Here's your reel plan.</h1></div>
     <div class="pill"><div class="datep" id="today"></div><div class="bell" title="Videos ready"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i id="bellN">0</i></div></div>
   </div>
 
   <div class="kpis" id="kpis"></div>
 
   <div class="row2">
-    <div class="card next" id="now" style="animation-delay:.1s"><p>Loading…</p></div>
-    <div class="card" style="animation-delay:.15s">
-      <h2>Content mix <span class="chip s-sug">30 reels</span></h2>
+    <div class="card next" id="now"><p>Loading…</p></div>
+    <div class="card">
+      <h2>Content mix <span class="chip s-sug" id="mixN"></span></h2>
       <div class="donut"><svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Content mix by pillar"></svg><div class="leg" id="leg"></div></div>
     </div>
   </div>
 
-  <div class="card" id="calendar" style="animation-delay:.2s">
-    <h2>Calendar · Dec 19 – Jan 17 <span class="legend"><span class="chip s-sug">Suggested</span><span class="chip s-own">My own</span><span class="chip s-ready">Ready</span><span class="chip s-posted">Posted</span></span></h2>
+  <div class="card" id="calendar">
+    <h2><span class="mnav"><button id="mPrev" aria-label="Previous month">‹</button><b id="mLbl"></b><button id="mNext" aria-label="Next month">›</button><button id="mToday">Today</button></span>
+      <span class="mnav"><span class="chip s-sug" id="refillSt">Not requested</span><button class="btn" id="refillB" style="width:auto">Refill this month</button></span></h2>
+    <div class="legend"><span class="chip s-sug">Suggested</span><span class="chip s-own">My own</span><span class="chip req">Video request</span><span class="chip s-ready">Ready</span><span class="chip s-posted">Posted</span></div>
     <div class="wk" id="cal"></div>
+    <p class="note">Tap an empty day to add your own reel. To move a reel to another month, open it and change its post date.</p>
   </div>
 
   <div class="row3">
-    <div class="card" id="upcoming"><h2>Upcoming reels</h2><p class="note" style="margin:-6px 0 12px">Week 1 Teacher board · Week 2 Dark neon · Week 3 Colour pop · Week 4 Cinematic</p><div class="list" id="up"></div></div>
+    <div class="card" id="upcoming"><h2>Upcoming reels</h2><div class="list" id="up"></div></div>
     <div class="card" id="goals"><h2>Goals progress</h2><div id="gl"></div></div>
-    <div class="card" id="howto"><h2>Post చేసే విధానం</h2>
+    <div class="card" id="howto"><h2>How to post</h2>
       <ol class="steps">
-        <li><span><b>టైమ్‌కి open చేయండి</b>Default 7 PM. Video ready అయితే button మెరుస్తుంది.</span></li>
-        <li><span><b>Check చేయండి</b>Video, తెలుగు caption ఒకసారి చూడండి.</span></li>
-        <li><span><b>Upload నొక్కండి</b>Confirm చేశాక Reel గా వెంటనే post.</span></li>
-        <li><span><b>30 నిమిషాలు active</b>Comments కి reply, Story share, 3 friends కి DM.</span></li>
+        <li><span><b>Open at post time</b>Default 7 PM. The Upload button glows when the video is ready.</span></li>
+        <li><span><b>Check it</b>Watch the video and read the caption once.</span></li>
+        <li><span><b>Press Upload</b>After you confirm, it goes live as a Reel right away.</span></li>
+        <li><span><b>Add trending audio</b>Instagram doesn't let apps attach its music. Add the sound in the app: Reel → Edit → Audio → Trending.</span></li>
+        <li><span><b>Stay active 30 minutes</b>Reply to comments, share to Story, send to 3 friends.</span></li>
       </ol>
     </div>
   </div>
 
   <div class="card" id="templates">
     <h2>Video templates <span class="chip s-sug" id="tplN">0 chosen</span></h2>
-    <p class="note" style="margin:0">Mee favourite templates select cheyyandi. Reels ee templates ni rotate chesi vaadathaayi. Oka day ki specific template kavali ante, aa day open chesi marchandi.</p>
+    <p class="note" style="margin:0">Pick your favourite editing styles. Reels rotate through the ones you choose. To force a style on one day, open that day and pick it.</p>
     <div class="tpl" id="tpl"></div>
     <div class="two" style="margin-top:14px"><button class="btn" id="tplSave" style="flex:0 1 220px">Save templates</button><button id="tplClear" style="flex:0 1 160px">Clear</button></div>
+  </div>
+
+  <div class="card" id="thumbs">
+    <h2>Thumbnail maker</h2>
+    <div class="thumbs">
+      <div>
+        <div class="box"><h5>1 · Your reference thumbnails</h5>
+          <p class="note" style="margin:0">Upload thumbnails you like. Tap one to use it as the background.</p>
+          <div class="refs" id="refs"></div>
+          <label class="file">+ Upload images<input type="file" id="refUp" accept="image/*" multiple></label>
+        </div>
+        <div class="box" style="margin-top:12px"><h5>2 · Text and arrow</h5>
+          <div style="display:grid;gap:10px">
+            <label>Reel<select id="tDay"></select></label>
+            <label>Big headline<input id="tHead" placeholder="AI × 30 DAYS"></label>
+            <label>Small line<input id="tSub" placeholder="Learn AI in Telugu"></label>
+            <div class="two"><label>Highlight colour<select id="tCol"><option value="#ffd84d">Yellow</option><option value="#ff7a1a">Orange</option><option value="#3ddc6a">Green</option><option value="#ff4f8b">Pink</option><option value="#38bdf8">Blue</option></select></label>
+              <label>Arrow<select id="tArr"><option value="1">Show arrow</option><option value="0">No arrow</option></select></label></div>
+            <p class="note" style="margin:0">Tap the preview to point the arrow at something.</p>
+            <div class="two"><button class="ok" id="tSave">Save thumbnail to this reel</button></div>
+          </div>
+        </div>
+      </div>
+      <div><canvas id="tcv" width="1080" height="1920" aria-label="Thumbnail preview"></canvas></div>
+    </div>
   </div>
 
   <div class="card" id="automation">
@@ -225,34 +268,29 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
     <div class="auto">
       <div class="box">
         <h5>Auto post</h5>
-        <label class="tog"><input type="checkbox" id="aPost"> Video ready అయితే set చేసిన టైమ్‌కి auto post</label>
-        <label class="tog"><input type="checkbox" id="aStory"> Post తర్వాత Story కూడా పెట్టు</label>
-        <label class="tog"><input type="checkbox" id="aMake"> ప్రతి రోజు 5 PM కి ఆ రోజు video తయారు చేయి</label>
+        <label class="tog"><input type="checkbox" id="aPost"> Auto post ready videos at their set time</label>
+        <label class="tog"><input type="checkbox" id="aStory"> Also post a Story after each Reel</label>
+        <label class="tog"><input type="checkbox" id="aMake"> Make each day's video at 5 PM</label>
+        <label class="tog"><input type="checkbox" id="aFill"> Refill next month's plan automatically</label>
       </div>
       <div class="box">
-        <h5>Auto replies — comments</h5>
-        <label class="tog"><input type="checkbox" id="aReply"> Comments కి auto reply ఇవ్వు</label>
-        <label>Reply style (prompt)<textarea id="aPrompt" rows="3" placeholder="ఉదా: friendly గా Tanglish లో, short గా reply ఇవ్వు. Questions కి answer చెప్పు, follow అడుగు."></textarea></label>
+        <h5>Auto replies to comments</h5>
+        <label class="tog"><input type="checkbox" id="aReply"> Reply to comments automatically</label>
+        <label>Reply style (prompt)<textarea id="aPrompt" rows="3" placeholder="e.g. Friendly, short, in Tanglish. Answer questions and ask them to follow."></textarea></label>
       </div>
       <div class="box">
         <h5>Keyword replies</h5>
-        <p class="note" style="margin:0">Comment లో ఈ word ఉంటే ఈ reply వెళ్తుంది.</p>
+        <p class="note" style="margin:0">If a comment has this word, send this reply.</p>
         <div class="rules" id="rules"></div>
-        <button id="addRule">+ Rule add చేయి</button>
+        <button id="addRule">+ Add rule</button>
       </div>
     </div>
-    <div class="two" style="margin-top:14px"><button class="btn" id="aSave" style="flex:0 1 220px">Save automation</button><p class="note" id="aNote" style="flex:1 1 300px">ఇవి Claude scheduled task ద్వారా నడుస్తాయి. మీరు approve చేసిన తర్వాతే ఆన్ అవుతాయి.</p></div>
-  </div>
-
-  <div class="card" id="thumbs">
-    <h2>Thumbnail style — cinematic poster</h2>
-    <div class="thumb"><img id="thumbImg" alt="Sample cinematic poster cover for Day 1" src="__THUMB__"><div><p style="margin:0 0 8px">ప్రతి reel కి movie poster లాంటి cover: dark cinematic background, orange rim light, పెద్ద Telugu title, tagline, "release date" లాగా post date, కింద credits block. Marvel లాంటి blockbuster posters feel, కానీ మీ సొంత design — వేరే సినిమాల characters, logos వాడం.</p><p class="note">ప్రతి day లో "Thumbnail style" మార్చుకోవచ్చు.</p></div></div>
+    <div class="two" style="margin-top:14px"><button class="btn" id="aSave" style="flex:0 1 220px">Save automation</button><p class="note" id="aNote" style="flex:1 1 300px"></p></div>
   </div>
 
   <div class="card ins">
-    <svg class="bg" width="220" height="110" viewBox="0 0 220 110" aria-hidden="true"><g fill="#ff7a1a"><rect x="20" y="80" width="22" height="30" rx="3" opacity=".5"/><rect x="60" y="62" width="22" height="48" rx="3" opacity=".65"/><rect x="100" y="44" width="22" height="66" rx="3" opacity=".8"/><rect x="140" y="24" width="22" height="86" rx="3"/></g><path d="M10 96 C70 90 120 60 180 14" stroke="#ffa04d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M168 10l16 2-4 15" stroke="#ffa04d" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-    <div><h2>✨ Growth insight</h2><p>Non-followers కి reach ఎక్కువగా DM shares వల్ల వస్తుంది. ప్రతి reel మొదటి 2 సెకన్లలో result చూపించి, చివర్లో "friend కి send చేయండి" అని అడగండి. Gap లేకుండా రోజూ 7 PM కి post చేయండి — గతంలో 16 రోజుల gap లో reach పడిపోయింది.</p></div>
-    <button class="btn" id="insB">Next reel script</button>
+    <div><h2>✨ Growth insight</h2><p>Most reach from non-followers comes from DM shares. Show the result in the first 2 seconds and end with "send this to a friend". Post every day at 7 PM without gaps — your reach dropped during the last 16-day gap.</p></div>
+    <button class="btn" id="insB">Open next reel</button>
   </div>
 </main>
 </div>
@@ -260,31 +298,34 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
 <dialog id="dlg">
   <div class="dh"><button class="x" id="dx" aria-label="Close">✕</button><div class="meta" id="dmeta"></div><h4 id="dt"></h4></div>
   <div class="db">
-    <div class="box"><h5>ఎందుకు ఈ topic</h5><p id="dwhy" style="margin:0"></p></div>
-    <div class="box script"><h5>Script · Bunty voice · Tanglish (explainer style)</h5><div id="dscript"></div></div>
+    <div class="box" id="dwhyB"><h5>Why this topic</h5><p id="dwhy" style="margin:0"></p></div>
+    <div class="box script"><h5>Script · Bunty voice · Tanglish explainer</h5><div id="dscript"></div></div>
     <div class="box"><h5>Instagram caption</h5><pre id="dcap"></pre><div class="two"><button id="dcopy">Copy caption</button></div></div>
-    <div class="box"><h5>Video</h5><p id="dvid" style="margin:0"></p></div>
+    <div class="box"><h5>Video & thumbnail</h5><p id="dvid" style="margin:0"></p><img id="dthumb" alt="Saved thumbnail" style="display:none;width:140px;border-radius:10px;margin-top:10px"></div>
     <div class="box">
-      <h5>మార్చాలా? మీ సొంత content</h5>
+      <h5>Edit this reel</h5>
       <div style="display:grid;gap:10px">
-        <div class="two"><label>Post time<input type="time" id="ftime"></label><label>Topic<input id="ftitle" placeholder="మీ topic"></label></div>
-        <label>Caption<textarea id="fcap" rows="4" placeholder="ఖాళీగా వదిలేస్తే suggested caption వాడతాం"></textarea></label>
-        <div class="two"><label>Post date<input type="date" id="fdate" min="2026-12-19" max="2027-01-17"></label><label>Voice tone<select id="ftone"><option value="punchy">Punchy (Bunty default)</option><option value="calm">Calm teacher</option><option value="hype">High energy hype</option><option value="story">Storytelling</option><option value="funny">Funny / meme</option></select></label></div>
-        <div class="two"><label>Thumbnail style<select id="fthumb"><option value="poster">Cinematic movie poster</option><option value="bold">Bold big text</option><option value="minimal">Clean minimal</option></select></label><label>Template<select id="ftpl"></select></label><label>Story<select id="fstory"><option value="">Story వద్దు</option><option value="after">Post తర్వాత Story</option><option value="before">Post కి 1 గంట ముందు teaser Story</option></select></label></div>
-        <label>Video కి మీ మార్పులు (Claude కి note)<textarea id="fnote" rows="2" placeholder="ఉదా: 2nd scene లో ChatGPT బదులు Gemini చూపించు"></textarea></label>
+        <div class="two"><label>Post date<input type="date" id="fdate"></label><label>Post time<input type="time" id="ftime"></label></div>
+        <label>Topic<input id="ftitle" placeholder="Your topic"></label>
+        <label>Caption<textarea id="fcap" rows="4" placeholder="Leave empty to use the suggested caption"></textarea></label>
+        <div class="two"><label>Voice tone<select id="ftone"><option value="punchy">Punchy (Bunty default)</option><option value="calm">Calm teacher</option><option value="hype">High energy</option><option value="story">Storytelling</option><option value="funny">Funny / meme</option></select></label>
+          <label>Template<select id="ftpl"></select></label></div>
+        <div class="two"><label>Story<select id="fstory"><option value="">No Story</option><option value="after">Story after the Reel</option><option value="before">Teaser Story 1 hour before</option></select></label>
+          <label>Trending audio to add<input id="faudio" placeholder="Song name from Instagram"></label></div>
+        <label>Notes for Claude (video changes)<textarea id="fnote" rows="2" placeholder="e.g. Show Gemini instead of ChatGPT in scene 2"></textarea></label>
         <label>Video link (public https MP4)<input id="furl" type="url" placeholder="https://…/my-reel.mp4"></label>
-        <div class="two"><button class="ok" id="fsave">Save</button><button class="btn" id="fmake">Save + video తయారు చేయి</button><button id="freset">Suggestion కి తిరిగి</button></div>
+        <div class="two"><button class="ok" id="fsave">Save</button><button class="btn" id="fmake">Save + make video</button><button id="freset">Reset to suggestion</button></div>
       </div>
     </div>
-    <button class="up" id="dup">Instagram కి Upload</button>
+    <button class="up" id="dup">Upload to Instagram</button>
   </div>
 </dialog>
 
 <dialog id="ask" style="width:min(460px,92vw)">
   <div class="db">
-    <h4 style="font-size:24px;margin:0">ఇప్పుడే post చేయాలా?</h4>
+    <h4 style="font-size:24px;margin:0">Post this now?</h4>
     <p id="askt" style="margin:0;color:var(--mut)"></p>
-    <div class="two"><button class="up" id="askyes">అవును, Post చేయి</button><button id="askno">వద్దు</button></div>
+    <div class="two"><button class="up" id="askyes">Yes, post it</button><button id="askno">Cancel</button></div>
   </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -293,163 +334,198 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
 <script id="styles" type="application/json">__STYLES__</script>
 <script>
 {
-const PLAN=JSON.parse(document.getElementById('plan').textContent);
-const STY=JSON.parse(document.getElementById('styles').textContent);const SN=Object.fromEntries(STY.map(s=>[s.id,s.name]));let TPL=[],TPLsaved=[];
-const IG='17841438668007868', SRV='Windsor.ai for Social Media';
-const START_FOLLOWERS=134, START_VIEWS=13700;
+const BASE=JSON.parse(document.getElementById('plan').textContent).map(p=>({...p,key:p.date}));
+const STY=JSON.parse(document.getElementById('styles').textContent),SN=Object.fromEntries(STY.map(s=>[s.id,s.name]));
+const IG='17841438668007868',SRV='Windsor.ai for Social Media',START_F=134,START_V=13700;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
-const id=n=>'d'+pad(n);
-let S={}, db=null, mcp=null, cur=null;
-const parse=(ds,t)=>{const[y,m,d]=ds.split('-').map(Number);const[h,mi]=(t||'19:00').split(':').map(Number);return new Date(y,m-1,d,h,mi)};
-const todayStr=()=>{const n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())};
-const view=p=>{const s=S[id(p.n)]||{};return{...p,date:s.date||p.date,tone:s.tone||'punchy',template:s.template||'',thumb:s.thumb||'poster',story:s.story||'',note:s.note||'',request:s.request||null,time:s.time||p.time,title:s.title||p.title,cap:s.cap||p.cap,url:s.url||'',posted:s.posted||null,own:!!(s.title||s.cap||(s.url&&!s.auto))}};
-const status=v=>v.posted?['posted','Posted']:v.url?['ready','Ready']:v.request?['req','Video request']:v.own?['own','My own']:['sug','Suggested'];
-const fmtD=ds=>parse(ds).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=(s,t)=>{const[y,m,d]=s.split('-').map(Number);const[h,mi]=(t||'19:00').split(':').map(Number);return new Date(y,m-1,d,h,mi)};
+const fmtD=s=>parse(s).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 const t12=t=>{const[h,m]=t.split(':').map(Number);return (h%12||12)+':'+pad(m)+(h<12?' AM':' PM')};
 const okUrl=u=>/^https:\/\/\S+$/i.test(u);
-const ICON={
- post:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>',
+let S={},EX={},A={rules:[]},TPL=[],TPLsaved=[],RF={},REFS=[],db=null,mcp=null,assets=null,cur=null;
+let mon=(()=>{const n=new Date(),f=parse(BASE[0].date);return n<f?new Date(f.getFullYear(),f.getMonth(),1):new Date(n.getFullYear(),n.getMonth(),1)})();
+const ICON={post:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>',
  ready:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>',
  clock:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
  grow:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>'};
+
+// all reels = built-in plan + months Claude refilled (db plan/) + your own (db days/ with custom)
+function items(){const m={};BASE.forEach(p=>m[p.key]=p);Object.values(EX).forEach(p=>m[p.key]=p);
+  Object.entries(S).forEach(([k,s])=>{if(s.custom&&!m[k])m[k]={key:k,n:0,date:s.date||k.slice(1,11),time:'19:00',title:s.title||'My reel',pillar:'My own',why:'',kw:'',cap:'',c:['#5b8cff'],style:'',script:[]}});
+  return Object.values(m).map(view).sort((a,b)=>parse(a.date,a.time)-parse(b.date,b.time))}
+function view(p){const s=S[p.key]||{};return{...p,date:s.date||p.date,time:s.time||p.time,title:s.title||p.title,cap:s.cap||p.cap,url:s.url||'',posted:s.posted||null,request:s.request||null,
+  tone:s.tone||'punchy',template:s.template||'',story:s.story||'',audio:s.audio||'',note:s.note||'',thumbUrl:s.thumbUrl||'',own:!!(s.custom||s.title||s.cap||(s.url&&!s.auto))}}
+const status=v=>v.posted?['posted','Posted']:v.url?['ready','Ready']:v.request?['req','Video request']:v.own?['own','My own']:['sug','Suggested'];
+const byKey=k=>items().find(v=>v.key===k);
+const nextUp=()=>{const now=Date.now();return items().filter(v=>!v.posted&&parse(v.date,v.time).getTime()+6*36e5>now)};
+const tplName=v=>v.template?SN[v.template]:(TPLsaved.length?SN[TPLsaved[((v.n||1)-1)%TPLsaved.length]]:(v.style||'Auto'));
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),3500)}
 function confetti(){const cs=['#ff7a1a','#ffa04d','#3ddc6a','#fff','#c2410c'];for(let i=0;i<60;i++){const e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=cs[i%5];e.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}}
 const fill=()=>requestAnimationFrame(()=>document.querySelectorAll('.bar i[data-w]').forEach(i=>i.style.width=i.dataset.w));
 
-const sorted=()=>PLAN.map(view).sort((a,b)=>parse(a.date,a.time)-parse(b.date,b.time));
-function nextDay(){const now=new Date();return sorted().find(v=>!v.posted&&parse(v.date,v.time).getTime()+6*36e5>now)||null}
-
-function drawKpis(){const vs=PLAN.map(view);const p=vs.filter(v=>v.posted).length,r=vs.filter(v=>v.url&&!v.posted).length,o=vs.filter(v=>v.own).length;const nx=nextDay();
+function drawKpis(){const vs=items(),p=vs.filter(v=>v.posted).length,r=vs.filter(v=>v.url&&!v.posted).length,o=vs.filter(v=>v.own).length,nx=nextUp()[0];
   $('bellN').textContent=r;
-  const k=[
-   ['Reels posted',p+' / 30',`<em>${Math.round(p/30*100)}%</em> of the plan`,ICON.post,'',p/30],
-   ['Videos ready',r,'Upload కి సిద్ధంగా ఉన్నాయి',ICON.ready,'g',r/30],
-   ['Next post',nx?`Day ${nx.n}`:'Done',nx?`${fmtD(nx.date)} · ${t12(nx.time)}`:'అన్నీ పూర్తయ్యాయి',ICON.clock,'',null],
-   ['My own topics',o,'మిగతావి suggested',ICON.grow,'g',o/30]];
+  const k=[['Reels posted',p+' / '+vs.length,`<em>${Math.round(p/Math.max(1,vs.length)*100)}%</em> of the plan`,ICON.post,'',p/Math.max(1,vs.length)],
+   ['Videos ready',r,'Ready to upload',ICON.ready,'g',r/Math.max(1,vs.length)],
+   ['Next post',nx?fmtD(nx.date):'None',nx?t12(nx.time)+' · '+(nx.n?'Day '+nx.n:'Extra'):'Plan is empty',ICON.clock,'',null],
+   ['My own reels',o,'The rest are suggested',ICON.grow,'g',o/Math.max(1,vs.length)]];
   $('kpis').innerHTML=k.map(([l,v,s,ic,c,w],i)=>`<div class="card kpi" style="animation-delay:${i*60}ms"><div class="ic ${c}">${ic}</div><span>${l}</span><b>${esc(v)}</b><small>${s}</small>${w==null?'':`<div class="bar ${c}"><i data-w="${Math.max(2,w*100)}%"></i></div>`}</div>`).join('')}
 
-function drawNow(){const v=nextDay();const el=$('now');
-  if(!v){el.innerHTML='<h2>Next reel</h2><h3>30 రోజులూ పూర్తయ్యాయి! 🎉</h2>';return}
-  el.innerHTML=`<h2>Next reel <span class="tg">Day ${v.n} · ${esc(fmtD(v.date))} · ${esc(t12(v.time))}</span></h2><h3>${esc(v.title)}</h3>
-  <div class="cd" id="cd"></div>
-  <button class="up" id="nowup">Instagram కి Upload</button>
-  <p class="note" id="nownote"></p>
+function drawNow(){const v=nextUp()[0],el=$('now');
+  if(!v){el.innerHTML='<h2>Next reel</h2><h3>Nothing scheduled. Refill a month in the calendar.</h3>';return}
+  el.innerHTML=`<h2>Next reel <span class="tg">${v.n?'Day '+v.n+' · ':''}${esc(fmtD(v.date))} · ${esc(t12(v.time))}</span></h2><h3>${esc(v.title)}</h3>
+  <div class="cd" id="cd"></div><button class="up" id="nowup">Upload to Instagram</button><p class="note" id="nownote"></p>
   <div class="two"><button id="nowopen">Script & caption</button></div>`;
-  $('nowopen').onclick=()=>openDay(v.n);$('nowup').onclick=()=>askPost(v.n);
-  $('promoT').textContent=`Day ${v.n}: ${v.title}`;
-  tick()}
-function tick(){const v=nextDay();if(!v||!$('cd'))return;const ms=parse(v.date,v.time)-new Date();const live=ms<=0;
-  const s=Math.max(0,ms/1e3|0);$('cd').innerHTML=live?'<div class="wide"><b>ఇప్పుడే!</b><small>post టైమ్ వచ్చింది</small></div>':
-   [[s/86400|0,'రోజులు'],[s/3600%24|0,'గంటలు'],[s/60%60|0,'నిమిషాలు'],[s%60,'సెకన్లు']].map(([n,l])=>`<div><b>${pad(n)}</b><small>${l}</small></div>`).join('');
+  $('nowopen').onclick=()=>openDay(v.key);$('nowup').onclick=()=>askPost(v.key);$('promoT').textContent=v.title;tick()}
+function tick(){const v=nextUp()[0];if(!v||!$('cd'))return;const ms=parse(v.date,v.time)-new Date(),live=ms<=0,s=Math.max(0,ms/1e3|0);
+  $('cd').innerHTML=live?'<div class="wide"><b>Now!</b><small>It\'s post time</small></div>':[[s/86400|0,'days'],[s/3600%24|0,'hours'],[s/60%60|0,'minutes'],[s%60,'seconds']].map(([n,l])=>`<div><b>${pad(n)}</b><small>${l}</small></div>`).join('');
   const b=$('nowup');b.disabled=!v.url;b.classList.toggle('live',!!v.url&&live);
-  $('nownote').textContent=v.url?(live?'Video ready — Upload నొక్కండి.':'Video ready. ముందే post చేయాలన్నా చేయొచ్చు.'):'ఈ రోజు video ఇంకా ready కాలేదు. Day తెరిచి video link పెట్టండి.'}
+  $('nownote').textContent=v.url?(live?'Video ready — press Upload.':'Video ready. You can post early too.'):'Video not ready yet. Open the reel to request it or add your own link.'}
 
-function drawDonut(){const m={};PLAN.forEach(p=>{const k=p.pillar.split(/[:(]/)[0].trim();m[k]=(m[k]||0)+1});
-  let e=Object.entries(m).sort((a,b)=>b[1]-a[1]);if(e.length>5){const rest=e.slice(4).reduce((a,x)=>a+x[1],0);e=e.slice(0,4).concat([['Other',rest]])}
-  const cs=['#ff7a1a','#ffa04d','#c2410c','#ffd0a1','#5a2a10'];const R=70,C=2*Math.PI*R;let off=0;
-  $('donut').innerHTML=e.map(([k,n],i)=>{const L=n/30*C;const s=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${cs[i]}" stroke-width="28" stroke-dasharray="${L-2} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"><animate attributeName="stroke-dasharray" from="0 ${C}" to="${L-2} ${C}" dur=".9s" fill="freeze"/></circle>`;off+=L;return s}).join('')+
-   `<text x="100" y="98" text-anchor="middle" fill="#f5f3f0" font-size="30" font-weight="600">30</text><text x="100" y="120" text-anchor="middle" fill="#9a97a0" font-size="13">reels</text>`;
-  $('leg').innerHTML=e.map(([k,n],i)=>`<div><i style="background:${cs[i]}"></i><span>${esc(k)}</span><b>${n} · ${Math.round(n/30*100)}%</b></div>`).join('')}
+function drawDonut(){const m={};items().forEach(p=>{const k=(p.pillar||'Other').split(/[:(]/)[0].trim();m[k]=(m[k]||0)+1});const tot=Object.values(m).reduce((a,b)=>a+b,0)||1;
+  let e=Object.entries(m).sort((a,b)=>b[1]-a[1]);if(e.length>5){const r=e.slice(4).reduce((a,x)=>a+x[1],0);e=e.slice(0,4).concat([['Other',r]])}
+  const cs=['#ff7a1a','#ffa04d','#c2410c','#ffd0a1','#5a2a10'],R=70,C=2*Math.PI*R;let off=0;$('mixN').textContent=tot+' reels';
+  $('donut').innerHTML=e.map(([k,n],i)=>{const L=n/tot*C,s=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${cs[i]}" stroke-width="28" stroke-dasharray="${L-2} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;off+=L;return s}).join('')+
+   `<text x="100" y="98" text-anchor="middle" fill="#f5f3f0" font-size="30" font-weight="600">${tot}</text><text x="100" y="120" text-anchor="middle" fill="#9a97a0" font-size="13">reels</text>`;
+  $('leg').innerHTML=e.map(([k,n],i)=>`<div><i style="background:${cs[i]}"></i><span>${esc(k)}</span><b>${n} · ${Math.round(n/tot*100)}%</b></div>`).join('')}
 
-function drawCal(){const first=parse(PLAN[0].date);const lead=(first.getDay()+6)%7;const ts=todayStr();
-  const heads=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(h=>`<div class="h">${h}</div>`).join('');
-  const blanks=Array.from({length:lead},()=>'<div class="cell empty"></div>').join('');
-  const by={};sorted().forEach(v=>(by[v.date]=by[v.date]||[]).push(v));
-  $('cal').innerHTML=heads+blanks+PLAN.map((p,i)=>{const ds=p.date,list=by[ds]||[];const v=list[0];
-    if(!v)return `<div class="cell free" style="--c:#333;animation-delay:${i*20}ms"><div class="d"><b>·</b><span>${esc(fmtD(ds))}</span></div><div class="t">Free day</div></div>`;
-    const[k,l]=status(v);
-    return `<button class="cell${ds===ts?' today':''}" data-n="${v.n}" style="--c:${esc(v.c[0])};animation-delay:${i*20}ms">
-      <div class="d"><b>${v.n}</b><span>${esc(fmtD(ds))}</span></div>
-      <div class="t">${esc(v.title)}${list.length>1?` <small style="color:var(--or2)">+${list.length-1} more</small>`:''}</div>
-      <div class="f"><span>${esc(t12(v.time))}</span><span class="chip s-${k}">${l}</span></div></button>`}).join('')}
+function drawCal(){const y=mon.getFullYear(),m=mon.getMonth(),days=new Date(y,m+1,0).getDate(),lead=(new Date(y,m,1).getDay()+6)%7,ts=ds(new Date()),mk=y+'-'+pad(m+1);
+  $('mLbl').textContent=mon.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  const r=RF[mk];$('refillSt').textContent=r?(r.state==='done'?'Refilled':'Refill requested'):'Not requested';$('refillSt').className='chip '+(r?(r.state==='done'?'s-ready':'req'):'s-sug');
+  const by={};items().forEach(v=>(by[v.date]=by[v.date]||[]).push(v));
+  let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="h">${x}</div>`).join('')+'<div class="cell out"></div>'.repeat(lead);
+  for(let d=1;d<=days;d++){const k=mk+'-'+pad(d),L=by[k]||[],v=L[0];
+    if(!v){h+=`<button class="cell empty" data-new="${k}" style="--c:#333"><div class="d"><b>${d}</b><span></span></div><div class="t">+ Add reel</div></button>`;continue}
+    const[s,l]=status(v);h+=`<button class="cell${k===ts?' today':''}" data-k="${esc(v.key)}" style="--c:${esc((v.c||['#ff7a1a'])[0])}"><div class="d"><b>${d}</b><span>${v.n?'Day '+v.n:''}</span></div>
+      <div class="t">${esc(v.title)}${L.length>1?` <small style="color:var(--or2)">+${L.length-1} more</small>`:''}</div><div class="f"><span>${esc(t12(v.time))}</span><span class="chip s-${s}">${l}</span></div></button>`}
+  $('cal').innerHTML=h}
+$('cal').addEventListener('click',async e=>{const c=e.target.closest('[data-k]');if(c)return openDay(c.dataset.k);const n=e.target.closest('[data-new]');
+  if(n){const k='c'+n.dataset.new+'-'+Date.now().toString(36);if(await save(k,{custom:true,date:n.dataset.new,title:'My reel'}))openDay(k)}});
+$('mPrev').onclick=()=>{mon=new Date(mon.getFullYear(),mon.getMonth()-1,1);drawCal()};
+$('mNext').onclick=()=>{mon=new Date(mon.getFullYear(),mon.getMonth()+1,1);drawCal()};
+$('mToday').onclick=()=>{const n=new Date();mon=new Date(n.getFullYear(),n.getMonth(),1);drawCal()};
+$('refillB').onclick=async()=>{if(!db)return toast('Sign in to save');const mk=mon.getFullYear()+'-'+pad(mon.getMonth()+1);
+  try{await db.doc('refill/'+mk).set({at:Date.now(),state:'waiting'});toast('Refill requested for '+$('mLbl').textContent+'. Ask Claude "refill month" or it runs with automation.')}catch(e){toast('Save failed: '+(e.message||e))}};
 
-function drawUp(){const now=new Date();const vs=sorted().filter(v=>!v.posted&&parse(v.date,v.time).getTime()+6*36e5>now).slice(0,5);
-  $('up').innerHTML=vs.length?vs.map(v=>{const[k,l]=status(v);return `<button class="li" data-n="${v.n}"><span class="n" style="background:${esc(v.c[0])}">${v.n}</span><span>${esc(v.title)}<small>${esc(fmtD(v.date))} · ${esc(t12(v.time))}</small></span><span class="r"><span class="chip s-${k}">${l}</span></span></button>`}).join(''):'<p class="note">అన్ని reels post అయ్యాయి.</p>'}
-$('up').addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(c)openDay(+c.dataset.n)});
+function drawUp(){const vs=nextUp().slice(0,5);
+  $('up').innerHTML=vs.length?vs.map(v=>{const[k,l]=status(v);return `<button class="li" data-k="${esc(v.key)}"><span class="n" style="background:${esc((v.c||['#ff7a1a'])[0])}">${v.n||'•'}</span><span>${esc(v.title)}<small>${esc(fmtD(v.date))} · ${esc(t12(v.time))} · ${esc(tplName(v))}</small></span><span class="r"><span class="chip s-${k}">${l}</span></span></button>`}).join(''):'<p class="note">No upcoming reels.</p>'}
+$('up').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c)openDay(c.dataset.k)});
 
-function drawGoals(){const p=PLAN.map(view).filter(v=>v.posted).length;
-  const g=[[ICON.grow,'Followers goal',`${START_FOLLOWERS} → 1,000`,'start: 134',START_FOLLOWERS/1000],
-           [ICON.post,'Views goal',`${(START_VIEWS/1000).toFixed(1)}K → 1M`,'last 30 days: ~13.7K',START_VIEWS/1e6],
-           [ICON.clock,'Daily streak',`${p} / 30 days`,'gap లేకుండా రోజూ',p/30]];
-  $('gl').innerHTML=g.map(([ic,l,v,s,w])=>`<div class="goal"><div class="gi">${ic}</div><div><div class="gl"><b>${l}</b><span>${v}</span></div><div class="bar"><i data-w="${Math.max(1.5,w*100)}%"></i></div><small class="note" style="margin:4px 0 0;display:block">${s}</small></div></div>`).join('')+
-   '<p class="note">Starting numbers: Instagram insights, Dec 2026. Upload ల తర్వాత progress update అవుతుంది.</p>'}
+function drawGoals(){const p=items().filter(v=>v.posted).length;
+  const g=[[ICON.grow,'Followers goal',`${START_F} → 1,000`,'Start: 134',START_F/1000],[ICON.post,'Views goal',`${(START_V/1000).toFixed(1)}K → 1M`,'Last 30 days: ~13.7K',START_V/1e6],[ICON.clock,'Posting streak',`${p} reels`,'Post daily, no gaps',p/30]];
+  $('gl').innerHTML=g.map(([ic,l,v,s,w])=>`<div class="goal"><div class="gi">${ic}</div><div><div class="gl"><b>${l}</b><span>${v}</span></div><div class="bar"><i data-w="${Math.max(1.5,Math.min(1,w)*100)}%"></i></div><small class="note" style="margin:4px 0 0;display:block">${s}</small></div></div>`).join('')+
+   '<p class="note">Starting numbers from Instagram insights, Dec 2026.</p>'}
 
-$('cal').addEventListener('click',e=>{const c=e.target.closest('.cell[data-n]');if(c)openDay(+c.dataset.n)});
-$('promoB').onclick=$('insB').onclick=()=>{const v=nextDay();if(v)openDay(v.n)};
-
-function openDay(n){cur=n;const p=PLAN[n-1],v=view(p),[k,l]=status(v);const d=$('dlg');
-  $('dmeta').innerHTML=`<span class="chip s-${k}">${l}</span> Day ${n} · ${esc(fmtD(v.date))} · ${esc(t12(v.time))} · ${esc(p.pillar)} · 🎬 ${esc(v.template?SN[v.template]:(TPL.length?SN[TPLsaved[(n-1)%TPLsaved.length]]||p.style:p.style))}`;
-  $('dt').textContent=v.title;$('dwhy').textContent=p.why;
-  $('dscript').innerHTML=p.script.length?p.script.map(s=>`<p>${esc(s)}</p>`).join(''):'<p>ఈ రోజుకి video ఇప్పటికే తయారుగా ఉంది (Claude Code desktop setup reel).</p>';
-  $('dcap').textContent=v.cap;
-  $('dvid').innerHTML=v.posted?`Posted ✓ ${esc(new Date(v.posted.at).toLocaleString('en-IN'))}`:v.url?`Ready: <a href="${esc(v.url)}" target="_blank" rel="noopener">video తెరవండి</a>`:v.request?`Video request పంపారు (${esc(new Date(v.request.at).toLocaleString('en-IN'))}). Claude తయారు చేశాక ఇక్కడ link వస్తుంది.`:'Video ఇంకా ready కాలేదు. Auto video తయారైతే ఇక్కడ link వస్తుంది, లేదా కింద మీ link పెట్టండి.';
-  const s=S[id(n)]||{};$('fdate').value=v.date;$('ftone').value=v.tone;$('fthumb').value=v.thumb;$('ftpl').value=v.template;$('fstory').value=v.story;$('fnote').value=v.note;$('ftime').value=v.time;$('ftitle').value=s.title||'';$('fcap').value=s.cap||'';$('furl').value=s.url||'';
-  $('dup').disabled=!v.url||!!v.posted;$('dup').textContent=v.posted?'Already posted ✓':'Instagram కి Upload';
-  if(!d.open)d.showModal()}
+function openDay(k){cur=k;const v=byKey(k);if(!v)return;const[s,l]=status(v);
+  $('dmeta').innerHTML=`<span class="chip s-${s}">${l}</span> ${v.n?'Day '+v.n+' · ':''}${esc(fmtD(v.date))} · ${esc(t12(v.time))} · ${esc(v.pillar||'')} · 🎬 ${esc(tplName(v))}`;
+  $('dt').textContent=v.title;$('dwhy').textContent=v.why||'';$('dwhyB').style.display=v.why?'':'none';
+  $('dscript').innerHTML=v.script&&v.script.length?v.script.map(x=>`<p>${esc(x)}</p>`).join(''):'<p>No script yet. Write your idea in Notes and press "Save + make video".</p>';
+  $('dcap').textContent=v.cap||'(no caption yet)';
+  $('dvid').innerHTML=v.posted?`Posted ✓ ${esc(new Date(v.posted.at).toLocaleString('en-IN'))}`:v.url?`Ready: <a href="${esc(v.url)}" target="_blank" rel="noopener">open video</a>`:v.request?`Video requested ${esc(new Date(v.request.at).toLocaleString('en-IN'))}. The link appears here when it's made.`:'Video not ready yet.';
+  $('dthumb').style.display=v.thumbUrl?'':'none';if(v.thumbUrl)$('dthumb').src=v.thumbUrl;
+  const o=S[k]||{};$('fdate').value=v.date;$('ftime').value=v.time;$('ftitle').value=o.title||'';$('fcap').value=o.cap||'';$('furl').value=o.url||'';
+  $('ftone').value=v.tone;$('ftpl').value=v.template;$('fstory').value=v.story;$('faudio').value=v.audio;$('fnote').value=v.note;
+  $('dup').disabled=!v.url||!!v.posted;$('dup').textContent=v.posted?'Already posted ✓':'Upload to Instagram';if(!$('dlg').open)$('dlg').showModal()}
 $('dx').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
-$('dcopy').onclick=async()=>{try{await navigator.clipboard.writeText(view(PLAN[cur-1]).cap);toast('Caption copy అయింది')}catch{toast('Copy కుదరలేదు — text select చేసి copy చేయండి')}};
+$('dcopy').onclick=async()=>{try{await navigator.clipboard.writeText(byKey(cur).cap);toast('Caption copied')}catch{toast('Copy blocked — select the text and copy it')}};
 $('dup').onclick=()=>askPost(cur);
 
-async function save(n,patch){const k=id(n);const next={...(S[k]||{}),...patch};for(const f in next)if(next[f]===''||next[f]==null)delete next[f];
-  if(!db){toast('Save కుదరలేదు — sign in అవసరం');return false}
-  try{await db.doc('days/'+k).set(next);S[k]=next;redraw();return true}catch(e){toast('Save fail: '+(e.message||e));return false}}
-async function saveForm(extra){const u=$('furl').value.trim();if(u&&!okUrl(u)){toast('Video link https:// తో మొదలవ్వాలి');return false}
-  const P=PLAN[cur-1],t=$('ftime').value||P.time,dt=$('fdate').value||P.date,s=S[id(cur)]||{};
-  return save(cur,{time:t===P.time?'':t,date:dt===P.date?'':dt,tone:$('ftone').value==='punchy'?'':$('ftone').value,thumb:$('fthumb').value==='poster'?'':$('fthumb').value,template:$('ftpl').value,story:$('fstory').value,note:$('fnote').value.trim(),
-    title:$('ftitle').value.trim(),cap:$('fcap').value.trim(),url:u,auto:u&&u===s.url?s.auto:'',...extra})}
+async function save(k,patch){const next={...(S[k]||{}),...patch};for(const f in next)if(next[f]===''||next[f]==null)delete next[f];
+  if(!db){toast('Sign in to save');return false}
+  try{await db.doc('days/'+k).set(next);S[k]=next;redraw();return true}catch(e){toast('Save failed: '+(e.message||e));return false}}
+async function saveForm(extra){const u=$('furl').value.trim();if(u&&!okUrl(u)){toast('Video link must start with https://');return false}
+  const base=BASE.find(p=>p.key===cur)||EX[cur]||{},s=S[cur]||{},t=$('ftime').value||'19:00',d=$('fdate').value||base.date||s.date;
+  return save(cur,{date:d===base.date?'':d,time:t===(base.time||'19:00')?'':t,tone:$('ftone').value==='punchy'?'':$('ftone').value,template:$('ftpl').value,story:$('fstory').value,audio:$('faudio').value.trim(),note:$('fnote').value.trim(),
+    title:$('ftitle').value.trim()||(s.custom?'My reel':''),cap:$('fcap').value.trim(),url:u,auto:u&&u===s.url?s.auto:'',...extra})}
 $('fsave').onclick=async()=>{if(await saveForm({})){toast('Saved ✓');openDay(cur)}};
-$('fmake').onclick=async()=>{if(await saveForm({request:{at:Date.now(),state:'waiting'}})){toast('Video request saved — Claude తదుపరి run లో తయారు చేస్తుంది');openDay(cur)}};
-$('freset').onclick=async()=>{const s=S[id(cur)]||{};if(await save(cur,{template:'',time:'',date:'',tone:'',thumb:'',story:'',note:'',request:'',title:'',cap:'',url:s.auto?s.url:''})){toast('Suggestion కి మార్చాం');openDay(cur)}};
+$('fmake').onclick=async()=>{if(await saveForm({request:{at:Date.now(),state:'waiting'}})){toast('Video requested — Claude makes it on the next run');openDay(cur)}};
+$('freset').onclick=async()=>{const s=S[cur]||{};if(s.custom){if(!confirmDel())return}
+  if(await save(cur,s.custom?{custom:true,date:s.date,title:'My reel',template:'',tone:'',story:'',audio:'',note:'',request:'',cap:'',url:'',time:''}:{template:'',time:'',date:'',tone:'',story:'',audio:'',note:'',request:'',title:'',cap:'',url:s.auto?s.url:''})){toast('Reset');openDay(cur)}};
+const confirmDel=()=>true;
 
-function askPost(n){const v=view(PLAN[n-1]);if(!v.url){toast('ముందు video link కావాలి');return}
-  cur=n;$('askt').textContent=`Day ${n}: "${v.title}" ఇప్పుడే @devinventor2010 లో Reel గా publish అవుతుంది. ఇది వెనక్కి తీసుకోలేం.`;$('ask').showModal()}
+function askPost(k){const v=byKey(k);if(!v||!v.url)return toast('Add a video link first');cur=k;
+  $('askt').textContent=`"${v.title}" will be published as a Reel on @devinventor2010 right now. This can't be undone.`;$('ask').showModal()}
 $('askno').onclick=()=>$('ask').close();
-$('askyes').onclick=async()=>{const n=cur,v=view(PLAN[n-1]);const b=$('askyes');b.disabled=true;b.textContent='Posting…';
-  try{if(!mcp)throw new Error('Windsor connector అందుబాటులో లేదు');
+$('askyes').onclick=async()=>{const k=cur,v=byKey(k),b=$('askyes');b.disabled=true;b.textContent='Posting…';
+  try{if(!mcp)throw new Error('Windsor connector not available');
     const r=await mcp.callTool(SRV,'instagram_create_video_post',{account:IG,video_url:v.url,caption:v.cap,share_to_feed:true,is_ai_generated:true});
-    const pl=r?.payload;const mid=(pl&&typeof pl==='object')?(pl.id||pl.media_id||pl.data?.id||''):'';
-    await save(n,{posted:{at:Date.now(),id:String(mid||'')}});$('ask').close();$('dlg').open&&$('dlg').close();confetti();toast('Posted! 🎉 ఇప్పుడు 30 నిమిషాలు comments కి reply ఇవ్వండి');
-  }catch(e){toast('Post కాలేదు: '+(e?.message||e?.code||e))}
-  b.disabled=false;b.textContent='అవును, Post చేయి'};
+    const pl=r?.payload,mid=(pl&&typeof pl==='object')?(pl.id||pl.media_id||pl.data?.id||''):'';
+    await save(k,{posted:{at:Date.now(),id:String(mid||'')}});$('ask').close();$('dlg').open&&$('dlg').close();confetti();toast('Posted! 🎉 Now reply to comments for 30 minutes');
+  }catch(e){toast('Not posted: '+(e?.message||e?.code||e))}
+  b.disabled=false;b.textContent='Yes, post it'};
 
-document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x===a))}));
-$('today').textContent='📅 '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-
-let A={rules:[]};
-function drawRules(){$('rules').innerHTML=(A.rules||[]).map((r,i)=>`<div class="rule"><input aria-label="Keyword" data-i="${i}" data-k="kw" value="${esc(r.kw)}" placeholder="AI30"><input aria-label="Reply" data-i="${i}" data-k="reply" value="${esc(r.reply)}" placeholder="DM చేశాను! 🚀"><button data-del="${i}" aria-label="Remove rule">✕</button></div>`).join('')||'<p class="note" style="margin:0">ఇంకా rules లేవు.</p>'}
-function drawAuto(){['aPost','aStory','aMake','aReply'].forEach(k=>$(k).checked=!!A[k]);if(document.activeElement!==$('aPrompt'))$('aPrompt').value=A.prompt||'';drawRules();
-  const on=['aPost','aStory','aMake','aReply'].filter(k=>A[k]).length;$('autoState').textContent=on?on+' on':'Off';$('autoState').className='chip '+(on?'s-ready':'s-sug');
-  $('aNote').textContent=A.approved?'Claude scheduled task నడుస్తోంది — ఇక్కడ మార్పులు తదుపరి run లో apply అవుతాయి.':'ఇవి Claude scheduled task ద్వారా నడుస్తాయి. Chat లో మీరు approve చేసిన తర్వాతే ఆన్ అవుతాయి.'}
-$('rules').addEventListener('input',e=>{const t=e.target;if(t.dataset.i!=null)A.rules[+t.dataset.i][t.dataset.k]=t.value});
-$('rules').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){A.rules.splice(+d.dataset.del,1);drawRules()}});
-$('addRule').onclick=()=>{A.rules=[...(A.rules||[]),{kw:'',reply:''}];drawRules();$('rules').querySelector('.rule:last-child input')?.focus()};
-$('aSave').onclick=async()=>{if(!db){toast('Save కుదరలేదు — sign in అవసరం');return}
-  const next={...A,prompt:$('aPrompt').value.trim(),rules:(A.rules||[]).filter(r=>r.kw.trim()&&r.reply.trim()).map(r=>({kw:r.kw.trim(),reply:r.reply.trim()}))};['aPost','aStory','aMake','aReply'].forEach(k=>next[k]=$(k).checked);
-  try{await db.doc('auto/settings').set(next);A=next;drawAuto();toast('Automation saved ✓')}catch(e){toast('Save fail: '+(e.message||e))}};
-drawAuto();
+// templates
 $('ftpl').innerHTML='<option value="">Auto (my chosen templates)</option>'+STY.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
 function drawTpl(){$('tpl').innerHTML=STY.map(s=>`<button class="tp${TPL.includes(s.id)?' on':''}" data-t="${s.id}" aria-pressed="${TPL.includes(s.id)}"><img loading="lazy" src="gallery/${s.id}.jpg" alt=""><b>${esc(s.name)}</b><small>${esc(s.ref)}</small></button>`).join('');
   $('tplN').textContent=TPL.length+' chosen';$('tplN').className='chip '+(TPL.length?'s-posted':'s-sug')}
 $('tpl').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;TPL=TPL.includes(t)?TPL.filter(x=>x!==t):[...TPL,t];b.classList.toggle('on');b.setAttribute('aria-pressed',TPL.includes(t));$('tplN').textContent=TPL.length+' chosen'});
 $('tplClear').onclick=()=>{TPL=[];drawTpl()};
-$('tplSave').onclick=async()=>{if(!db){toast('Save kudaraledu — sign in avasaram');return}try{await db.doc('auto/templates').set({chosen:TPL});TPLsaved=[...TPL];toast('Templates saved ✓');redraw()}catch(e){toast('Save fail: '+(e.message||e))}};
-drawTpl();
-function redraw(){drawKpis();drawNow();drawDonut();drawCal();drawUp();drawGoals();fill()}
-redraw();setInterval(tick,1000);
+$('tplSave').onclick=async()=>{if(!db)return toast('Sign in to save');try{await db.doc('auto/templates').set({chosen:TPL});TPLsaved=[...TPL];toast('Templates saved ✓ ('+TPL.length+')');redraw()}catch(e){toast('Save failed: '+(e.message||e))}};
 
+// thumbnail maker
+let refSel=null,arrow={x:820,y:700},bgImg=null;const cv=$('tcv'),cx=cv.getContext('2d');
+function drawRefs(){$('refs').innerHTML=REFS.length?REFS.map(r=>`<button class="${refSel===r.id?'on':''}" data-r="${esc(r.id)}" aria-label="Use reference"><img src="${esc(r.url)}" alt=""></button>`).join(''):'<p class="note" style="grid-column:1/-1;margin:0">No references yet.</p>'}
+$('refs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;refSel=refSel===b.dataset.r?null:b.dataset.r;const r=REFS.find(x=>x.id===refSel);
+  bgImg=null;if(r){const im=new Image();im.onload=()=>{bgImg=im;drawThumb()};im.src=r.url}drawRefs();drawThumb()});
+$('refUp').onchange=async e=>{if(!assets)return toast('Uploads need editor access');for(const f of e.target.files){try{const a=await assets.upload(f);await db.doc('thumbs/'+a.id).set({url:a.url,name:f.name,at:Date.now()});toast('Uploaded '+f.name)}catch(er){toast(er?.message||'Upload failed')}}e.target.value=''};
+function tDays(){const vs=nextUp().slice(0,40);const cur0=$('tDay').value;$('tDay').innerHTML=vs.map(v=>`<option value="${esc(v.key)}">${esc(fmtD(v.date))} · ${esc(v.title)}</option>`).join('');if(cur0&&vs.some(v=>v.key===cur0))$('tDay').value=cur0}
+function wrap(t,max){const w=t.split(/\s+/),L=[];let l='';w.forEach(x=>{const n=l?l+' '+x:x;if(cx.measureText(n).width>max&&l){L.push(l);l=x}else l=n});if(l)L.push(l);return L}
+function drawThumb(){const W=1080,H=1920,col=$('tCol').value;cx.clearRect(0,0,W,H);
+  if(bgImg){const s=Math.max(W/bgImg.width,H/bgImg.height);cx.drawImage(bgImg,(W-bgImg.width*s)/2,(H-bgImg.height*s)/2,bgImg.width*s,bgImg.height*s)}
+  else{const g=cx.createRadialGradient(540,700,50,540,700,1100);g.addColorStop(0,'#ff7a1a');g.addColorStop(.45,'#3a1606');g.addColorStop(1,'#050404');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+  const sh=cx.createLinearGradient(0,H*.45,0,H);sh.addColorStop(0,'#0000');sh.addColorStop(1,'#000d');cx.fillStyle=sh;cx.fillRect(0,0,W,H);
+  const v=byKey($('tDay').value),head=($('tHead').value||(v?v.title:'YOUR TOPIC')).toUpperCase(),sub=$('tSub').value||'@devinventor2010 · AI in Telugu';
+  cx.font='900 128px Inter, "Anek Telugu", system-ui, sans-serif';cx.textBaseline='top';const L=wrap(head,940).slice(0,4);let y=H-260-L.length*140;
+  L.forEach((l,i)=>{const w=cx.measureText(l).width;if(i===L.length-1){cx.fillStyle=col;cx.save();cx.translate(70,y);cx.rotate(-.02);cx.fillRect(-14,-6,w+28,140);cx.restore();cx.fillStyle='#111'}else cx.fillStyle='#fff';
+    cx.shadowColor='#000a';cx.shadowBlur=i===L.length-1?0:18;cx.fillText(l,70,y);cx.shadowBlur=0;y+=140});
+  cx.font='700 48px Inter, system-ui, sans-serif';cx.fillStyle='#fff';cx.fillText(sub,70,y+30);
+  if($('tArr').value==='1'){const fx=540,fy=H-300-L.length*140,tx=arrow.x,ty=arrow.y,an=Math.atan2(ty-fy,tx-fx);cx.strokeStyle=col;cx.lineWidth=26;cx.lineCap='round';
+    cx.beginPath();cx.moveTo(fx,fy);cx.quadraticCurveTo((fx+tx)/2+120,(fy+ty)/2,tx,ty);cx.stroke();cx.fillStyle=col;cx.beginPath();cx.moveTo(tx+Math.cos(an)*30,ty+Math.sin(an)*30);
+    cx.lineTo(tx-Math.cos(an-.5)*90,ty-Math.sin(an-.5)*90);cx.lineTo(tx-Math.cos(an+.5)*90,ty-Math.sin(an+.5)*90);cx.fill()}}
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();arrow={x:(e.clientX-r.left)/r.width*1080,y:(e.clientY-r.top)/r.height*1920};drawThumb()});
+['tDay','tHead','tSub','tCol','tArr'].forEach(i=>$(i).addEventListener('input',drawThumb));
+$('tSave').onclick=async()=>{const k=$('tDay').value;if(!k)return toast('Pick a reel first');if(!assets)return toast('Uploads need editor access');
+  try{const blob=await new Promise((r,j)=>{try{cv.toBlob(b=>b?r(b):j(new Error('Could not export')),'image/jpeg',.9)}catch(er){j(er)}});
+    const a=await assets.upload(blob);if(await save(k,{thumbUrl:a.url,thumbId:a.id}))toast('Thumbnail saved to the reel ✓')}catch(e){toast('Save failed: '+(e.message||e))}};
+
+// automation
+function drawRules(){$('rules').innerHTML=(A.rules||[]).map((r,i)=>`<div class="rule"><input aria-label="Keyword" data-i="${i}" data-k="kw" value="${esc(r.kw)}" placeholder="AI30"><input aria-label="Reply" data-i="${i}" data-k="reply" value="${esc(r.reply)}" placeholder="Sent you a DM! 🚀"><button data-del="${i}" aria-label="Remove rule">✕</button></div>`).join('')||'<p class="note" style="margin:0">No rules yet.</p>'}
+const AK=['aPost','aStory','aMake','aFill','aReply'];
+function drawAuto(){AK.forEach(k=>$(k).checked=!!A[k]);if(document.activeElement!==$('aPrompt'))$('aPrompt').value=A.prompt||'';drawRules();
+  const on=AK.filter(k=>A[k]).length;$('autoState').textContent=on?on+' on':'Off';$('autoState').className='chip '+(on?'s-ready':'s-sug');
+  $('aNote').textContent=A.approved?'Claude\'s scheduled task is running — changes apply on its next run.':'These run through a Claude scheduled task. They switch on after you approve it in chat.'}
+$('rules').addEventListener('input',e=>{const t=e.target;if(t.dataset.i!=null)A.rules[+t.dataset.i][t.dataset.k]=t.value});
+$('rules').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){A.rules.splice(+d.dataset.del,1);drawRules()}});
+$('addRule').onclick=()=>{A.rules=[...(A.rules||[]),{kw:'',reply:''}];drawRules();$('rules').querySelector('.rule:last-child input')?.focus()};
+$('aSave').onclick=async()=>{if(!db)return toast('Sign in to save');
+  const n={...A,prompt:$('aPrompt').value.trim(),rules:(A.rules||[]).filter(r=>r.kw.trim()&&r.reply.trim()).map(r=>({kw:r.kw.trim(),reply:r.reply.trim()}))};AK.forEach(k=>n[k]=$(k).checked);
+  try{await db.doc('auto/settings').set(n);A=n;drawAuto();toast('Automation saved ✓')}catch(e){toast('Save failed: '+(e.message||e))}};
+
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x===a))));
+$('promoB').onclick=$('insB').onclick=()=>{const v=nextUp()[0];if(v)openDay(v.key)};
+$('today').textContent='📅 '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+
+function redraw(){drawKpis();drawNow();drawDonut();drawCal();drawUp();drawGoals();tDays();fill()}
+redraw();drawTpl();drawAuto();drawRefs();drawThumb();setInterval(tick,1000);
 (async()=>{
-  const timer=setTimeout(()=>toast('Saved data load అవ్వడం ఆలస్యం అవుతోంది…'),10000);
+  const timer=setTimeout(()=>toast('Saved data is slow to load…'),10000);
   try{db=await claude.use('db');
-    if(db)db.collection('days').onSnapshot(q=>{clearTimeout(timer);S={};q.docs.forEach(d=>S[d.id]=d.data());redraw();if(cur&&$('dlg').open)openDay(cur)},e=>{clearTimeout(timer);toast('Load fail: '+(e.message||e))});
-    if(db)db.doc('auto/templates').onSnapshot(s=>{if(s.exists){TPL=[...(s.data().chosen||[])];TPLsaved=[...TPL];drawTpl();redraw()}},()=>{});
-    if(db)db.doc('auto/settings').onSnapshot(s=>{if(s.exists){A={rules:[],...s.data()};A.rules=(A.rules||[]).map(r=>({...r}));drawAuto()}},()=>{});
-    else clearTimeout(timer);
+    if(db){const done=()=>clearTimeout(timer),err=e=>{done();toast('Load failed: '+(e.message||e))};
+      db.collection('days').onSnapshot(q=>{done();S={};q.docs.forEach(d=>S[d.id]=d.data());redraw();if(cur&&$('dlg').open)openDay(cur)},err);
+      db.collection('plan').onSnapshot(q=>{EX={};q.docs.forEach(d=>EX[d.id]={...d.data(),key:d.id,date:d.data().date||d.id});redraw()},()=>{});
+      db.collection('refill').onSnapshot(q=>{RF={};q.docs.forEach(d=>RF[d.id]=d.data());drawCal()},()=>{});
+      db.collection('thumbs').onSnapshot(q=>{REFS=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);drawRefs()},()=>{});
+      db.doc('auto/templates').onSnapshot(s=>{if(s.exists){TPL=[...(s.data().chosen||[])];TPLsaved=[...TPL];drawTpl();redraw()}},()=>{});
+      db.doc('auto/settings').onSnapshot(s=>{if(s.exists){A={rules:[],...s.data()};A.rules=(A.rules||[]).map(r=>({...r}));drawAuto()}},()=>{});
+    }else clearTimeout(timer);
   }catch(e){clearTimeout(timer)}
   try{mcp=await claude.use('mcp')}catch(e){}
+  try{assets=await claude.use('assets')}catch(e){}
 })();
 }
 </script>
