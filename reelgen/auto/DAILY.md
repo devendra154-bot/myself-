@@ -30,6 +30,11 @@ Search the web for AI/tech launches or viral AI hacks from the last 24 h. If som
 3. Gmail `send_message` to 2465devendra@gmail.com, subject "Today's reel is ready: <title>", htmlBody with: the title, a link to watch the video (URL), the full caption with hashtags, and a big link "Open dashboard to Approve & post" -> https://claude.ai/artifact/4DhnTcML7wbuRS58DvGHc5 . Say it will not go live until they press Approve & post.
 4. If the db tools are missing, still send the email with the video link and caption.
 
+## When the Windsor trial ends (owner's rule)
+Windsor is on a free 30-day Trial. When it is over (Windsor `get_current_user` shows the plan is not paid and the trial has expired, or Windsor calls fail with a plan/limit error):
+- Do NOT use Windsor at all (no posting, no comment replies).
+- Only email the reel to 2465devendra@gmail.com: the video link (downloadable), the caption and hashtags ready to copy, and the thumbnail if one exists, so the owner can post it from the Instagram app.
+
 ## Comments (if aReply)
 Read the last 24 h comments (Windsor get_data instagram comment fields) and reply with `instagram_reply_to_comment` using the keyword rules, else a short friendly Tanglish reply in English letters. Skip spam and anything already replied to.
 
