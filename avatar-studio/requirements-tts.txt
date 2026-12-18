@@ -1,0 +1,2 @@
+# IndicF5 voice cloning (installed into the studio environment, needs a CUDA PyTorch first)
+IndicF5 @ git+https://github.com/AI4Bharat/IndicF5.git@13f7c4d627cc10111aea8fe9c0039462cacacdc7

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avatar Studio · DevInventor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark">◐</span> Avatar Studio <small>by DevInventor</small></div>
+    <div id="engine" class="engine" title="Engine status">Checking engine…</div>
+  </header>
+
+  <main class="layout">
+    <!-- 1. Avatars -->
+    <section class="panel" aria-labelledby="h-avatars">
+      <h2 id="h-avatars"><span class="num">1</span> Your avatars</h2>
+      <div id="avatars" class="avatar-grid" aria-live="polite"></div>
+
+      <details id="new-avatar" class="new-avatar">
+        <summary>＋ New avatar</summary>
+        <form id="avatar-form">
+          <label>Name
+            <input name="name" required maxlength="60" placeholder="e.g. Me – office">
+          </label>
+
+          <fieldset>
+            <legend>Face</legend>
+            <p class="hint">A clear, front-facing <b>photo</b>, or a <b>10–60 s video</b> of you talking
+              to the camera (one face, good light, little head movement).</p>
+            <input type="file" name="source" accept="image/*,video/*" required>
+          </fieldset>
+
+          <fieldset>
+            <legend>Voice</legend>
+            <p class="hint">5–15 seconds of you speaking clearly. For a video avatar you can skip this and
+              its own sound is used.</p>
+            <div class="voice-row">
+              <input type="file" name="voice" accept="audio/*,video/*">
+              <button type="button" id="rec-btn" class="ghost">● Record</button>
+              <span id="rec-status" class="hint"></span>
+            </div>
+            <audio id="rec-preview" controls hidden></audio>
+            <label>Exactly what you say in that clip
+              <textarea name="voice_transcript" required rows="3" maxlength="600"
+                placeholder="Type every word of the voice clip, in the same language and script."></textarea>
+            </label>
+            <label class="inline">Start the voice clip at
+              <input type="number" name="voice_start" value="0" min="0" step="0.5"> seconds
+            </label>
+          </fieldset>
+
+          <label class="check"><input type="checkbox" name="consent" required>
+            This is my own face and voice, or I have the person's permission.</label>
+
+          <button type="submit" class="primary">Create avatar</button>
+          <p id="avatar-msg" class="msg" role="status"></p>
+        </form>
+      </details>
+    </section>
+
+    <!-- 2. Script -->
+    <section class="panel" aria-labelledby="h-script">
+      <h2 id="h-script"><span class="num">2</span> Write the script</h2>
+      <form id="video-form">
+        <p class="chosen">Avatar: <b id="chosen-avatar">pick one on the left</b></p>
+        <label>Title (optional)
+          <input name="title" maxlength="80" placeholder="e.g. ESP32 course intro">
+        </label>
+        <label>Script
+          <textarea name="script" id="script" rows="10" required
+            placeholder="வணக்கம் friends! Today நாம ESP32 board-ல WiFi setup பண்ணலாம்…"></textarea>
+        </label>
+        <div class="row">
+          <span id="count" class="hint">0 characters · about 0 s</span>
+          <button type="submit" class="primary" id="make-btn" disabled>Make video</button>
+        </div>
+        <p class="hint">Tip for Tanglish: write Tamil words in Tamil script and keep English words in
+          English. One idea per sentence sounds most natural.</p>
+        <p id="video-msg" class="msg" role="status"></p>
+      </form>
+    </section>
+
+    <!-- 3. Videos -->
+    <section class="panel wide" aria-labelledby="h-videos">
+      <h2 id="h-videos"><span class="num">3</span> Your videos</h2>
+      <div id="videos" class="video-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
