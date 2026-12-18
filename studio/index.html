@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevInventor Studio</title>
+<meta name="claude:search" content="A creator studio for DevInventor reels. It has a library of reference videos and thumbnails with notes on each editing style, a thumbnail maker that puts your own photo under a title, pointing arrows and glass widget cards and saves a 1080×1920 PNG, a reel recipe with the two-friend explainer format and follow end card, and a sample image library. Works like a small Canva-style cover maker plus a style board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0908;--panel:#15110f;--line:#2a221d;--ink:#f4eee9;--dim:#a8998e;--acc:#ff7a2f;--acc2:#ffc79a}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f1ec;--panel:#fff;--line:#e4d9cf;--ink:#1d1611;--dim:#6f6157;--acc:#e0561a;--acc2:#b4501e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:auto;display:flex;gap:16px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+.logo{font:italic 700 22px "Playfair Display",serif;display:flex;gap:8px;align-items:center;margin-right:auto}
+.logo i{width:14px;height:14px;background:var(--ink);transform:rotate(45deg);border-radius:2px;display:inline-block}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;padding:10px 14px;border-radius:999px;color:var(--dim);text-decoration:none;font-weight:700;font-size:15px}
+nav a.on{background:var(--acc);color:#fff}
+main{max-width:1240px;margin:auto;padding:16px}
+section{display:none}section.on{display:block}
+h1{font:900 clamp(32px,6vw,52px)/1.05 "Playfair Display",serif;margin:18px 0 8px}
+h1 em{color:var(--acc2)}
+h2{font:800 24px/1.2 Inter;margin:28px 0 10px}
+.lead{color:var(--dim);max-width:70ch;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tile .pv{position:relative;background:#000;aspect-ratio:9/12;cursor:pointer;border:0;padding:0;width:100%}
+.tile .pv img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .pv b{position:absolute;inset:auto 10px 10px auto;background:#000a;color:#fff;border-radius:999px;padding:4px 10px;font-size:13px}
+.tile .pv span{position:absolute;left:10px;top:10px;background:var(--acc);color:#fff;border-radius:8px;padding:2px 8px;font:700 13px Inter}
+.tile .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tile h3{margin:0;font:800 17px/1.25 Inter}
+.tile p{margin:0;color:var(--dim);font-size:14px}
+.tile ul{margin:0;padding-left:18px;font-size:14px}
+.sw{display:flex;gap:6px}.sw i{width:22px;height:22px;border-radius:6px;border:1px solid #fff3}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--dim)}
+button,.btn{font:700 15px Inter;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px;padding:0 14px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button.on{background:var(--ink);color:var(--bg)}
+dialog{border:0;padding:0;background:#000;border-radius:16px;max-width:min(92vw,520px);width:100%}
+dialog::backdrop{background:#000c}
+dialog video{width:100%;max-height:80vh;display:block}
+dialog .x{position:absolute;right:8px;top:8px;z-index:2;background:#000a;color:#fff;border:0}
+/* maker */
+.maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px;align-items:start}
+@media(max-width:860px){.maker{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;justify-content:center;position:sticky;top:76px}
+@media(max-width:860px){.stage{position:static}}
+canvas{width:100%;max-width:440px;height:auto;border-radius:10px;touch-action:none;cursor:grab;background:#000}
+.ctl{display:flex;flex-direction:column;gap:12px}
+.ctl fieldset{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0;display:flex;flex-direction:column;gap:10px;background:var(--panel)}
+.ctl legend{font-weight:800;padding:0 6px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--dim);font-weight:600}
+input,select,textarea{font:16px Inter;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}
+input[type=range]{padding:0}
+input[type=color]{padding:2px;height:44px;width:60px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1}
+.tpls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tpls button{font-size:12px;padding:6px 4px;line-height:1.2}
+.tpls button.on{outline:3px solid var(--acc)}
+.note{font-size:13px;color:var(--dim)}
+.msg{min-height:20px;font-size:14px;color:var(--acc2)}
+/* recipe */
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.step::before{counter-increment:s;content:counter(s);font:900 28px "Playfair Display";color:var(--acc);text-align:center}
+.step h3{margin:0 0 4px;font:800 17px Inter}.step p{margin:0;color:var(--dim)}
+.time{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:10px 0 6px}
+.time div{padding:10px 8px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;white-space:pre-wrap;font:14px/1.6 "JetBrains Mono",monospace}
+.copyrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.lib figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lib img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.lib figcaption{display:flex;gap:6px;padding:8px}.lib figcaption button{flex:1;min-height:40px;font-size:13px;padding:0 6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo"><i></i>devinventor studio</div>
+  <nav>
+    <a href="#refs" data-v="refs">References</a>
+    <a href="#maker" data-v="maker">Thumbnail maker</a>
+    <a href="#recipe" data-v="recipe">Reel recipe</a>
+    <a href="#samples" data-v="samples">My images</a>
+  </nav>
+</div></header>
+
+<main>
+<section id="v-refs">
+  <h1>Your style, <em>13 references</em></h1>
+  <p class="lead">Every reel and cover you sent, with what to copy from each. Tap a tile to play it. "Use this look" opens the thumbnail maker with that style.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="refgrid"></div>
+</section>
+
+<section id="v-maker">
+  <h1>Thumbnail <em>maker</em></h1>
+  <p class="lead">Pick a look, add your photo (Iron Man, your face, a gadget), type the title. Drag the arrow and the glass cards on the picture. Save a 1080×1920 PNG.</p>
+  <div class="maker">
+    <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="Thumbnail preview"></canvas></div>
+    <div class="ctl">
+      <fieldset><legend>1 · Look</legend><div class="tpls" id="tpls"></div></fieldset>
+      <fieldset><legend>2 · Photo</legend>
+        <div class="row">
+          <label>Upload a photo<input type="file" id="photo" accept="image/*"></label>
+        </div>
+        <div class="row">
+          <button id="saveLib" type="button">Save to My images</button>
+          <button id="clearPhoto" type="button">Remove photo</button>
+        </div>
+        <div class="row">
+          <label>Zoom<input type="range" id="zoom" min="60" max="250" value="100"></label>
+          <label>Up / down<input type="range" id="py" min="-50" max="50" value="0"></label>
+        </div>
+        <label>No photo? Emoji in the middle<input id="emoji" value="🧠"></label>
+      </fieldset>
+      <fieldset><legend>3 · Words</legend>
+        <label>Badge<input id="badge" value="NEW AI TOOL 🪂"></label>
+        <label>Headline (wrap one word in *stars* to colour it)<input id="head" value="ChatGPT now *controls* your Mac"></label>
+        <label>Big title<input id="title" value="SKYDIVE"></label>
+        <label>Line under it<input id="sub" value="Just say it. It clicks &amp; types for you."></label>
+        <label>Handle<input id="handle" value="devinventor"></label>
+      </fieldset>
+      <fieldset><legend>4 · Pointing arrow</legend>
+        <label>Arrow label (empty = no arrow)<input id="plabel" value="Look here 👇"></label>
+        <p class="note">Drag the arrow tip on the picture to point at something.</p>
+      </fieldset>
+      <fieldset><legend>5 · Glass widgets</legend>
+        <label>One card per line (empty = none)<textarea id="widgets" rows="3">🎙️ "Open Notes & make a to-do list"
+✅ Done.</textarea></label>
+        <div class="row"><label>Accent colour<input type="color" id="acc" value="#ff7a2f"></label><button type="button" id="resetPos">Reset positions</button></div>
+      </fieldset>
+      <button class="pri" id="dl" type="button">Save PNG</button>
+      <div class="msg" id="msg" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-recipe">
+  <h1>One day, <em>one reel</em></h1>
+  <p class="lead">The recipe every DevInventor reel follows, taken from your references.</p>
+  <div class="time" id="timeline"></div>
+  <p class="note">45–60 s, 9:16, 1080×1920</p>
+  <h2>Every reel</h2>
+  <div class="steps" id="steps"></div>
+  <h2>Two-friend explainer format</h2>
+  <p class="lead">For "how to use" topics: one friend is stuck, the other shows him. Use the cartoon characters from references 6 and 10 (or your own two characters) on each side, with chat-style lines and screen inserts between them.</p>
+  <div class="copyrow"><b>Script template (Tenglish)</b><button id="cpy" type="button">Copy</button></div>
+  <pre id="script"></pre>
+</section>
+
+<section id="v-samples">
+  <h1>My <em>images</em></h1>
+  <p class="lead">Photos you keep for covers. Upload here or from the maker, then tap "Use" to put one in the thumbnail maker.</p>
+  <div class="row" style="max-width:520px;margin-bottom:16px"><label>Add images<input type="file" id="libUp" accept="image/*" multiple></label></div>
+  <div class="msg" id="libMsg" role="status"></div>
+  <div class="lib" id="lib"></div>
+</section>
+</main>
+
+<dialog id="dlg"><button class="x" id="dlgX" type="button">Close</button><video id="vid" controls playsinline></video></dialog>
+<script src="app.js"></script>
+</body>
+</html>
