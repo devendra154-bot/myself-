@@ -230,9 +230,9 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
     <div class="card" id="goals"><h2>Goals progress</h2><div id="gl"></div></div>
     <div class="card" id="howto"><h2>How to post</h2>
       <ol class="steps">
-        <li><span><b>Open at post time</b>Default 7 PM. The Upload button glows when the video is ready.</span></li>
+        <li><span><b>Check your email</b>Around 5:30 PM you get the day's video link. Watch it, then open this dashboard.</span></li>
         <li><span><b>Check it</b>Watch the video and read the caption once.</span></li>
-        <li><span><b>Press Upload</b>After you confirm, it goes live as a Reel right away.</span></li>
+        <li><span><b>Press Approve &amp; post</b>After you confirm, it goes live as a Reel with caption and hashtags right away.</span></li>
         <li><span><b>Add trending audio</b>Instagram doesn't let apps attach its music. Add the sound in the app: Reel → Edit → Audio → Trending.</span></li>
         <li><span><b>Stay active 30 minutes</b>Reply to comments, share to Story, send to 3 friends.</span></li>
       </ol>
@@ -353,7 +353,7 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
         <div class="two"><button class="ok" id="fsave">Save</button><button class="btn" id="fmake">Save + make video</button><button id="freset">Reset to suggestion</button></div>
       </div>
     </div>
-    <button class="up" id="dup">Upload to Instagram</button>
+    <button class="up" id="dup">Approve &amp; post</button>
   </div>
 </dialog>
 
@@ -361,7 +361,7 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
   <div class="db">
     <h4 style="font-size:24px;margin:0">Post this now?</h4>
     <p id="askt" style="margin:0;color:var(--mut)"></p>
-    <div class="two"><button class="up" id="askyes">Yes, post it</button><button id="askno">Cancel</button></div>
+    <div class="two"><button class="up" id="askyes">Approve &amp; post now</button><button id="askno">Cancel</button></div>
   </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -414,13 +414,13 @@ function drawKpis(){const vs=items(),p=vs.filter(v=>v.posted).length,r=vs.filter
 function drawNow(){const v=nextUp()[0],el=$('now');
   if(!v){el.innerHTML='<h2>Next reel</h2><h3>Nothing scheduled. Refill a month in the calendar.</h3>';return}
   el.innerHTML=`<h2>Next reel <span class="tg">${v.n?'Day '+v.n+' · ':''}${esc(fmtD(v.date))} · ${esc(t12(v.time))}</span></h2><h3>${esc(v.title)}</h3>
-  <div class="cd" id="cd"></div><button class="up" id="nowup">Upload to Instagram</button><p class="note" id="nownote"></p>
+  <div class="cd" id="cd"></div><button class="up" id="nowup">Approve &amp; post</button><p class="note" id="nownote"></p>
   <div class="two"><button id="nowopen">Script & caption</button></div>`;
   $('nowopen').onclick=()=>openDay(v.key);$('nowup').onclick=()=>askPost(v.key);$('promoT').textContent=v.title;tick()}
 function tick(){const v=nextUp()[0];if(!v||!$('cd'))return;const ms=parse(v.date,v.time)-new Date(),live=ms<=0,s=Math.max(0,ms/1e3|0);
   $('cd').innerHTML=live?'<div class="wide"><b>Now!</b><small>It\'s post time</small></div>':[[s/86400|0,'days'],[s/3600%24|0,'hours'],[s/60%60|0,'minutes'],[s%60,'seconds']].map(([n,l])=>`<div><b>${pad(n)}</b><small>${l}</small></div>`).join('');
   const b=$('nowup');b.disabled=!v.url;b.classList.toggle('live',!!v.url&&live);
-  $('nownote').textContent=v.url?(live?'Video ready — press Upload.':'Video ready. You can post early too.'):'Video not ready yet. Open the reel to request it or add your own link.'}
+  $('nownote').textContent=v.url?(live?'Video ready — watch it, then press Approve & post.':'Video ready. You can post early too.'):'Video not ready yet. Open the reel to request it or add your own link.'}
 
 function drawDonut(){const m={};items().forEach(p=>{const k=(p.pillar||'Other').split(/[:(]/)[0].trim();m[k]=(m[k]||0)+1});const tot=Object.values(m).reduce((a,b)=>a+b,0)||1;
   let e=Object.entries(m).sort((a,b)=>b[1]-a[1]);if(e.length>5){const r=e.slice(4).reduce((a,x)=>a+x[1],0);e=e.slice(0,4).concat([['Other',r]])}
@@ -465,7 +465,7 @@ function openDay(k){cur=k;const v=byKey(k);if(!v)return;const[s,l]=status(v);
   $('dthumb').style.display=v.thumbUrl?'':'none';if(v.thumbUrl)$('dthumb').src=v.thumbUrl;
   const o=S[k]||{};$('fdate').value=v.date;$('ftime').value=v.time;$('ftitle').value=o.title||'';$('fcap').value=o.cap||'';$('furl').value=o.url||'';
   $('ftone').value=v.tone;$('flang').value=v.lang;$('ftpl').value=v.template;$('fstory').value=v.story;$('faudio').value=v.audio;$('fnote').value=v.note;
-  $('dup').disabled=!v.url||!!v.posted;$('dup').textContent=v.posted?'Already posted ✓':'Upload to Instagram';if(!$('dlg').open)$('dlg').showModal()}
+  $('dup').disabled=!v.url||!!v.posted;$('dup').textContent=v.posted?'Already posted ✓':'Approve & post';if(!$('dlg').open)$('dlg').showModal()}
 $('dx').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('dcopy').onclick=async()=>{try{await navigator.clipboard.writeText(byKey(cur).cap);toast('Caption copied')}catch{toast('Copy blocked — select the text and copy it')}};
@@ -493,7 +493,7 @@ $('askyes').onclick=async()=>{const k=cur,v=byKey(k),b=$('askyes');b.disabled=tr
     const pl=r?.payload,mid=(pl&&typeof pl==='object')?(pl.id||pl.media_id||pl.data?.id||''):'';
     await save(k,{posted:{at:Date.now(),id:String(mid||'')}});$('ask').close();$('dlg').open&&$('dlg').close();confetti();toast('Posted! 🎉 Now reply to comments for 30 minutes');
   }catch(e){toast('Not posted: '+(e?.message||e?.code||e))}
-  b.disabled=false;b.textContent='Yes, post it'};
+  b.disabled=false;b.textContent='Approve & post now'};
 
 // templates
 $('ftpl').innerHTML='<option value="">Auto (my chosen templates)</option>'+STY.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
