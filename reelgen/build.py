@@ -8,6 +8,18 @@ Voice: ElevenLabs "Bunty - Punchy, Crisp and Reel King" (eleven_v3, Telugu).
 The ElevenLabs key is added by the environment's proxy; no key lives here.
 """
 from roman import roman
+import json as _j, os as _o
+_HERE = _o.path.dirname(_o.path.abspath(__file__))
+STYLES = {s["id"]: s for s in _j.load(open(_o.path.join(_HERE, "styles.json")))}
+WEEK_DEFAULT = {"board": "teacher", "neon": "neon", "pop": "pop", "cinema": "cinema"}
+def pick_theme(day):
+    """Day's own template > templates you chose in the dashboard (content/chosen.json, cycled) > week default."""
+    tid = day.get("template")
+    if not tid:
+        f = _o.path.join(_HERE, "content", "chosen.json")
+        chosen = [c for c in (_j.load(open(f)) if _o.path.exists(f) else []) if c in STYLES]
+        tid = chosen[(day["day"] - 1) % len(chosen)] if chosen else WEEK_DEFAULT.get(day.get("style"), "pop")
+    return STYLES.get(tid, STYLES["pop"])
 import json, subprocess, sys, os, hashlib, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,7 +54,7 @@ def main():
     days_path, n = sys.argv[1], int(sys.argv[2])
     preview = "--preview" in sys.argv
     day = next(d for d in json.load(open(days_path)) if d["day"] == n)
-    spec = {"style": day.get("style", "pop"), "badge": day.get("badge", f"DAY {n}/30"), "palette": day.get("palette"), "scenes": []}
+    spec = {"theme": pick_theme(day), "badge": day.get("badge", f"DAY {n}/30"), "palette": day.get("palette"), "scenes": []}
     wavs = []
     for sc in day["scenes"]:
         sc = dict(sc)
