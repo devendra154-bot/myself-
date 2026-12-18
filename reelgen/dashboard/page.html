@@ -176,7 +176,7 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
 .rt div{padding:8px 10px}.rt b{display:block;font-size:14px;line-height:1.2}.rt small{color:var(--mut);font-size:12px}
 .rt .acct{aspect-ratio:9/16;display:grid;place-items:center;font-size:40px;font-weight:800;background:linear-gradient(135deg,#ff7a1a33,#16161a)}
 .rt .del{position:absolute;top:6px;right:6px;min-height:32px;min-width:32px;padding:0;border-radius:50%;background:#000a}
-@media(max-width:860px){.thumbs{grid-template-columns:1fr}}
+@media(max-width:860px){.thumbs{grid-template-columns:1fr}.thumbs>div:last-child{order:-1;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}#tcv{position:static;width:auto;height:44vh;max-width:none;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -266,6 +266,8 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
         <div class="box" style="margin-top:12px"><h5>2 · Design (drag anything on the preview)</h5>
           <div style="display:grid;gap:10px">
             <label>Reel<select id="tDay"></select></label>
+            <div><span class="note">Quick titles (tap to put on the selected text)</span><div class="tbar" id="tPre" style="margin-top:6px"></div></div>
+            <label>Custom title<input id="tCustom" placeholder="Type anything, e.g. Devendra Superstar"></label>
             <div class="tbar"><button id="addText">+ Text</button><button id="addBadge">+ Badge</button><button id="addArr">+ Arrow</button>
               <select id="addStk" aria-label="Add sticker"><option value="">+ Sticker</option><option>🔥</option><option>🤯</option><option>🚀</option><option>✅</option><option>💸</option><option>⚡</option><option>👉</option><option>❌</option><option>🤖</option><option>💡</option></select><button id="tReset">Reset layout</button></div>
             <div class="tlayers" id="tLayers" aria-label="Layers"></div>
@@ -517,7 +519,7 @@ function drawRefs(){$('refs').innerHTML=REFS.length?REFS.map(r=>`<button class="
 $('refs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;refSel=refSel===b.dataset.r?null:b.dataset.r;const r=REFS.find(x=>x.id===refSel);
   bgImg=null;if(r){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{bgImg=im;drawThumb()};im.onerror=()=>{const j=new Image();j.onload=()=>{bgImg=j;drawThumb()};j.src=r.url};im.src=r.url}drawRefs();drawThumb()});
 $('refUp').onchange=async e=>{if(!assets)return toast('Uploads need editor access');for(const f of e.target.files){try{const a=await assets.upload(f);await db.doc('thumbs/'+a.id).set({url:a.url,name:f.name,at:Date.now()});toast('Uploaded '+f.name)}catch(er){toast(er?.message||'Upload failed')}}e.target.value=''};
-function tDays(){const vs=nextUp().slice(0,40);const cur0=$('tDay').value;$('tDay').innerHTML=vs.map(v=>`<option value="${esc(v.key)}">${esc(fmtD(v.date))} · ${esc(v.title)}</option>`).join('');if(cur0&&vs.some(v=>v.key===cur0))$('tDay').value=cur0;if(!LY.length)resetLayers()}
+function tDays(){const vs=nextUp().slice(0,40);const cur0=$('tDay').value;$('tDay').innerHTML=vs.map(v=>`<option value="${esc(v.key)}">${esc(fmtD(v.date))} · ${esc(v.title)}</option>`).join('');if(cur0&&vs.some(v=>v.key===cur0))$('tDay').value=cur0;if(!LY.length)resetLayers();drawPre()}
 function T(o){return Object.assign({type:'text',text:'Text',x:70,y:900,size:90,font:'inter',weight:900,color:'#ffffff',bg:'#ffd84d',style:'shadow',cs:'none',align:'left',rot:0,w:940,op:100},o)}
 function resetLayers(){const v=byKey($('tDay').value),t=v?v.title.replace(/\s*[—-]\s*Day\s*\d+$/i,''):'YOUR TOPIC';
   LY=[T({text:'@devinventor2010',x:70,y:100,size:40,weight:800,style:'plain',name:'Handle'}),
@@ -578,6 +580,14 @@ $('lDel').onclick=()=>{if(!LY.length)return;LY.splice(sel,1);sel=Math.max(0,sel-
 $('lUp').onclick=()=>{if(sel<LY.length-1){[LY[sel],LY[sel+1]]=[LY[sel+1],LY[sel]];sel++;drawThumb();ctl()}};
 $('lDown').onclick=()=>{if(sel>0){[LY[sel],LY[sel-1]]=[LY[sel-1],LY[sel]];sel--;drawThumb();ctl()}};
 $('tReset').onclick=resetLayers;
+const PRE=['STOP SCROLLING ✋','FREE AI TOOL','MUST TRY 🔥','NEW UPDATE','IN TELUGU','SECRET HACK 🤫','DON\'T MISS','10X FASTER ⚡'];
+function drawPre(){const v=byKey($('tDay').value),t=v?v.title.replace(/\s*[—-]\s*Day\s*\d+$/i,''):'';const L=[v&&v.n?'DAY '+v.n:'',t,v&&v.kw?'Comment "'+v.kw+'"':'',...PRE].filter(Boolean);
+  $('tPre').innerHTML=L.map(x=>`<button data-p="${esc(x)}">${esc(x.length>26?x.slice(0,24)+'…':x)}</button>`).join('')}
+$('tPre').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;let l=LY[sel];if(!l||l.type!=='text'){LY.push(T({text:'',x:540,y:820,align:'center',size:110,style:'lastline'}));sel=LY.length-1;l=LY[sel]}l.text=b.dataset.p;drawThumb();ctl()});
+$('tCustom').addEventListener('input',()=>{const t=$('tCustom').value;let i=LY.findIndex(l=>l.name==='Custom');
+  if(i<0){LY.push(T({text:'',x:540,y:640,align:'center',size:130,style:'lastline',cs:'upper',name:'Custom'}));i=LY.length-1}LY[i].text=t;sel=i;drawThumb();ctl()});
+$('tDay').addEventListener('change',drawPre);
+
 ['tDim','tZoom','tBg'].forEach(i=>$(i).addEventListener('input',drawThumb));
 $('tDay').addEventListener('change',()=>{const v=byKey($('tDay').value),h=LY.find(l=>l.name==='Headline');if(h&&v){h.text=v.title.replace(/\s*[—-]\s*Day\s*\d+$/i,'');drawThumb();ctl()}});
 $('tSave').onclick=async()=>{const k=$('tDay').value;if(!k)return toast('Pick a reel first');if(!assets)return toast('Uploads need editor access');
