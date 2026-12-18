@@ -620,7 +620,7 @@ $('tSave').onclick=async()=>{const k=$('tDay').value;if(!k)return toast('Pick a 
 let LIVE=null,REPLIED={};
 async function wd(fields,preset){const a={connector:'instagram',accounts:[IG],fields,reasoning:'reel studio dashboard stats'};if(preset)a.date_preset=preset;
   for(let i=0;i<4;i++){const r=await mcp.callTool(SRV,'get_data',a);let p=r?.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}
-    if(p&&p.status==='done')return p.data||[];if(p&&Array.isArray(p.data)&&p.status!=='pending')return p.data;if(i<3)await new Promise(z=>setTimeout(z,5000))}
+    if(p&&p.status==='done'){if(p.cache_age&&p.cache_age.instagram!=null)window._ca=+p.cache_age.instagram;return p.data||[]}if(p&&Array.isArray(p.data)&&p.status!=='pending')return p.data;if(i<3)await new Promise(z=>setTimeout(z,5000))}
   throw new Error('Instagram data is still loading — tap Refresh in a minute')}
 const nf=n=>n==null||isNaN(n)?'–':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':Math.round(n).toLocaleString('en-IN');
 async function loadLive(){if(!mcp){$('lvMsg').textContent='Open this dashboard in Claude (signed in) to see live stats.';return}
@@ -637,7 +637,7 @@ async function loadSaved(){if(!db)return;try{const q=await db.collection('stats'
   if(s.length&&!LIVE){const l=s[s.length-1];LIVE={f:l.f,posts:l.posts,days:s.map(x=>({date:x.date,reach:x.reach,follower_count:0})),media:[],comments:[],at:l.at,saved:1};drawLive();drawGoals()}}catch(e){}}
 function drawLive(){const L=LIVE;if(!L)return;const days=L.days,nw=days.reduce((s,x)=>s+(+x.follower_count||0),0),rs=days.map(x=>+x.reach||0),avg=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0,
   views=L.media.reduce((s,x)=>s+(+x.media_views||0),0);
-  $('lvMsg').textContent=(L.saved?'Saved numbers from ':'Live from Instagram · updated ')+new Date(L.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  $('lvMsg').textContent=(L.saved?'Saved numbers from ':'Live from Instagram · checked ')+new Date(L.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+(!L.saved&&window._ca!=null?` · Windsor's copy is ${Math.max(1,Math.round(window._ca/60))} min old (free plan updates on its own schedule)`:'');
   $('lvK').innerHTML=[['Followers',nf(L.f),nw?'+'+nw+' in 30 days':'30-day change'],['Avg daily reach',nf(avg),'last 30 days'],['Reel views',nf(views),'posts from last 30 days'],['Following',nf(L.fw),'accounts you follow'],['Total posts',nf(L.posts),'on your profile']]
     .map(([a,b,c])=>`<div class="lk"><small>${a}</small><b>${b}</b><span>${esc(c)}</span></div>`).join('');
   // followers progression = today's total minus new followers after each day
