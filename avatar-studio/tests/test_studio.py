@@ -46,7 +46,7 @@ def client(tmp_path: Path, monkeypatch):
         yield c
 
 
-def _upload(client, name, source: Path, voice: Path | None = None, transcript="வணக்கம், this is my voice"):
+def _upload(client, name, source: Path, voice: Path | None = None, transcript="హాయ్, this is my voice"):
     files = {"source": (source.name, source.read_bytes())}
     if voice:
         files["voice"] = (voice.name, voice.read_bytes())
@@ -70,7 +70,7 @@ def test_photo_avatar_to_video(client, samples):
     assert avatar["kind"] == "photo" and avatar["voice_seconds"] == pytest.approx(8, abs=0.2)
 
     res = client.post("/api/videos", json={"avatar_id": avatar["id"],
-                                           "script": "வணக்கம் friends! Today நாம ESP32 setup பண்ணலாம்."})
+                                           "script": "హాయ్ friends! ఈరోజు మనం ESP32 setup చేద్దాం."})
     assert res.status_code == 202, res.text
     video = _wait_done(client, res.json()["id"])
     assert video["status"] == "done", video["error"]
@@ -128,10 +128,10 @@ def test_static_page(client):
 
 
 def test_split_script():
-    text = "வணக்கம் friends! " + "This is a long sentence, with commas, " * 12 + "End."
+    text = "హాయ్ friends! " + "This is a long sentence, with commas, " * 12 + "End."
     chunks = split_script(text, max_chars=120)
     assert all(len(c) <= 121 for c in chunks)
-    assert " ".join(chunks).replace("  ", " ").startswith("வணக்கம் friends!")
+    assert " ".join(chunks).replace("  ", " ").startswith("హాయ్ friends!")
     assert split_script("") == []
 
 

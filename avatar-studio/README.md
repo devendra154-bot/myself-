@@ -5,12 +5,12 @@ on **your own PC**. No paid AI services, no per-video fees, and your face and
 voice never leave your computer.
 
 1. **Avatar:** upload a face photo, or a 10–60 s video of you talking, plus 5–15 s of your voice.
-2. **Script:** type what the avatar should say. Tanglish works: write Tamil words in Tamil script and English words in English.
+2. **Script:** type what the avatar should say. Telugu + English mixed works: write Telugu words in Telugu script and English words in English.
 3. **Video:** the studio speaks the script in your cloned voice and lip-syncs your face to it. Then you watch or download the MP4.
 
 | Step | Model | Licence |
 |---|---|---|
-| Voice cloning (Tamil, Telugu, Hindi + 8 more Indian languages) | [IndicF5](https://github.com/AI4Bharat/IndicF5) by AI4Bharat | MIT |
+| Voice cloning (Telugu, Tamil, Hindi + 8 more Indian languages) | [IndicF5](https://github.com/AI4Bharat/IndicF5) by AI4Bharat | MIT |
 | Lip sync for video and photo avatars | [MuseTalk 1.5](https://github.com/TMElyralab/MuseTalk) | MIT |
 | Head motion for photo avatars (optional) | [SadTalker](https://github.com/OpenTalker/SadTalker) | MIT (weights: check before commercial use) |
 

@@ -1,9 +1,9 @@
 """Text to speech in the avatar's own voice.
 
 IndicF5 (MIT, ai4bharat) clones a voice from a short reference clip plus its
-transcript. It speaks Tamil, Telugu, Hindi and 8 more Indian languages, so
-Tanglish works best with Tamil words in Tamil script and English words as they
-are; it speaks English with an Indian accent.
+transcript. It speaks Telugu, Tamil, Hindi and 8 more Indian languages, so
+Telugu-English scripts work best with Telugu words in Telugu script and English
+words as they are; it speaks English with an Indian accent.
 """
 from __future__ import annotations
 

@@ -90,7 +90,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         voice_transcript: str = Form(..., min_length=2, max_length=600),
         voice: UploadFile | None = File(None, description="5-15 s of your voice (optional for videos)"),
         voice_start: float = Form(0.0, ge=0),
-        language_hint: str = Form("tanglish", max_length=30),
+        language_hint: str = Form("telugu-english", max_length=30),
     ):
         ext = _ext(source)
         if ext in media.IMAGE_EXTS:
