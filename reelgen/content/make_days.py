@@ -1,10 +1,13 @@
 """Writes content/days.json: the 30-day reel plan (Dec 19, 2026 - Jan 17, 2027).
 
 Scene keys: k = hook | list | steps | vs | myth | prompt | cta
-  v   = Tanglish voice line (Telugu script + English words) read by Bunty; also the on-screen Telugu caption
+  v   = Tanglish voice line in Telugu script (so Bunty pronounces it right)
+  c   = optional on-screen caption; default is v converted to English letters (roman.py)
   **x** = yellow highlight, *x* = accent colour
 """
-import json, datetime, os
+import json, datetime, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from roman import roman
 
 TAGS = "#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu"
 P = [["#ff7a3d", "#6d4bff", "#13c4a3", "#ff8a4c"], ["#ff4fa3", "#3b82f6", "#22d3ee", "#ff6fb5"],
@@ -281,13 +284,65 @@ day("30 days results + giveaway winners", "Finale",
           v="మీ అందరికీ thank you! Winners pinned comment లో. Season 2 వస్తోంది!"),
      dict(k="cta", lines=["Season 2 kosam", "**follow** 🔔"], button="Comment SEASON2 💬", v="Season 2 కోసం follow చేయండి!")])
 
+
+# ---------------- WEEK 1 rewritten as teacher-style explainers ----------------
+# Flow taken from the reference explainers (@codewithswaroop / @mentiby.official):
+# question hook -> "simple ga cheppalante" analogy -> real example -> step by step -> 1-line recap -> CTA
+W1 = {
+ 1: [dict(k="hook", pill="DAY 1 / 30", lines=["AI nerchukovali", "kani **ekkada**", "**start** cheyali? 🤔"], v="AI నేర్చుకోవాలి, కానీ ఎక్కడ start చేయాలో తెలియట్లేదా?"),
+     dict(k="explain", a="AI tool", b="Super fast *assistant* 🧑‍💻", ex="Meeru clear ga cheppithe, adi chesi pedutundi", v="Simple గా చెప్పాలంటే, AI అంటే మీ super fast assistant. మీరు clear గా చెప్తే, అది పని చేసి పెడుతుంది."),
+     dict(k="list", title="30 days lo *nerchukunedi* 👇", items=[dict(e="🧠", t="Prompts — ela adagali"), dict(e="🎬", t="AI videos & voice"), dict(e="🤖", t="AI agents"), dict(e="💼", t="Job & income skills")],
+          v="ఈ 30 days లో prompts, AI videos, AI agents, jobs కి కావాల్సిన skills, step by step నేర్చుకుందాం."),
+     dict(k="steps", title="Mee *homework* ✅", items=[dict(t="Roju 1 reel chudandi"), dict(t="Same day try cheyyandi"), dict(t="Doubt? Comment cheyyandi")],
+          v="రోజూ ఒక reel చూడండి, అదే రోజు try చేయండి, doubt ఉంటే comment చేయండి."),
+     dict(k="cta", lines=["Mee **study buddy** ki", "send cheyyandi 📩"], button="Comment AI30 💬", v="మీ study buddy కి పంపండి, AI30 అని comment చేయండి!")],
+ 3: [dict(k="hook", lines=["Student aa? 📚", "Ee **5 FREE**", "AI tools chalu"], v="Student అయితే, ఈ ఐదు free AI tools చాలు. ఒక్కొక్కటి simple గా చెప్తా."),
+     dict(k="explain", a="NotebookLM", b="Mee notes ki *personal tutor* 📒", ex="PDF upload → podcast + quiz ready", v="NotebookLM అంటే మీ notes కి personal tutor. PDF upload చేస్తే podcast, quiz రెడీ."),
+     dict(k="list", items=[dict(e="🧑‍🏫", t="Claude", s="Doubt ni step by step explain"), dict(e="🔎", t="Perplexity", s="Sources tho answers")],
+          v="Claude మీ doubt ని step by step explain చేస్తుంది. Perplexity sources తో answer ఇస్తుంది."),
+     dict(k="list", items=[dict(e="📊", t="Gamma", s="Topic ivvandi → PPT ready"), dict(e="🎨", t="Canva AI", s="Posters & project charts")],
+          v="Gamma లో topic ఇస్తే PPT రెడీ. Canva AI తో posters, project charts."),
+     dict(k="cta", lines=["**Save** cheyyandi 🔖", "Exam time lo use"], button="Send to study group 📩", v="Save చేసుకోండి, మీ study group కి పంపండి!")],
+ 4: [dict(k="hook", lines=["AI valla", "mana **JOBS**", "potaya? 😨"], v="AI వల్ల మన jobs పోతాయా? ఒక్క example తో simple గా explain చేస్తా."),
+     dict(k="explain", al="APPATLO", a="Calculator vachindi", bl="EMAINDI?", b="Accountants *fast* ayyaru", ex="AI kuda ante — tool, replacement kaadu", v="Calculator వచ్చినప్పుడు accountants పోలేదు, ఇంకా fast అయ్యారు. AI కూడా అంతే, tool మాత్రమే."),
+     dict(k="myth", myth="AI andari jobs teesukuntundi", real="AI vaadevallu, vaadani vaallani replace chestaru", v="AI jobs తీసుకోదు. కానీ AI వాడేవాళ్ళు, వాడని వాళ్ళని replace చేస్తారు."),
+     dict(k="steps", title="Ippudu cheyyalsindi ✅", items=[dict(t="Mee field lo 1 AI tool"), dict(t="Daily 20 min practice"), dict(t="Chinna project share")],
+          v="మీ field లో ఒక AI tool తీసుకోండి, రోజూ ఇరవై నిమిషాలు practice చేయండి, చిన్న project share చేయండి."),
+     dict(k="cta", lines=["Bhayapadde friend ki", "**send** cheyyandi 📩"], button="Comment JOB 💬", v="భయపడే మీ friend కి ఈ reel పంపండి!")],
+ 5: [dict(k="hook", lines=["Same ChatGPT", "kani **answers**", "worst aa? 😤"], v="అందరూ ChatGPT వాడుతున్నారు, కానీ మీకు answers worst గా వస్తున్నాయా? Problem prompt లో ఉంది."),
+     dict(k="explain", a="Prompt", b="Chef ki *order* 👨‍🍳", ex="'Food ivvu' kaadu — 'spicy biryani, 2 plates'", v="Prompt అంటే chef కి order ఇచ్చినట్టు. Food ఇవ్వు అంటే ఏదో వస్తుంది, spicy biryani two plates అంటే correct గా వస్తుంది."),
+     dict(k="prompt", title="Prompt 1 · Email ✉️", prompt="Ee email ki polite reply raayi,\n3 lines lo, professional ga.", v="మొదటిది email reply. మూడు lines లో professional reply."),
+     dict(k="prompt", title="Prompt 2 · Summary 📄", prompt="Ee PDF ni 5 bullet points lo\nsimple English lo summarize cheyyi.", v="రెండోది PDF ని ఐదు points లో summary."),
+     dict(k="prompt", title="Prompt 3 · Day plan 🗓️", prompt="Naa tasks idigo. Priority batti\nroju plan with time slots ivvu.", v="మూడోది మీ tasks తో పూర్తి day plan."),
+     dict(k="cta", lines=["**Screenshot** teesukondi 📸"], button="Comment PROMPTS 💬", v="Screenshot తీసుకోండి, PROMPTS అని comment చేయండి!")],
+ 6: [dict(k="hook", lines=["Ee **WINTER**", "AI video", "ela chesaru? ❄️"], v="ఈ winter AI videos ఎలా చేస్తున్నారు? Step by step చూపిస్తా."),
+     dict(k="explain", a="AI video tool", b="Photo ki *life* ivvadam 🎞️", ex="Mee photo + prompt = moving video", v="AI video tool అంటే మీ photo కి life ఇవ్వడం. Photo, prompt ఇస్తే moving video."),
+     dict(k="steps", title="3 steps ✅", items=[dict(t="Clear front photo"), dict(t="Winter prompt paste"), dict(t="Trending audio tho post")],
+          v="Clear photo తీసుకోండి, winter prompt paste చేయండి, trending audio తో post చేయండి."),
+     dict(k="prompt", title="Prompt idigo ❄️", prompt="Cozy winter night, soft snow,\nwarm blanket, cinematic light,\nslow camera push-in", v="ఈ prompt copy చేసుకోండి."),
+     dict(k="cta", lines=["Mee result naaku", "**tag** cheyyandi 🏷️"], button="Comment WINTER 💬", v="Try చేసి నన్ను tag చేయండి!")],
+ 7: [dict(k="hook", lines=["Camera ledu ❌", "Actor ledu ❌", "Antha **AI** 🎄"], v="Camera లేదు, actor లేదు. AI తో Christmas wishes ఎలా చేయాలో చెప్తా."),
+     dict(k="explain", a="3 AI tools", b="Mini *film studio* 🎬", ex="Image + animation + voice = wishes video", v="మూడు AI tools అంటే మీ mini film studio. Image, animation, voice కలిపితే wishes video."),
+     dict(k="steps", title="Ela cheyyali? 🎅", items=[dict(t="AI image: Christmas card"), dict(t="Image ni video ga animate"), dict(t="AI voice tho wishes")],
+          v="AI తో card image చేయండి, దాన్ని video గా animate చేయండి, AI voice తో wishes add చేయండి."),
+     dict(k="cta", lines=["Merry Christmas! 🎄", "Family group ki **send** 📩"], button="Comment XMAS 💬", v="Merry Christmas! మీ family group కి పంపండి!")],
+}
+for n, sc in W1.items():
+    D[n - 1]["scenes"] = sc
+
+# one editing style per week (week 4 + last 2 days share the cinema look)
+STYLES = ["board", "neon", "pop", "cinema", "cinema"]
+STYLE_NAMES = {"board": "Teacher board (explainer)", "neon": "Dark tech neon", "pop": "Colour pop", "cinema": "Cinematic trailer"}
+
 assert len(D) == 30, len(D)
 start = datetime.date(2026, 12, 19)
 out = []
 for i, d in enumerate(D):
     n = i + 1
+    style = STYLES[i // 7]
     d.update(day=n, date=(start + datetime.timedelta(days=i)).isoformat(), palette=P[i % len(P)], badge=f"DAY {n}/30",
-             postCaption=f"{d['caption']}\n\n💬 '{d['keyword']}' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n{TAGS} {d['tags']}")
+             style=style, styleName=STYLE_NAMES[style], caption=roman(d['caption']),
+             postCaption=f"{roman(d['caption'])}\n\n💬 '{d['keyword']}' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n{TAGS} {d['tags']}")
     out.append(d)
 json.dump(out, open(os.path.join(os.path.dirname(__file__), "days.json"), "w"), ensure_ascii=False, indent=1)
 print(len(out), out[-1]["date"])

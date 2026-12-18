@@ -7,6 +7,7 @@
 Voice: ElevenLabs "Bunty - Punchy, Crisp and Reel King" (eleven_v3, Telugu).
 The ElevenLabs key is added by the environment's proxy; no key lives here.
 """
+from roman import roman
 import json, subprocess, sys, os, hashlib, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,7 +42,7 @@ def main():
     days_path, n = sys.argv[1], int(sys.argv[2])
     preview = "--preview" in sys.argv
     day = next(d for d in json.load(open(days_path)) if d["day"] == n)
-    spec = {"badge": day.get("badge", f"DAY {n}/30"), "palette": day.get("palette"), "scenes": []}
+    spec = {"style": day.get("style", "pop"), "badge": day.get("badge", f"DAY {n}/30"), "palette": day.get("palette"), "scenes": []}
     wavs = []
     for sc in day["scenes"]:
         sc = dict(sc)
@@ -49,7 +50,7 @@ def main():
         d = dur(wav)
         sc["voiceDur"] = d
         sc["dur"] = round(max(sc.get("min", 2.2), d + 0.55), 2)
-        sc.setdefault("cap", sc["v"])
+        sc.setdefault("cap", sc.get("c") or roman(sc["v"]))
         spec["scenes"].append(sc)
         wavs.append((wav, d))
     total = sum(s["dur"] for s in spec["scenes"])

@@ -4,25 +4,33 @@
   "pillar": "Series launch",
   "why": "Series start: viewers follow to see every part. Ends with a send-to-friend ask (sends drive non-follower reach).",
   "keyword": "AI30",
-  "caption": "30 రోజుల్లో AI నేర్చుకుందాం! 🚀 రోజుకో reel, రోజుకో కొత్త skill. ఈ రోజు నుంచే మొదలు!",
+  "caption": "30 rojullo AI nerchukundam! 🚀 rojuko reel, rojuko kotha skill. ee roju nunche modalu!",
   "tags": "#AIChallenge #30DaysChallenge",
   "scenes": [
    {
     "k": "hook",
+    "pill": "DAY 1 / 30",
     "lines": [
-     "30 DAYS",
-     "lo **AI** expert",
-     "avvandi 🚀"
+     "AI nerchukovali",
+     "kani **ekkada**",
+     "**start** cheyali? 🤔"
     ],
-    "v": "30 రోజుల్లో AI expert అవ్వాలా? ఈ series మీ కోసమే!"
+    "v": "AI నేర్చుకోవాలి, కానీ ఎక్కడ start చేయాలో తెలియట్లేదా?"
+   },
+   {
+    "k": "explain",
+    "a": "AI tool",
+    "b": "Super fast *assistant* 🧑‍💻",
+    "ex": "Meeru clear ga cheppithe, adi chesi pedutundi",
+    "v": "Simple గా చెప్పాలంటే, AI అంటే మీ super fast assistant. మీరు clear గా చెప్తే, అది పని చేసి పెడుతుంది."
    },
    {
     "k": "list",
-    "title": "Ee 30 days lo *nerchukunedi* 👇",
+    "title": "30 days lo *nerchukunedi* 👇",
     "items": [
      {
       "e": "🧠",
-      "t": "Smart prompts"
+      "t": "Prompts — ela adagali"
      },
      {
       "e": "🎬",
@@ -34,26 +42,26 @@
      },
      {
       "e": "💼",
-      "t": "Job & side income skills"
+      "t": "Job & income skills"
      }
     ],
-    "v": "Prompts, AI videos, AI agents, jobs కి కావాల్సిన skills — అన్నీ నేర్చుకుందాం."
+    "v": "ఈ 30 days లో prompts, AI videos, AI agents, jobs కి కావాల్సిన skills, step by step నేర్చుకుందాం."
    },
    {
     "k": "steps",
-    "title": "Rules simple ✅",
+    "title": "Mee *homework* ✅",
     "items": [
      {
       "t": "Roju 1 reel chudandi"
      },
      {
-      "t": "Okkati try cheyyandi"
+      "t": "Same day try cheyyandi"
      },
      {
-      "t": "Comment lo doubt adagandi"
+      "t": "Doubt? Comment cheyyandi"
      }
     ],
-    "v": "రోజూ ఒక reel చూడండి, ఒకటి try చేయండి, doubt ఉంటే comment చేయండి."
+    "v": "రోజూ ఒక reel చూడండి, అదే రోజు try చేయండి, doubt ఉంటే comment చేయండి."
    },
    {
     "k": "cta",
@@ -62,7 +70,7 @@
      "send cheyyandi 📩"
     ],
     "button": "Comment AI30 💬",
-    "v": "మీ friend కి ఈ reel పంపండి, AI30 అని comment చేయండి!"
+    "v": "మీ study buddy కి పంపండి, AI30 అని comment చేయండి!"
    }
   ],
   "time": "19:00",
@@ -75,14 +83,16 @@
    "#ff8a4c"
   ],
   "badge": "DAY 1/30",
-  "postCaption": "30 రోజుల్లో AI నేర్చుకుందాం! 🚀 రోజుకో reel, రోజుకో కొత్త skill. ఈ రోజు నుంచే మొదలు!\n\n💬 'AI30' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #AIChallenge #30DaysChallenge"
+  "style": "board",
+  "styleName": "Teacher board (explainer)",
+  "postCaption": "30 rojullo AI nerchukundam! 🚀 rojuko reel, rojuko kotha skill. ee roju nunche modalu!\n\n💬 'AI30' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #AIChallenge #30DaysChallenge"
  },
  {
   "title": "Claude Code desktop setup (ready video)",
   "pillar": "Tutorial",
   "why": "Already made with motion graphics and Bunty's voice. Tutorial reels get saved.",
   "keyword": "CLAUDE",
-  "caption": "Terminal లేకుండా Claude Code! 🤯 Desktop app లో 5 steps లో setup. 'CLAUDE' అని comment చేయండి, full guide DM చేస్తాను.",
+  "caption": "Terminal lekunda Claude Code! 🤯 Desktop app lo 5 steps lo setup. 'CLAUDE' ani comment cheyandi, full guide DM chesthaanu.",
   "tags": "#ClaudeCode #Claude #AICoding",
   "scenes": [],
   "time": "19:00",
@@ -95,14 +105,16 @@
    "#ff6fb5"
   ],
   "badge": "DAY 2/30",
-  "postCaption": "Terminal లేకుండా Claude Code! 🤯 Desktop app లో 5 steps లో setup. 'CLAUDE' అని comment చేయండి, full guide DM చేస్తాను.\n\n💬 'CLAUDE' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #ClaudeCode #Claude #AICoding"
+  "style": "board",
+  "styleName": "Teacher board (explainer)",
+  "postCaption": "Terminal lekunda Claude Code! 🤯 Desktop app lo 5 steps lo setup. 'CLAUDE' ani comment cheyandi, full guide DM chesthaanu.\n\n💬 'CLAUDE' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #ClaudeCode #Claude #AICoding"
  },
  {
   "title": "5 free AI tools every student needs",
   "pillar": "Listicle",
   "why": "Student audience is your biggest group (13-24). Free tools lists get saved and sent to friends.",
   "keyword": "TOOLS",
-  "caption": "Student అయితే ఈ 5 free AI tools తప్పకుండా save చేసుకోండి 📚 exam time లో పనికొస్తాయి!",
+  "caption": "Student ayithe ee 5 free AI tools thappakunda save chesukondi 📚 exam time lo panikosthaayi!",
   "tags": "#StudentLife #AITools #FreeAITools",
   "scenes": [
    {
@@ -110,55 +122,56 @@
     "lines": [
      "Student aa? 📚",
      "Ee **5 FREE**",
-     "AI tools must!"
+     "AI tools chalu"
     ],
-    "v": "Student అయితే ఈ ఐదు free AI tools మీకు తప్పకుండా కావాలి!"
+    "v": "Student అయితే, ఈ ఐదు free AI tools చాలు. ఒక్కొక్కటి simple గా చెప్తా."
+   },
+   {
+    "k": "explain",
+    "a": "NotebookLM",
+    "b": "Mee notes ki *personal tutor* 📒",
+    "ex": "PDF upload → podcast + quiz ready",
+    "v": "NotebookLM అంటే మీ notes కి personal tutor. PDF upload చేస్తే podcast, quiz రెడీ."
    },
    {
     "k": "list",
-    "title": "Free AI tools 👇",
     "items": [
-     {
-      "e": "📒",
-      "t": "NotebookLM",
-      "s": "Notes → podcast & quiz"
-     },
      {
       "e": "🧑‍🏫",
       "t": "Claude",
-      "s": "Doubts step by step"
+      "s": "Doubt ni step by step explain"
+     },
+     {
+      "e": "🔎",
+      "t": "Perplexity",
+      "s": "Sources tho answers"
      }
     ],
-    "v": "NotebookLM మీ notes ని podcast గా మారుస్తుంది. Claude doubts ని step by step explain చేస్తుంది."
+    "v": "Claude మీ doubt ని step by step explain చేస్తుంది. Perplexity sources తో answer ఇస్తుంది."
    },
    {
     "k": "list",
     "items": [
      {
-      "e": "🔎",
-      "t": "Perplexity",
-      "s": "Answers with sources"
-     },
-     {
       "e": "📊",
       "t": "Gamma",
-      "s": "PPT in 1 minute"
+      "s": "Topic ivvandi → PPT ready"
      },
      {
       "e": "🎨",
       "t": "Canva AI",
-      "s": "Posters & projects"
+      "s": "Posters & project charts"
      }
     ],
-    "v": "Perplexity sources తో answers ఇస్తుంది. Gamma ఒక్క నిమిషంలో PPT. Canva AI తో posters."
+    "v": "Gamma లో topic ఇస్తే PPT రెడీ. Canva AI తో posters, project charts."
    },
    {
     "k": "cta",
     "lines": [
      "**Save** cheyyandi 🔖",
-     "Exam time lo use avtundi"
+     "Exam time lo use"
     ],
-    "button": "Send to your study group 📩",
+    "button": "Send to study group 📩",
     "v": "Save చేసుకోండి, మీ study group కి పంపండి!"
    }
   ],
@@ -172,14 +185,16 @@
    "#4ade80"
   ],
   "badge": "DAY 3/30",
-  "postCaption": "Student అయితే ఈ 5 free AI tools తప్పకుండా save చేసుకోండి 📚 exam time లో పనికొస్తాయి!\n\n💬 'TOOLS' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #StudentLife #AITools #FreeAITools"
+  "style": "board",
+  "styleName": "Teacher board (explainer)",
+  "postCaption": "Student ayithe ee 5 free AI tools thappakunda save chesukondi 📚 exam time lo panikosthaayi!\n\n💬 'TOOLS' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #StudentLife #AITools #FreeAITools"
  },
  {
   "title": "Myth vs Reality: AI mana jobs teesukuntunda?",
   "pillar": "Myth vs reality",
   "why": "AI-and-jobs anxiety is trending among Indian students. Reassuring, useful takes get shared.",
   "keyword": "JOB",
-  "caption": "AI వల్ల jobs పోతాయా? 😨 నిజం ఏంటో చూడండి. భయం కాదు, skill కావాలి!",
+  "caption": "AI valla jobs pothaaya? 😨 nijam ento choodandi. bhayam kaadu, skill kaavaali!",
   "tags": "#AIJobs #CareerTips #FutureOfWork",
   "scenes": [
    {
@@ -189,38 +204,38 @@
      "mana **JOBS**",
      "potaya? 😨"
     ],
-    "v": "AI వల్ల మన jobs పోతాయా? నిజం ఏంటో చూద్దాం."
+    "v": "AI వల్ల మన jobs పోతాయా? ఒక్క example తో simple గా explain చేస్తా."
+   },
+   {
+    "k": "explain",
+    "al": "APPATLO",
+    "a": "Calculator vachindi",
+    "bl": "EMAINDI?",
+    "b": "Accountants *fast* ayyaru",
+    "ex": "AI kuda ante — tool, replacement kaadu",
+    "v": "Calculator వచ్చినప్పుడు accountants పోలేదు, ఇంకా fast అయ్యారు. AI కూడా అంతే, tool మాత్రమే."
    },
    {
     "k": "myth",
     "myth": "AI andari jobs teesukuntundi",
     "real": "AI vaadevallu, vaadani vaallani replace chestaru",
-    "v": "AI అందరి jobs తీసుకోదు. కానీ AI వాడేవాళ్ళు, వాడని వాళ్ళని replace చేస్తారు."
+    "v": "AI jobs తీసుకోదు. కానీ AI వాడేవాళ్ళు, వాడని వాళ్ళని replace చేస్తారు."
    },
    {
-    "k": "myth",
-    "myth": "Coding is dead 💀",
-    "real": "AI tho coding inka *fast* avtundi",
-    "v": "Coding dead కాదు. AI తో coding ఇంకా fast అవుతుంది."
-   },
-   {
-    "k": "list",
+    "k": "steps",
     "title": "Ippudu cheyyalsindi ✅",
     "items": [
      {
-      "e": "🧠",
-      "t": "Roju AI tools vaadandi"
+      "t": "Mee field lo 1 AI tool"
      },
      {
-      "e": "🛠️",
-      "t": "Chinna projects cheyyandi"
+      "t": "Daily 20 min practice"
      },
      {
-      "e": "📢",
-      "t": "Mee work share cheyyandi"
+      "t": "Chinna project share"
      }
     ],
-    "v": "రోజూ AI tools వాడండి, చిన్న projects చేయండి, మీ work share చేయండి."
+    "v": "మీ field లో ఒక AI tool తీసుకోండి, రోజూ ఇరవై నిమిషాలు practice చేయండి, చిన్న project share చేయండి."
    },
    {
     "k": "cta",
@@ -242,36 +257,45 @@
    "#fb923c"
   ],
   "badge": "DAY 4/30",
-  "postCaption": "AI వల్ల jobs పోతాయా? 😨 నిజం ఏంటో చూడండి. భయం కాదు, skill కావాలి!\n\n💬 'JOB' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #AIJobs #CareerTips #FutureOfWork"
+  "style": "board",
+  "styleName": "Teacher board (explainer)",
+  "postCaption": "AI valla jobs pothaaya? 😨 nijam ento choodandi. bhayam kaadu, skill kaavaali!\n\n💬 'JOB' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #AIJobs #CareerTips #FutureOfWork"
  },
  {
   "title": "3 ChatGPT prompts that save 2 hours",
   "pillar": "Prompt reveal",
   "why": "Prompts shown on screen get screenshotted and saved; saves push reach.",
   "keyword": "PROMPTS",
-  "caption": "రోజుకు 2 గంటలు save చేసే 3 prompts ⏳ Save చేసుకోండి, రేపటి నుంచి వాడండి!",
+  "caption": "rojuku 2 gantalu save chese 3 prompts ⏳ Save chesukondi, repati nunchi vaadandi!",
   "tags": "#ChatGPT #PromptEngineering #Productivity",
   "scenes": [
    {
     "k": "hook",
     "lines": [
-     "Roju **2 HOURS**",
-     "save 🤯",
-     "3 prompts tho"
+     "Same ChatGPT",
+     "kani **answers**",
+     "worst aa? 😤"
     ],
-    "v": "ఈ మూడు prompts తో రోజుకు రెండు గంటలు save చేయొచ్చు!"
+    "v": "అందరూ ChatGPT వాడుతున్నారు, కానీ మీకు answers worst గా వస్తున్నాయా? Problem prompt లో ఉంది."
+   },
+   {
+    "k": "explain",
+    "a": "Prompt",
+    "b": "Chef ki *order* 👨‍🍳",
+    "ex": "'Food ivvu' kaadu — 'spicy biryani, 2 plates'",
+    "v": "Prompt అంటే chef కి order ఇచ్చినట్టు. Food ఇవ్వు అంటే ఏదో వస్తుంది, spicy biryani two plates అంటే correct గా వస్తుంది."
    },
    {
     "k": "prompt",
     "title": "Prompt 1 · Email ✉️",
     "prompt": "Ee email ki polite reply raayi,\n3 lines lo, professional ga.",
-    "v": "మొదటిది email reply. మూడు lines లో professional reply ready."
+    "v": "మొదటిది email reply. మూడు lines లో professional reply."
    },
    {
     "k": "prompt",
     "title": "Prompt 2 · Summary 📄",
     "prompt": "Ee PDF ni 5 bullet points lo\nsimple English lo summarize cheyyi.",
-    "v": "రెండోది long PDF ని ఐదు points లో summary."
+    "v": "రెండోది PDF ని ఐదు points లో summary."
    },
    {
     "k": "prompt",
@@ -282,11 +306,10 @@
    {
     "k": "cta",
     "lines": [
-     "**Screenshot** teesukondi 📸",
-     "leka Save cheyyandi"
+     "**Screenshot** teesukondi 📸"
     ],
     "button": "Comment PROMPTS 💬",
-    "v": "Save చేయండి, PROMPTS అని comment చేయండి!"
+    "v": "Screenshot తీసుకోండి, PROMPTS అని comment చేయండి!"
    }
   ],
   "time": "19:00",
@@ -299,40 +322,49 @@
    "#facc15"
   ],
   "badge": "DAY 5/30",
-  "postCaption": "రోజుకు 2 గంటలు save చేసే 3 prompts ⏳ Save చేసుకోండి, రేపటి నుంచి వాడండి!\n\n💬 'PROMPTS' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #ChatGPT #PromptEngineering #Productivity"
+  "style": "board",
+  "styleName": "Teacher board (explainer)",
+  "postCaption": "rojuku 2 gantalu save chese 3 prompts ⏳ Save chesukondi, repati nunchi vaadandi!\n\n💬 'PROMPTS' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #ChatGPT #PromptEngineering #Productivity"
  },
  {
   "title": "Winter AI video trend — 3 steps",
   "pillar": "Trend",
   "why": "Winter AI reels are trending this month; riding a live trend gives a reach boost.",
   "keyword": "WINTER",
-  "caption": "ఈ winter AI video trend మీరూ try చేయండి ❄️ 3 steps చాలు!",
+  "caption": "ee winter AI video trend meeru try cheyandi ❄️ 3 steps chaalu!",
   "tags": "#WinterTrend #AIVideo #TrendingReels",
   "scenes": [
    {
     "k": "hook",
     "lines": [
      "Ee **WINTER**",
-     "AI trend",
-     "try chesara? ❄️"
+     "AI video",
+     "ela chesaru? ❄️"
     ],
-    "v": "ఈ winter AI video trend మీరు try చేశారా?"
+    "v": "ఈ winter AI videos ఎలా చేస్తున్నారు? Step by step చూపిస్తా."
+   },
+   {
+    "k": "explain",
+    "a": "AI video tool",
+    "b": "Photo ki *life* ivvadam 🎞️",
+    "ex": "Mee photo + prompt = moving video",
+    "v": "AI video tool అంటే మీ photo కి life ఇవ్వడం. Photo, prompt ఇస్తే moving video."
    },
    {
     "k": "steps",
-    "title": "3 steps lo ready ✅",
+    "title": "3 steps ✅",
     "items": [
      {
-      "t": "Mee clear photo select"
+      "t": "Clear front photo"
      },
      {
-      "t": "AI video tool lo winter prompt"
+      "t": "Winter prompt paste"
      },
      {
-      "t": "Trending audio add chesi post"
+      "t": "Trending audio tho post"
      }
     ],
-    "v": "మీ photo తీసుకోండి, AI video tool లో winter prompt ఇవ్వండి, trending audio పెట్టి post చేయండి."
+    "v": "Clear photo తీసుకోండి, winter prompt paste చేయండి, trending audio తో post చేయండి."
    },
    {
     "k": "prompt",
@@ -360,14 +392,16 @@
    "#ff8a4c"
   ],
   "badge": "DAY 6/30",
-  "postCaption": "ఈ winter AI video trend మీరూ try చేయండి ❄️ 3 steps చాలు!\n\n💬 'WINTER' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #WinterTrend #AIVideo #TrendingReels"
+  "style": "board",
+  "styleName": "Teacher board (explainer)",
+  "postCaption": "ee winter AI video trend meeru try cheyandi ❄️ 3 steps chaalu!\n\n💬 'WINTER' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #WinterTrend #AIVideo #TrendingReels"
  },
  {
   "title": "Christmas greeting with AI — no camera",
   "pillar": "Festival",
   "why": "Festival-day reels get sent to family groups (sends).",
   "keyword": "XMAS",
-  "caption": "Camera లేదు, actor లేదు — AI తో Christmas wishes 🎄 మీ family group కి పంపండి!",
+  "caption": "Camera ledu, actor ledu — AI tho Christmas wishes 🎄 mee family group ki pampandi!",
   "tags": "#Christmas #MerryChristmas #AIArt",
   "scenes": [
    {
@@ -377,7 +411,14 @@
      "Actor ledu ❌",
      "Antha **AI** 🎄"
     ],
-    "v": "Camera లేదు, actor లేదు, అంతా AI తో Christmas wishes!"
+    "v": "Camera లేదు, actor లేదు. AI తో Christmas wishes ఎలా చేయాలో చెప్తా."
+   },
+   {
+    "k": "explain",
+    "a": "3 AI tools",
+    "b": "Mini *film studio* 🎬",
+    "ex": "Image + animation + voice = wishes video",
+    "v": "మూడు AI tools అంటే మీ mini film studio. Image, animation, voice కలిపితే wishes video."
    },
    {
     "k": "steps",
@@ -387,13 +428,13 @@
       "t": "AI image: Christmas card"
      },
      {
-      "t": "Photo ni video ga animate"
+      "t": "Image ni video ga animate"
      },
      {
       "t": "AI voice tho wishes"
      }
     ],
-    "v": "AI తో card image, దాన్ని video గా animate చేసి, AI voice తో wishes add చేయండి."
+    "v": "AI తో card image చేయండి, దాన్ని video గా animate చేయండి, AI voice తో wishes add చేయండి."
    },
    {
     "k": "cta",
@@ -415,14 +456,16 @@
    "#ff6fb5"
   ],
   "badge": "DAY 7/30",
-  "postCaption": "Camera లేదు, actor లేదు — AI తో Christmas wishes 🎄 మీ family group కి పంపండి!\n\n💬 'XMAS' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Christmas #MerryChristmas #AIArt"
+  "style": "board",
+  "styleName": "Teacher board (explainer)",
+  "postCaption": "Camera ledu, actor ledu — AI tho Christmas wishes 🎄 mee family group ki pampandi!\n\n💬 'XMAS' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Christmas #MerryChristmas #AIArt"
  },
  {
   "title": "Assignments manual ga raasthunnara? 😅",
   "pillar": "Relatable",
   "why": "Relatable 'send this to your friend who...' hook is built for DM sends.",
   "keyword": "STUDY",
-  "caption": "ఇంకా assignments manual గా రాస్తున్న friend కి ఈ reel పంపండి 😅 AI study workflow ఇదిగో!",
+  "caption": "inka assignments manual ga raasthunna friend ki ee reel pampandi 😅 AI study workflow idigo!",
   "tags": "#StudyHacks #AIForStudents #Assignments",
   "scenes": [
    {
@@ -476,14 +519,16 @@
    "#4ade80"
   ],
   "badge": "DAY 8/30",
-  "postCaption": "ఇంకా assignments manual గా రాస్తున్న friend కి ఈ reel పంపండి 😅 AI study workflow ఇదిగో!\n\n💬 'STUDY' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #StudyHacks #AIForStudents #Assignments"
+  "style": "neon",
+  "styleName": "Dark tech neon",
+  "postCaption": "inka assignments manual ga raasthunna friend ki ee reel pampandi 😅 AI study workflow idigo!\n\n💬 'STUDY' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #StudyHacks #AIForStudents #Assignments"
  },
  {
   "title": "ChatGPT vs Claude vs Gemini — edi deniki best?",
   "pillar": "Comparison",
   "why": "Comparisons spark comment debates (comments + watch time).",
   "keyword": "VS",
-  "caption": "ChatGPT, Claude, Gemini — ఏది దేనికి best? 🤔 Comment లో మీ favourite చెప్పండి!",
+  "caption": "ChatGPT, Claude, Gemini — edi deniki best? 🤔 Comment lo mee favourite cheppandi!",
   "tags": "#ChatGPT #Claude #Gemini",
   "scenes": [
    {
@@ -550,14 +595,16 @@
    "#fb923c"
   ],
   "badge": "DAY 9/30",
-  "postCaption": "ChatGPT, Claude, Gemini — ఏది దేనికి best? 🤔 Comment లో మీ favourite చెప్పండి!\n\n💬 'VS' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #ChatGPT #Claude #Gemini"
+  "style": "neon",
+  "styleName": "Dark tech neon",
+  "postCaption": "ChatGPT, Claude, Gemini — edi deniki best? 🤔 Comment lo mee favourite cheppandi!\n\n💬 'VS' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #ChatGPT #Claude #Gemini"
  },
  {
   "title": "Students kosam 5 AI side hustles",
   "pillar": "Money",
   "why": "Earning ideas get saved and sent; keep it realistic, no income promises.",
   "keyword": "HUSTLE",
-  "caption": "Students కోసం 5 AI side hustle ideas 💸 skill నేర్చుకోండి, చిన్నగా మొదలుపెట్టండి.",
+  "caption": "Students kosam 5 AI side hustle ideas 💸 skill nerchukondi, chinnaga modalupettandi.",
   "tags": "#SideHustle #EarnOnline #AISkills",
   "scenes": [
    {
@@ -621,14 +668,16 @@
    "#facc15"
   ],
   "badge": "DAY 10/30",
-  "postCaption": "Students కోసం 5 AI side hustle ideas 💸 skill నేర్చుకోండి, చిన్నగా మొదలుపెట్టండి.\n\n💬 'HUSTLE' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #SideHustle #EarnOnline #AISkills"
+  "style": "neon",
+  "styleName": "Dark tech neon",
+  "postCaption": "Students kosam 5 AI side hustle ideas 💸 skill nerchukondi, chinnaga modalupettandi.\n\n💬 'HUSTLE' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #SideHustle #EarnOnline #AISkills"
  },
  {
   "title": "AI tho resume 60 seconds lo",
   "pillar": "Tutorial",
   "why": "Job-seeker utility; a keyword DM gets comments.",
   "keyword": "RESUME",
-  "caption": "60 seconds లో AI తో resume ⏱️ 'RESUME' అని comment చేయండి, prompt DM చేస్తాను!",
+  "caption": "60 seconds lo AI tho resume ⏱️ 'RESUME' ani comment cheyandi, prompt DM chesthaanu!",
   "tags": "#Resume #Jobs #Freshers",
   "scenes": [
    {
@@ -682,14 +731,16 @@
    "#ff8a4c"
   ],
   "badge": "DAY 11/30",
-  "postCaption": "60 seconds లో AI తో resume ⏱️ 'RESUME' అని comment చేయండి, prompt DM చేస్తాను!\n\n💬 'RESUME' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Resume #Jobs #Freshers"
+  "style": "neon",
+  "styleName": "Dark tech neon",
+  "postCaption": "60 seconds lo AI tho resume ⏱️ 'RESUME' ani comment cheyandi, prompt DM chesthaanu!\n\n💬 'RESUME' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Resume #Jobs #Freshers"
  },
  {
   "title": "Prompt formula: R-T-C-F",
   "pillar": "Explainer",
   "why": "A memorable framework is highly saveable and positions you as the expert.",
   "keyword": "FORMULA",
-  "caption": "ఈ ఒక్క formula తెలిస్తే AI answers 10x better 🔥 R-T-C-F save చేసుకోండి!",
+  "caption": "ee okka formula thelisthe AI answers 10x better 🔥 R-T-C-F save chesukondi!",
   "tags": "#PromptEngineering #ChatGPTTips #AITips",
   "scenes": [
    {
@@ -756,14 +807,16 @@
    "#ff6fb5"
   ],
   "badge": "DAY 12/30",
-  "postCaption": "ఈ ఒక్క formula తెలిస్తే AI answers 10x better 🔥 R-T-C-F save చేసుకోండి!\n\n💬 'FORMULA' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #PromptEngineering #ChatGPTTips #AITips"
+  "style": "neon",
+  "styleName": "Dark tech neon",
+  "postCaption": "ee okka formula thelisthe AI answers 10x better 🔥 R-T-C-F save chesukondi!\n\n💬 'FORMULA' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #PromptEngineering #ChatGPTTips #AITips"
  },
  {
   "title": "2026 lo AI — 5 big changes",
   "pillar": "Year recap",
   "why": "Year-end recaps trend on Dec 31.",
   "keyword": "2026",
-  "caption": "2026 లో AI ప్రపంచాన్ని మార్చిన 5 విషయాలు 🔥 మీకు ఏది నచ్చింది?",
+  "caption": "2026 lo AI prapanchaanni maarchina 5 vishayaalu 🔥 meeku edi nachindi?",
   "tags": "#2026Recap #AINews #YearEnd",
   "scenes": [
    {
@@ -826,14 +879,16 @@
    "#4ade80"
   ],
   "badge": "DAY 13/30",
-  "postCaption": "2026 లో AI ప్రపంచాన్ని మార్చిన 5 విషయాలు 🔥 మీకు ఏది నచ్చింది?\n\n💬 '2026' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #2026Recap #AINews #YearEnd"
+  "style": "neon",
+  "styleName": "Dark tech neon",
+  "postCaption": "2026 lo AI prapanchaanni maarchina 5 vishayaalu 🔥 meeku edi nachindi?\n\n💬 '2026' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #2026Recap #AINews #YearEnd"
  },
  {
   "title": "2027 lo nerchukovalsina 5 AI skills",
   "pillar": "New Year",
   "why": "New Year resolution content gets saved; Jan 1 timing.",
   "keyword": "2027",
-  "caption": "2027 లో ఈ 5 AI skills నేర్చుకుంటే మీ career next level 🚀 Happy New Year!",
+  "caption": "2027 lo ee 5 AI skills nerchukunte mee career next level 🚀 Happy New Year!",
   "tags": "#NewYear2027 #AISkills #CareerGrowth",
   "scenes": [
    {
@@ -886,14 +941,16 @@
    "#fb923c"
   ],
   "badge": "DAY 14/30",
-  "postCaption": "2027 లో ఈ 5 AI skills నేర్చుకుంటే మీ career next level 🚀 Happy New Year!\n\n💬 '2027' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #NewYear2027 #AISkills #CareerGrowth"
+  "style": "neon",
+  "styleName": "Dark tech neon",
+  "postCaption": "2027 lo ee 5 AI skills nerchukunte mee career next level 🚀 Happy New Year!\n\n💬 '2027' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #NewYear2027 #AISkills #CareerGrowth"
  },
  {
   "title": "Creators kosam free AI tools",
   "pillar": "Listicle",
   "why": "Creator audience overlaps yours; tools list gets saves.",
   "keyword": "CREATOR",
-  "caption": "Reels చేసే వాళ్ళకి free AI tools 🎬 ఈ video కూడా AI తోనే చేశాను!",
+  "caption": "Reels chese vaallaki free AI tools 🎬 ee video kooda AI thone cheshaanu!",
   "tags": "#ContentCreator #ReelsTips #AITools",
   "scenes": [
    {
@@ -948,14 +1005,16 @@
    "#facc15"
   ],
   "badge": "DAY 15/30",
-  "postCaption": "Reels చేసే వాళ్ళకి free AI tools 🎬 ఈ video కూడా AI తోనే చేశాను!\n\n💬 'CREATOR' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #ContentCreator #ReelsTips #AITools"
+  "style": "pop",
+  "styleName": "Colour pop",
+  "postCaption": "Reels chese vaallaki free AI tools 🎬 ee video kooda AI thone cheshaanu!\n\n💬 'CREATOR' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #ContentCreator #ReelsTips #AITools"
  },
  {
   "title": "AI Agent ante enti? (simple ga)",
   "pillar": "Explainer",
   "why": "Simple analogy explainers retain viewers; result-first hook.",
   "keyword": "AGENT",
-  "caption": "AI Agent అంటే ఏంటి? 🤖 Chatbot కి agent కి తేడా simple గా!",
+  "caption": "AI Agent ante enti? 🤖 Chatbot ki agent ki theda simple ga!",
   "tags": "#AIAgent #ArtificialIntelligence #TechTelugu",
   "scenes": [
    {
@@ -1018,14 +1077,16 @@
    "#ff8a4c"
   ],
   "badge": "DAY 16/30",
-  "postCaption": "AI Agent అంటే ఏంటి? 🤖 Chatbot కి agent కి తేడా simple గా!\n\n💬 'AGENT' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #AIAgent #ArtificialIntelligence #TechTelugu"
+  "style": "pop",
+  "styleName": "Colour pop",
+  "postCaption": "AI Agent ante enti? 🤖 Chatbot ki agent ki theda simple ga!\n\n💬 'AGENT' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #AIAgent #ArtificialIntelligence #TechTelugu"
  },
  {
   "title": "MCP = AI ki USB port",
   "pillar": "Explainer",
   "why": "Remake of your MCP reel with a result-first hook (old one had 78% skip).",
   "keyword": "MCP",
-  "caption": "MCP అంటే ఏంటి? AI కి USB port లాంటిది 🔌 simple గా అర్థం చేసుకోండి!",
+  "caption": "MCP ante enti? AI ki USB port laantidi 🔌 simple ga artham chesukondi!",
   "tags": "#MCP #Claude #AIAgents",
   "scenes": [
    {
@@ -1088,14 +1149,16 @@
    "#ff6fb5"
   ],
   "badge": "DAY 17/30",
-  "postCaption": "MCP అంటే ఏంటి? AI కి USB port లాంటిది 🔌 simple గా అర్థం చేసుకోండి!\n\n💬 'MCP' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #MCP #Claude #AIAgents"
+  "style": "pop",
+  "styleName": "Colour pop",
+  "postCaption": "MCP ante enti? AI ki USB port laantidi 🔌 simple ga artham chesukondi!\n\n💬 'MCP' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #MCP #Claude #AIAgents"
  },
  {
   "title": "AI tho mock interview practice",
   "pillar": "Tutorial",
   "why": "Freshers/job seekers; very sendable before placement season.",
   "keyword": "INTERVIEW",
-  "caption": "Interview కి ముందు AI తో mock interview practice చేయండి 💼 'INTERVIEW' అని comment చేయండి!",
+  "caption": "Interview ki mundu AI tho mock interview practice cheyandi 💼 'INTERVIEW' ani comment cheyandi!",
   "tags": "#InterviewTips #Placements #Freshers",
   "scenes": [
    {
@@ -1148,14 +1211,16 @@
    "#4ade80"
   ],
   "badge": "DAY 18/30",
-  "postCaption": "Interview కి ముందు AI తో mock interview practice చేయండి 💼 'INTERVIEW' అని comment చేయండి!\n\n💬 'INTERVIEW' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #InterviewTips #Placements #Freshers"
+  "style": "pop",
+  "styleName": "Colour pop",
+  "postCaption": "Interview ki mundu AI tho mock interview practice cheyandi 💼 'INTERVIEW' ani comment cheyandi!\n\n💬 'INTERVIEW' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #InterviewTips #Placements #Freshers"
  },
  {
   "title": "ChatGPT lo 5 mistakes",
   "pillar": "Mistakes",
   "why": "'Mistakes' format triggers curiosity and comments.",
   "keyword": "MISTAKES",
-  "caption": "ChatGPT వాడేటప్పుడు ఈ 5 mistakes చేయకండి ❌ మీరు ఎన్ని చేస్తున్నారు?",
+  "caption": "ChatGPT vaadetappudu ee 5 mistakes cheyakandi ❌ meeru enni chesthunnaaru?",
   "tags": "#ChatGPTTips #AIMistakes #AITips",
   "scenes": [
    {
@@ -1217,14 +1282,16 @@
    "#fb923c"
   ],
   "badge": "DAY 19/30",
-  "postCaption": "ChatGPT వాడేటప్పుడు ఈ 5 mistakes చేయకండి ❌ మీరు ఎన్ని చేస్తున్నారు?\n\n💬 'MISTAKES' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #ChatGPTTips #AIMistakes #AITips"
+  "style": "pop",
+  "styleName": "Colour pop",
+  "postCaption": "ChatGPT vaadetappudu ee 5 mistakes cheyakandi ❌ meeru enni chesthunnaaru?\n\n💬 'MISTAKES' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #ChatGPTTips #AIMistakes #AITips"
  },
  {
   "title": "AI tho English speaking practice",
   "pillar": "Tutorial",
   "why": "Huge need among Telugu students; very sendable.",
   "keyword": "ENGLISH",
-  "caption": "English మాట్లాడాలంటే భయమా? AI తో రోజూ 10 నిమిషాలు practice 🗣️",
+  "caption": "English maatlaadaalante bhayama? AI tho roju 10 nimishaalu practice 🗣️",
   "tags": "#SpokenEnglish #EnglishPractice #AIForStudents",
   "scenes": [
    {
@@ -1277,14 +1344,16 @@
    "#facc15"
   ],
   "badge": "DAY 20/30",
-  "postCaption": "English మాట్లాడాలంటే భయమా? AI తో రోజూ 10 నిమిషాలు practice 🗣️\n\n💬 'ENGLISH' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #SpokenEnglish #EnglishPractice #AIForStudents"
+  "style": "pop",
+  "styleName": "Colour pop",
+  "postCaption": "English maatlaadaalante bhayama? AI tho roju 10 nimishaalu practice 🗣️\n\n💬 'ENGLISH' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #SpokenEnglish #EnglishPractice #AIForStudents"
  },
  {
   "title": "1K giveaway: 100 AI prompts pack",
   "pillar": "Giveaway",
   "why": "Giveaway with follow + comment + tag drives follows right before the finish.",
   "keyword": "AI30",
-  "caption": "1K special giveaway 🎁 100 AI prompts pack! Follow + 'AI30' comment + friend ని tag చేయండి.",
+  "caption": "1K special giveaway 🎁 100 AI prompts pack! Follow + 'AI30' comment + friend ni tag cheyandi.",
   "tags": "#Giveaway #AIPrompts #1KSpecial",
   "scenes": [
    {
@@ -1345,14 +1414,16 @@
    "#ff8a4c"
   ],
   "badge": "DAY 21/30",
-  "postCaption": "1K special giveaway 🎁 100 AI prompts pack! Follow + 'AI30' comment + friend ని tag చేయండి.\n\n💬 'AI30' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Giveaway #AIPrompts #1KSpecial"
+  "style": "pop",
+  "styleName": "Colour pop",
+  "postCaption": "1K special giveaway 🎁 100 AI prompts pack! Follow + 'AI30' comment + friend ni tag cheyandi.\n\n💬 'AI30' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Giveaway #AIPrompts #1KSpecial"
  },
  {
   "title": "Chinna business ki AI — 4 uses",
   "pillar": "Business",
   "why": "Shareable to family/shop owners — reaches beyond students.",
   "keyword": "BUSINESS",
-  "caption": "Shop / business ఉన్నవాళ్ళకి AI తో 4 పనులు 🏪 మీ ఇంట్లో business ఉన్నవాళ్ళకి పంపండి!",
+  "caption": "Shop / business unnavaallaki AI tho 4 panulu 🏪 mee intlo business unnavaallaki pampandi!",
   "tags": "#SmallBusiness #AIForBusiness #LocalBusiness",
   "scenes": [
    {
@@ -1405,14 +1476,16 @@
    "#ff6fb5"
   ],
   "badge": "DAY 22/30",
-  "postCaption": "Shop / business ఉన్నవాళ్ళకి AI తో 4 పనులు 🏪 మీ ఇంట్లో business ఉన్నవాళ్ళకి పంపండి!\n\n💬 'BUSINESS' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #SmallBusiness #AIForBusiness #LocalBusiness"
+  "style": "cinema",
+  "styleName": "Cinematic trailer",
+  "postCaption": "Shop / business unnavaallaki AI tho 4 panulu 🏪 mee intlo business unnavaallaki pampandi!\n\n💬 'BUSINESS' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #SmallBusiness #AIForBusiness #LocalBusiness"
  },
  {
   "title": "Free AI image tools — evaru best?",
   "pillar": "Comparison",
   "why": "Visual comparison holds watch time; debates in comments.",
   "keyword": "IMAGE",
-  "caption": "Free AI image tools లో ఏది best? 🎨 మీ vote comment లో!",
+  "caption": "Free AI image tools lo edi best? 🎨 mee vote comment lo!",
   "tags": "#AIArt #AIImage #ImageGeneration",
   "scenes": [
    {
@@ -1464,14 +1537,16 @@
    "#4ade80"
   ],
   "badge": "DAY 23/30",
-  "postCaption": "Free AI image tools లో ఏది best? 🎨 మీ vote comment లో!\n\n💬 'IMAGE' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #AIArt #AIImage #ImageGeneration"
+  "style": "cinema",
+  "styleName": "Cinematic trailer",
+  "postCaption": "Free AI image tools lo edi best? 🎨 mee vote comment lo!\n\n💬 'IMAGE' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #AIArt #AIImage #ImageGeneration"
  },
  {
   "title": "Sankranti muggulu AI tho",
   "pillar": "Festival",
   "why": "Telugu festival content is your edge — local, emotional, shared in family groups.",
   "keyword": "MUGGU",
-  "caption": "AI తో సంక్రాంతి ముగ్గులు 🌾 ఈ prompt తో మీరూ try చేయండి!",
+  "caption": "AI tho sankraanthi muggulu 🌾 ee prompt tho meeru try cheyandi!",
   "tags": "#Sankranti #Muggulu #Pongal",
   "scenes": [
    {
@@ -1509,14 +1584,16 @@
    "#fb923c"
   ],
   "badge": "DAY 24/30",
-  "postCaption": "AI తో సంక్రాంతి ముగ్గులు 🌾 ఈ prompt తో మీరూ try చేయండి!\n\n💬 'MUGGU' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Sankranti #Muggulu #Pongal"
+  "style": "cinema",
+  "styleName": "Cinematic trailer",
+  "postCaption": "AI tho sankraanthi muggulu 🌾 ee prompt tho meeru try cheyandi!\n\n💬 'MUGGU' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Sankranti #Muggulu #Pongal"
  },
  {
   "title": "Zero to AI job — 3 month roadmap",
   "pillar": "Roadmap",
   "why": "Roadmaps are among the most-saved formats.",
   "keyword": "ROADMAP",
-  "caption": "Zero నుంచి AI job కి 3 నెలల roadmap 🗺️ Save చేసుకోండి!",
+  "caption": "Zero nunchi AI job ki 3 nelala roadmap 🗺️ Save chesukondi!",
   "tags": "#AIJobs #Roadmap #CareerInAI",
   "scenes": [
    {
@@ -1565,14 +1642,16 @@
    "#facc15"
   ],
   "badge": "DAY 25/30",
-  "postCaption": "Zero నుంచి AI job కి 3 నెలల roadmap 🗺️ Save చేసుకోండి!\n\n💬 'ROADMAP' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #AIJobs #Roadmap #CareerInAI"
+  "style": "cinema",
+  "styleName": "Cinematic trailer",
+  "postCaption": "Zero nunchi AI job ki 3 nelala roadmap 🗺️ Save chesukondi!\n\n💬 'ROADMAP' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #AIJobs #Roadmap #CareerInAI"
  },
  {
   "title": "Bhogi wishes AI style",
   "pillar": "Festival",
   "why": "Festival-day send to family groups.",
   "keyword": "BHOGI",
-  "caption": "భోగి శుభాకాంక్షలు 🔥 AI తో personalised wishes video!",
+  "caption": "bhogi shubhaakaankshalu 🔥 AI tho personalised wishes video!",
   "tags": "#Bhogi #Sankranti #FestivalWishes",
   "scenes": [
    {
@@ -1618,14 +1697,16 @@
    "#ff8a4c"
   ],
   "badge": "DAY 26/30",
-  "postCaption": "భోగి శుభాకాంక్షలు 🔥 AI తో personalised wishes video!\n\n💬 'BHOGI' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Bhogi #Sankranti #FestivalWishes"
+  "style": "cinema",
+  "styleName": "Cinematic trailer",
+  "postCaption": "bhogi shubhaakaankshalu 🔥 AI tho personalised wishes video!\n\n💬 'BHOGI' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Bhogi #Sankranti #FestivalWishes"
  },
  {
   "title": "Sankranti special AI wishes",
   "pillar": "Festival",
   "why": "Biggest Telugu festival day — highest send potential of the month.",
   "keyword": "SANKRANTI",
-  "caption": "సంక్రాంతి శుభాకాంక్షలు 🪁 ఈ reel మీ family అందరికీ పంపండి!",
+  "caption": "sankraanthi shubhaakaankshalu 🪁 ee reel mee family andariki pampandi!",
   "tags": "#Sankranti #HappySankranti #Gaalipatam",
   "scenes": [
    {
@@ -1674,14 +1755,16 @@
    "#ff6fb5"
   ],
   "badge": "DAY 27/30",
-  "postCaption": "సంక్రాంతి శుభాకాంక్షలు 🪁 ఈ reel మీ family అందరికీ పంపండి!\n\n💬 'SANKRANTI' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Sankranti #HappySankranti #Gaalipatam"
+  "style": "cinema",
+  "styleName": "Cinematic trailer",
+  "postCaption": "sankraanthi shubhaakaankshalu 🪁 ee reel mee family andariki pampandi!\n\n💬 'SANKRANTI' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Sankranti #HappySankranti #Gaalipatam"
  },
  {
   "title": "Coding nerchukovala? AI era roadmap",
   "pillar": "Myth vs reality",
   "why": "Answers a top student worry; myth format earned your best watch time.",
   "keyword": "CODE",
-  "caption": "AI వచ్చాక coding నేర్చుకోవాలా? 🤔 నిజం + roadmap!",
+  "caption": "AI vachaaka coding nerchukovaala? 🤔 nijam + roadmap!",
   "tags": "#Coding #LearnToCode #AICoding",
   "scenes": [
    {
@@ -1733,14 +1816,16 @@
    "#4ade80"
   ],
   "badge": "DAY 28/30",
-  "postCaption": "AI వచ్చాక coding నేర్చుకోవాలా? 🤔 నిజం + roadmap!\n\n💬 'CODE' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Coding #LearnToCode #AICoding"
+  "style": "cinema",
+  "styleName": "Cinematic trailer",
+  "postCaption": "AI vachaaka coding nerchukovaala? 🤔 nijam + roadmap!\n\n💬 'CODE' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Coding #LearnToCode #AICoding"
  },
  {
   "title": "30 days lo best 5 AI tools",
   "pillar": "Recap",
   "why": "Recap packs the series into one saveable reel.",
   "keyword": "TOP5",
-  "caption": "30 రోజుల్లో నేను చూపించిన best 5 AI tools 🏆 Save the list!",
+  "caption": "30 rojullo nenu choopinchina best 5 AI tools 🏆 Save the list!",
   "tags": "#AITools #Top5 #Recap",
   "scenes": [
    {
@@ -1797,7 +1882,9 @@
    "#fb923c"
   ],
   "badge": "DAY 29/30",
-  "postCaption": "30 రోజుల్లో నేను చూపించిన best 5 AI tools 🏆 Save the list!\n\n💬 'TOP5' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #AITools #Top5 #Recap"
+  "style": "cinema",
+  "styleName": "Cinematic trailer",
+  "postCaption": "30 rojullo nenu choopinchina best 5 AI tools 🏆 Save the list!\n\n💬 'TOP5' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #AITools #Top5 #Recap"
  },
  {
   "title": "30 days results + giveaway winners",
@@ -1853,6 +1940,8 @@
    "#facc15"
   ],
   "badge": "DAY 30/30",
-  "postCaption": "30 days challenge results 📊 Giveaway winners + Season 2 announcement!\n\n💬 'SEASON2' అని comment చేయండి\n🔔 Follow @devinventor2010 — రోజూ తెలుగులో AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Results #Growth #Season2"
+  "style": "cinema",
+  "styleName": "Cinematic trailer",
+  "postCaption": "30 days challenge results 📊 Giveaway winners + Season 2 announcement!\n\n💬 'SEASON2' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #Results #Growth #Season2"
  }
 ]

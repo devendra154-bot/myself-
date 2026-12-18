@@ -193,7 +193,7 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
   </div>
 
   <div class="row3">
-    <div class="card" id="upcoming"><h2>Upcoming reels</h2><div class="list" id="up"></div></div>
+    <div class="card" id="upcoming"><h2>Upcoming reels</h2><p class="note" style="margin:-6px 0 12px">Week 1 Teacher board · Week 2 Dark neon · Week 3 Colour pop · Week 4 Cinematic</p><div class="list" id="up"></div></div>
     <div class="card" id="goals"><h2>Goals progress</h2><div id="gl"></div></div>
     <div class="card" id="howto"><h2>Post చేసే విధానం</h2>
       <ol class="steps">
@@ -246,7 +246,7 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
   <div class="dh"><button class="x" id="dx" aria-label="Close">✕</button><div class="meta" id="dmeta"></div><h4 id="dt"></h4></div>
   <div class="db">
     <div class="box"><h5>ఎందుకు ఈ topic</h5><p id="dwhy" style="margin:0"></p></div>
-    <div class="box script"><h5>Script · Bunty voice · Tanglish</h5><div id="dscript"></div></div>
+    <div class="box script"><h5>Script · Bunty voice · Tanglish (explainer style)</h5><div id="dscript"></div></div>
     <div class="box"><h5>Instagram caption</h5><pre id="dcap"></pre><div class="two"><button id="dcopy">Copy caption</button></div></div>
     <div class="box"><h5>Video</h5><p id="dvid" style="margin:0"></p></div>
     <div class="box">
@@ -364,7 +364,7 @@ $('cal').addEventListener('click',e=>{const c=e.target.closest('.cell[data-n]');
 $('promoB').onclick=$('insB').onclick=()=>{const v=nextDay();if(v)openDay(v.n)};
 
 function openDay(n){cur=n;const p=PLAN[n-1],v=view(p),[k,l]=status(v);const d=$('dlg');
-  $('dmeta').innerHTML=`<span class="chip s-${k}">${l}</span> Day ${n} · ${esc(fmtD(v.date))} · ${esc(t12(v.time))} · ${esc(p.pillar)}`;
+  $('dmeta').innerHTML=`<span class="chip s-${k}">${l}</span> Day ${n} · ${esc(fmtD(v.date))} · ${esc(t12(v.time))} · ${esc(p.pillar)} · 🎬 ${esc(p.style)}`;
   $('dt').textContent=v.title;$('dwhy').textContent=p.why;
   $('dscript').innerHTML=p.script.length?p.script.map(s=>`<p>${esc(s)}</p>`).join(''):'<p>ఈ రోజుకి video ఇప్పటికే తయారుగా ఉంది (Claude Code desktop setup reel).</p>';
   $('dcap').textContent=v.cap;
