@@ -1,0 +1,80 @@
+{
+  "amazing-facts": {
+    "label": "AMAZING FACTS",
+    "labelLocal": "ఆశ్చర్యకరమైన నిజాలు",
+    "colors": ["#0b3d91", "#1e88e5"],
+    "topics": [
+      "Your brain uses 20% of your body's energy",
+      "Octopuses have three hearts and blue blood",
+      "Honey never spoils - 3000 year old honey is still edible",
+      "A day on Venus is longer than its year",
+      "Bananas are slightly radioactive",
+      "Sharks existed before trees",
+      "Your stomach makes a new lining every few days",
+      "Lightning is five times hotter than the surface of the sun",
+      "Butterflies taste with their feet",
+      "There are more trees on Earth than stars in the Milky Way",
+      "Hot water can freeze faster than cold water",
+      "Your nose can remember 50,000 smells",
+      "Elephants cannot jump",
+      "The Eiffel Tower grows taller in summer",
+      "Cows have best friends and get stressed when apart"
+    ]
+  },
+  "money-tips": {
+    "label": "MONEY TIPS",
+    "labelLocal": "డబ్బు చిట్కాలు",
+    "colors": ["#0d5c3a", "#16a34a"],
+    "topics": [
+      "The 50-30-20 rule to manage your salary",
+      "Why an emergency fund of 6 months matters",
+      "How SIP of Rs 1000 a month grows over 20 years",
+      "Credit card mistakes that trap you in debt",
+      "Term insurance vs LIC endowment - which is better",
+      "Save Rs 10,000 a month with 5 small habits",
+      "The power of compounding explained simply",
+      "Why you should never take a personal loan for a phone",
+      "How to read your salary slip",
+      "Gold vs mutual funds for long term savings",
+      "The 72 rule - how fast your money doubles",
+      "How to improve your CIBIL score",
+      "Needs vs wants - the 24 hour rule",
+      "Why FD returns lose to inflation",
+      "Start investing with just Rs 100"
+    ]
+  },
+  "motivation": {
+    "label": "MOTIVATION",
+    "labelLocal": "ప్రేరణ",
+    "colors": ["#7c2d12", "#ea580c"],
+    "topics": [
+      "Wake up at 5 AM for 21 days - what changes",
+      "The 2 minute rule to beat laziness",
+      "Why discipline beats motivation",
+      "Failures of famous people before success",
+      "Stop comparing yourself with others",
+      "One percent better every day",
+      "How to focus while studying",
+      "Your phone is stealing your time",
+      "The power of saying no",
+      "Small habits that change your life"
+    ]
+  },
+  "history": {
+    "label": "HISTORY",
+    "labelLocal": "చరిత్ర",
+    "colors": ["#4a2c0a", "#b45309"],
+    "topics": [
+      "The secret of the Golconda diamonds",
+      "How the Charminar was built",
+      "Why the Kohinoor left India",
+      "The unsolved mystery of the Lepakshi hanging pillar",
+      "The Kakatiya kings and the Thousand Pillar Temple",
+      "How Ramappa Temple bricks float on water",
+      "Who really built the Taj Mahal's workers' town",
+      "The story of Krishnadevaraya's court",
+      "The ancient university of Nalanda",
+      "How Indian zero changed mathematics"
+    ]
+  }
+}

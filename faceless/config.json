@@ -1,0 +1,41 @@
+{
+  "channel": {
+    "name": "Telugu Facts Daily",
+    "language": "te",
+    "niche": "amazing-facts",
+    "handle": "@yourchannel",
+    "cta": "ఇలాంటి మరిన్ని విషయాల కోసం ఫాలో అవ్వండి!"
+  },
+
+  "writer": {
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "scenes": 7,
+    "seconds": 40
+  },
+
+  "voice": {
+    "provider": "edge",
+    "edgeVoice": "te-IN-MohanNeural",
+    "edgeRate": "+8%",
+    "elevenVoiceId": "FZkK3TvQ0pjyDmT8fzIW",
+    "elevenModel": "eleven_v3",
+    "sarvamSpeaker": "anushka",
+    "sarvamModel": "bulbul:v2"
+  },
+
+  "editor": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "transition": 0.3,
+    "musicVolume": 0.10,
+    "sfxVolume": 0.35
+  },
+
+  "publish": {
+    "youtube": false,
+    "instagram": false,
+    "youtubePrivacy": "private"
+  }
+}

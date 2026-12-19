@@ -1,0 +1,5 @@
+output/
+.env
+assets/music/_generated_*
+assets/sfx/*.wav
+node_modules/
