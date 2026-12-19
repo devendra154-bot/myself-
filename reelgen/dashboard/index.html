@@ -183,6 +183,12 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
 .rt .acct{aspect-ratio:9/16;display:grid;place-items:center;font-size:40px;font-weight:800;background:linear-gradient(135deg,#ff7a1a33,#16161a)}
 .rt .del{position:absolute;top:6px;right:6px;min-height:32px;min-width:32px;padding:0;border-radius:50%;background:#000a}
 @media(max-width:860px){.thumbs{grid-template-columns:1fr}.thumbs>div:last-child{order:-1;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}#tcv{position:static;width:auto;height:44vh;max-width:none;margin:0 auto}}
+.dsx{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px}.dsx summary{cursor:pointer;font-weight:700}
+.dsr{display:flex!important;flex-direction:row!important;gap:8px;align-items:center;margin:8px 0}.dsr input{width:auto!important;margin:0}.dsw{display:flex;gap:14px;align-items:center}
+.dial{position:relative;width:96px;height:96px;flex:none;border-radius:50%;border:2px solid var(--line);background:radial-gradient(circle,#ffffff14,#0000);touch-action:none;cursor:grab}
+.dial .dc{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff8}
+.dial i{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--or);box-shadow:0 0 0 3px #ff7a1a44}
+#dsDrag[aria-pressed="true"]{background:var(--or);color:#111}
 </style>
 </head>
 <body>
@@ -217,7 +223,7 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
   <div class="kpis" id="kpis"></div>
 
   <div class="card" id="live">
-    <div class="lvh"><h2 style="margin:0">Instagram live</h2><button id="lvRef">↻ Refresh</button></div>
+    <div class="lvh"><h2 style="margin:0">Instagram live</h2><button id="lvRef">↻ Redraw</button></div>
     <p class="note" id="lvMsg" style="margin:6px 0 12px">Loading…</p>
     <div class="lvk" id="lvK"></div>
     <div id="lvC" class="lvc"></div>
@@ -300,6 +306,14 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
               <div class="two"><label>Text colour<input type="color" id="lColor"></label><label>Highlight / box colour<input type="color" id="lBg"></label></div>
               <span class="note">Text colour</span><div class="tbar sw" data-sw="lColor"><button style="background:#ffffff" data-c="#ffffff" aria-label="Colour #ffffff"></button><button style="background:#111111" data-c="#111111" aria-label="Colour #111111"></button><button style="background:#ffd84d" data-c="#ffd84d" aria-label="Colour #ffd84d"></button><button style="background:#ff7a1a" data-c="#ff7a1a" aria-label="Colour #ff7a1a"></button><button style="background:#ff3b3b" data-c="#ff3b3b" aria-label="Colour #ff3b3b"></button><button style="background:#ff4f8b" data-c="#ff4f8b" aria-label="Colour #ff4f8b"></button><button style="background:#a855f7" data-c="#a855f7" aria-label="Colour #a855f7"></button><button style="background:#38bdf8" data-c="#38bdf8" aria-label="Colour #38bdf8"></button><button style="background:#3ddc6a" data-c="#3ddc6a" aria-label="Colour #3ddc6a"></button><button style="background:#c0c0c0" data-c="#c0c0c0" aria-label="Colour #c0c0c0"></button></div>
               <span class="note">Highlight / box colour</span><div class="tbar sw" data-sw="lBg"><button style="background:#ffffff" data-c="#ffffff" aria-label="Colour #ffffff"></button><button style="background:#111111" data-c="#111111" aria-label="Colour #111111"></button><button style="background:#ffd84d" data-c="#ffd84d" aria-label="Colour #ffd84d"></button><button style="background:#ff7a1a" data-c="#ff7a1a" aria-label="Colour #ff7a1a"></button><button style="background:#ff3b3b" data-c="#ff3b3b" aria-label="Colour #ff3b3b"></button><button style="background:#ff4f8b" data-c="#ff4f8b" aria-label="Colour #ff4f8b"></button><button style="background:#a855f7" data-c="#a855f7" aria-label="Colour #a855f7"></button><button style="background:#38bdf8" data-c="#38bdf8" aria-label="Colour #38bdf8"></button><button style="background:#3ddc6a" data-c="#3ddc6a" aria-label="Colour #3ddc6a"></button><button style="background:#c0c0c0" data-c="#c0c0c0" aria-label="Colour #c0c0c0"></button></div>
+              <details class="dsx" id="dsBox"><summary>🌑 Drop shadow (like Photoshop)</summary>
+                <label class="dsr"><input type="checkbox" id="dsOn"> Drop shadow on</label>
+                <div class="dsw"><div id="dsDial" class="dial" role="slider" aria-label="Shadow angle and distance — drag the dot" tabindex="0"><span class="dc"></span><i id="dsDot"></i></div>
+                  <div style="flex:1"><label>Angle <b id="dsAV">135°</b><input type="range" id="dsA" min="0" max="360"></label><label>Distance <b id="dsDV">24</b><input type="range" id="dsD" min="0" max="150"></label></div></div>
+                <div class="two"><label>Softness <b id="dsBV">16</b><input type="range" id="dsB" min="0" max="90"></label><label>Opacity <b id="dsOV">80%</b><input type="range" id="dsO" min="0" max="100"></label></div>
+                <div class="two"><label>Shadow colour<input type="color" id="dsC"></label><button id="dsDrag" type="button" aria-pressed="false">✋ Drag shadow on picture</button></div>
+                <p class="note" style="margin:4px 0 0">Drag the dot in the circle, or turn on "Drag shadow" and drag on the picture.</p>
+              </details>
               <div class="tbar"><button data-al="left">⟸ Left</button><button data-al="center">Center</button><button data-al="right">Right ⟹</button></div>
               <div class="two"><label>Rotate<input type="range" id="lRot" min="-30" max="30"></label><label>Box width<input type="range" id="lW" min="200" max="1000"></label></div>
               <label>Opacity<input type="range" id="lOp" min="10" max="100"></label>
@@ -380,7 +394,7 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
   <div class="db">
     <h4 style="font-size:24px;margin:0">Post this now?</h4>
     <p id="askt" style="margin:0;color:var(--mut)"></p>
-    <div class="two"><button class="up" id="askyes">Approve &amp; post now</button><button id="askno">Cancel</button></div>
+    <div class="two"><button class="up" id="askyes">Approve &amp; post</button><button id="askno">Cancel</button></div>
   </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -471,7 +485,7 @@ function drawUp(){const vs=nextUp().slice(0,5);
 $('up').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c)openDay(c.dataset.k)});
 
 function drawGoals(){const p=items().filter(v=>v.posted).length;
-  const LF=LIVE?.f||START_F,LV=LIVE&&LIVE.media.length?LIVE.media.reduce((a,x)=>a+(+x.media_views||0),0):START_V;const g=[[ICON.grow,'Followers goal',`${LF} → 1,000`,'Start: 134'+(LIVE?' · live':''),LF/1000],[ICON.post,'Views goal',`${(LV/1000).toFixed(1)}K → 1M`,'Last 30 days'+(LIVE?' · live':': ~13.7K'),LV/1e6],[ICON.clock,'Posting streak',`${p} reels`,'Post daily, no gaps',p/30]];
+  const LF=LIVE?.f||START_F,LV=LIVE&&LIVE.insights&&(LIVE.media||[]).length?LIVE.media.reduce((a,x)=>a+(+x.views||0),0):START_V;const g=[[ICON.grow,'Followers goal',`${LF} → 1,000`,'Start: 134'+(LIVE?' · live':''),LF/1000],[ICON.post,'Views goal',`${(LV/1000).toFixed(1)}K → 1M`,(LIVE&&LIVE.insights?'Latest reels · live':'Last 30 days: ~13.7K'),LV/1e6],[ICON.clock,'Posting streak',`${p} reels`,'Post daily, no gaps',p/30]];
   $('gl').innerHTML=g.map(([ic,l,v,s,w])=>`<div class="goal"><div class="gi">${ic}</div><div><div class="gl"><b>${l}</b><span>${v}</span></div><div class="bar"><i data-w="${Math.max(1.5,Math.min(1,w)*100)}%"></i></div><small class="note" style="margin:4px 0 0;display:block">${s}</small></div></div>`).join('')+
    '<p class="note">Starting numbers from Instagram insights, Dec 2026.</p>'}
 
@@ -484,7 +498,7 @@ function openDay(k){cur=k;const v=byKey(k);if(!v)return;const[s,l]=status(v);
   $('dthumb').style.display=v.thumbUrl?'':'none';if(v.thumbUrl)$('dthumb').src=v.thumbUrl;
   const o=S[k]||{};$('fdate').value=v.date;$('ftime').value=v.time;$('ftitle').value=o.title||'';$('fcap').value=o.cap||'';$('furl').value=o.url||'';
   $('ftone').value=v.tone;$('flang').value=v.lang;$('ftpl').value=v.template;$('fstory').value=v.story;$('faudio').value=v.audio;$('fnote').value=v.note;
-  $('dup').disabled=!v.url||!!v.posted;$('dup').textContent=v.posted?'Already posted ✓':'Approve & post';if(!$('dlg').open)$('dlg').showModal()}
+  $('dup').disabled=!v.url||!!v.posted;$('dup').textContent=v.posted?'Already posted ✓':v.approved?'Approved ✓ posting soon (tap to re-approve)':'Approve & post';if(!$('dlg').open)$('dlg').showModal()}
 $('dx').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('dcopy').onclick=async()=>{try{await navigator.clipboard.writeText(byKey(cur).cap);toast('Caption copied')}catch{toast('Copy blocked — select the text and copy it')}};
@@ -504,15 +518,14 @@ $('freset').onclick=async()=>{const s=S[cur]||{};if(s.custom){if(!confirmDel())r
 const confirmDel=()=>true;
 
 function askPost(k){const v=byKey(k);if(!v||!v.url)return toast('Add a video link first');cur=k;
-  $('askt').textContent=`"${v.title}" will be published as a Reel on @devinventor2010 right now. This can't be undone.`;$('ask').showModal()}
+  $('askt').textContent=`"${v.title}" will be posted as a Reel on @devinventor2010 with its caption and hashtags, within about 1 hour (the next Meta sync). This can't be undone.`;$('ask').showModal()}
 $('askno').onclick=()=>$('ask').close();
-$('askyes').onclick=async()=>{const k=cur,v=byKey(k),b=$('askyes');b.disabled=true;b.textContent='Posting…';
-  try{if(!mcp)throw new Error('Windsor connector not available');
-    const r=await mcp.callTool(SRV,'instagram_create_video_post',{account:IG,video_url:v.url,caption:v.cap,share_to_feed:true,is_ai_generated:true});
-    const pl=r?.payload,mid=(pl&&typeof pl==='object')?(pl.id||pl.media_id||pl.data?.id||''):'';
-    await save(k,{posted:{at:Date.now(),id:String(mid||'')}});$('ask').close();$('dlg').open&&$('dlg').close();confetti();toast('Posted! 🎉 Now reply to comments for 30 minutes');
-  }catch(e){toast('Not posted: '+(e?.message||e?.code||e))}
-  b.disabled=false;b.textContent='Approve & post now'};
+$('askyes').onclick=async()=>{const k=cur,v=byKey(k),b=$('askyes');b.disabled=true;b.textContent='Approving…';
+  try{if(!db)throw new Error('Open this dashboard in Claude (signed in)');
+    await db.doc('queue/post_'+k).set({type:'post',key:k,url:v.url,cap:v.cap||'',cover:v.thumbUrl||'',at:Date.now()});
+    await save(k,{approved:{at:Date.now()}});$('ask').close();$('dlg').open&&$('dlg').close();confetti();toast('Approved ✓ It goes live on Instagram within 1 hour');
+  }catch(e){toast('Not approved: '+(e?.message||e?.code||e))}
+  b.disabled=false;b.textContent='Approve & post'};
 
 // templates
 $('ftpl').innerHTML='<option value="">Auto (my chosen templates)</option>'+STY.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
@@ -557,8 +570,9 @@ function drawText(l){const L=lines(l),Z=l._z,lh=Z*1.12,pad=Z*.22,ws=L.map(s=>cx.
     if(l.style==='highlight'||(l.style==='lastline'&&i===L.length-1)){cx.save();cx.translate(x,y);cx.rotate(-.02);cx.fillStyle=l.bg;cx.fillRect(-pad*.7,-pad*.3,w+pad*1.4,lh);cx.restore()}
     if(l.style==='shadow'||l.style==='lastline'){cx.shadowColor='#000b';cx.shadowBlur=Z*.18}
     if(l.style==='glow'){cx.shadowColor=l.bg;cx.shadowBlur=Z*.5}
+    if(l.ds){const a=(l.da??135)*Math.PI/180,d=l.dd??24,c=l.dc||'#000000',o=(l.do??80)/100;cx.shadowColor=`rgba(${parseInt(c.slice(1,3),16)},${parseInt(c.slice(3,5),16)},${parseInt(c.slice(5,7),16)},${o})`;cx.shadowBlur=l.db??16;cx.shadowOffsetX=-Math.cos(a)*d;cx.shadowOffsetY=Math.sin(a)*d}
     if(l.style==='outline'){cx.lineWidth=Z*.12;cx.strokeStyle=l.bg;cx.lineJoin='round';cx.strokeText(s,x,y)}
-    cx.fillStyle=(l.style==='lastline'&&i===L.length-1)?'#111':l.color;cx.fillText(s,x,y);cx.shadowBlur=0});
+    cx.fillStyle=(l.style==='lastline'&&i===L.length-1)?'#111':l.color;cx.fillText(s,x,y);cx.shadowBlur=0;cx.shadowOffsetX=0;cx.shadowOffsetY=0});
   cx.restore();return {x:bx-pad*1.6,y:l.y-pad,w:mw+pad*3.2,h:h+pad*2}}
 function drawArrow(l){const {x1,y1,x2,y2}=l,an=Math.atan2(y2-y1,x2-x1);cx.strokeStyle=l.color;cx.fillStyle=l.color;cx.lineWidth=l.width;cx.lineCap='round';
   cx.beginPath();cx.moveTo(x1,y1);cx.quadraticCurveTo((x1+x2)/2+120,(y1+y2)/2,x2,y2);cx.stroke();const k=l.width*3.4;cx.beginPath();cx.moveTo(x2+Math.cos(an)*l.width,y2+Math.sin(an)*l.width);
@@ -575,16 +589,31 @@ function pt(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r
 cv.addEventListener('pointerdown',e=>{const p=pt(e);let hit=-1;const l0=LY[sel];
   if(l0&&l0.type==='arrow'){for(const k of ['1','2'])if(Math.hypot(p.x-l0['x'+k],p.y-l0['y'+k])<70){drag={end:k,p};cv.setPointerCapture(e.pointerId);return}}
   for(let i=BOX.length-1;i>=0;i--){const b=BOX[i];if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h){hit=i;break}}
+  if(DSD&&l0&&l0.type==='text'){if(!l0.ds){l0.ds=1;dsDef(l0)}drag={sh:1,p};cv.setPointerCapture(e.pointerId);return}
   if(hit<0)return;sel=hit;drag={p};cv.setPointerCapture(e.pointerId);drawThumb();ctl()});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e),dx=p.x-drag.p.x,dy=p.y-drag.p.y,l=LY[sel];drag.p=p;
+  if(drag.sh){const ox=-Math.cos(l.da*Math.PI/180)*l.dd+dx,oy=Math.sin(l.da*Math.PI/180)*l.dd+dy;dsXY(l,ox,oy);drawThumb();dsSync();return}
   if(drag.end){l['x'+drag.end]+=dx;l['y'+drag.end]+=dy}else if(l.type==='arrow'){l.x1+=dx;l.x2+=dx;l.y1+=dy;l.y2+=dy}else{l.x+=dx;l.y+=dy}drawThumb()});
 ['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>drag=null));
 function ctl(){const l=LY[sel];$('tLayers').innerHTML=LY.map((x,i)=>`<button class="${i===sel?'on':''}" data-l="${i}">${x.type==='arrow'?'➜ Arrow':esc((x.text||'').slice(0,18)||'Text')}</button>`).join('');
   $('tTextCtl').style.display=l&&l.type==='text'?'':'none';$('tArrCtl').style.display=l&&l.type==='arrow'?'':'none';if(!l)return;
   if(l.type==='text'){$('lText').value=l.text;$('lSize').value=l.size;$('lSizeV').textContent=l.size;$('lFont').value=l.font;$('lWeight').value=l.weight;$('lColor').value=l.color;$('lBg').value=l.bg;$('lStyle').value=l.style;$('lRot').value=l.rot;$('lW').value=l.w;$('lOp').value=l.op;
-    document.querySelectorAll('[data-cs]').forEach(b=>b.classList.toggle('on',b.dataset.cs===l.cs));document.querySelectorAll('[data-al]').forEach(b=>b.classList.toggle('on',b.dataset.al===l.align))}
+    document.querySelectorAll('[data-cs]').forEach(b=>b.classList.toggle('on',b.dataset.cs===l.cs));dsSync();document.querySelectorAll('[data-al]').forEach(b=>b.classList.toggle('on',b.dataset.al===l.align))}
   else{$('aColor').value=l.color;$('aW').value=l.width}}
 $('tLayers').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){sel=+b.dataset.l;drawThumb();ctl()}});
+// drop shadow (Photoshop-style: angle = light direction, shadow falls the opposite way)
+let DSD=false;const dsDef=l=>{l.da??=135;l.dd??=24;l.db??=16;l.dc??='#000000';l.do??=80};
+function dsXY(l,ox,oy){l.dd=Math.min(150,Math.round(Math.hypot(ox,oy)));l.da=Math.round((Math.atan2(oy,-ox)*180/Math.PI+360)%360)}
+function dsSync(){const l=LY[sel];if(!l||l.type!=='text')return;const on=!!l.ds,o={da:135,dd:24,db:16,dc:'#000000',do:80,...Object.fromEntries(Object.entries(l).filter(([k,v])=>v!=null))};
+  $('dsOn').checked=on;$('dsA').value=o.da;$('dsD').value=o.dd;$('dsB').value=o.db;$('dsO').value=o.do;$('dsC').value=o.dc;$('dsAV').textContent=o.da+'°';$('dsDV').textContent=o.dd;$('dsBV').textContent=o.db;$('dsOV').textContent=o.do+'%';
+  const a=o.da*Math.PI/180,r=o.dd/150*40;$('dsDot').style.left=(48-Math.cos(a)*r)+'px';$('dsDot').style.top=(48+Math.sin(a)*r)+'px';$('dsDot').style.opacity=on?1:.35}
+[['dsA','da'],['dsD','dd'],['dsB','db'],['dsO','do'],['dsC','dc']].forEach(([id,k])=>$(id).addEventListener('input',()=>{const l=LY[sel];if(!l||l.type!=='text')return;dsDef(l);l.ds=1;l[k]=k==='dc'?$(id).value:+$(id).value;drawThumb();dsSync()}));
+$('dsOn').addEventListener('change',()=>{const l=LY[sel];if(!l||l.type!=='text')return;dsDef(l);l.ds=$('dsOn').checked?1:0;drawThumb();dsSync()});
+$('dsDrag').onclick=()=>{DSD=!DSD;$('dsDrag').setAttribute('aria-pressed',DSD);$('dsDrag').textContent=DSD?'✓ Dragging shadow (tap to stop)':'✋ Drag shadow on picture';toast(DSD?'Now drag on the picture to move the shadow':'Back to moving text')};
+(()=>{const d=$('dsDial');let on=false;const mv=e=>{const r=d.getBoundingClientRect(),x=e.clientX-r.left-48,y=e.clientY-r.top-48,l=LY[sel];if(!l||l.type!=='text')return;dsDef(l);l.ds=1;
+  const k=150/40,m=Math.min(40,Math.hypot(x,y));const an=Math.atan2(y,x);dsXY(l,Math.cos(an)*m*k,Math.sin(an)*m*k);drawThumb();dsSync()};
+  d.addEventListener('pointerdown',e=>{on=true;d.setPointerCapture(e.pointerId);mv(e)});d.addEventListener('pointermove',e=>on&&mv(e));['pointerup','pointercancel'].forEach(v=>d.addEventListener(v,()=>on=false));
+  d.addEventListener('keydown',e=>{const l=LY[sel];if(!l||l.type!=='text')return;dsDef(l);l.ds=1;if(e.key==='ArrowLeft')l.da=(l.da+355)%360;else if(e.key==='ArrowRight')l.da=(l.da+5)%360;else if(e.key==='ArrowUp')l.dd=Math.min(150,l.dd+4);else if(e.key==='ArrowDown')l.dd=Math.max(0,l.dd-4);else return;e.preventDefault();drawThumb();dsSync()})})();
 const NUM=['size','weight','rot','w','op'];
 [['lText','text'],['lSize','size'],['lFont','font'],['lWeight','weight'],['lColor','color'],['lBg','bg'],['lStyle','style'],['lRot','rot'],['lW','w'],['lOp','op']].forEach(([id,k])=>$(id).addEventListener('input',()=>{const l=LY[sel];if(!l)return;l[k]=NUM.includes(k)?+$(id).value:$(id).value;if(k==='size')$('lSizeV').textContent=l.size;drawThumb();if(k==='text')ctl()}));
 $('aColor').addEventListener('input',()=>{LY[sel].color=$('aColor').value;drawThumb()});$('aW').addEventListener('input',()=>{LY[sel].width=+$('aW').value;drawThumb()});
@@ -616,49 +645,39 @@ $('tSave').onclick=async()=>{const k=$('tDay').value;if(!k)return toast('Pick a 
   try{cv._exp=1;drawThumb();const blob=await new Promise((r,j)=>{try{cv.toBlob(b=>b?r(b):j(new Error('Could not export')),'image/jpeg',.9)}catch(er){j(er)}});cv._exp=0;drawThumb();
     const a=await assets.upload(blob);if(await save(k,{thumbUrl:a.url,thumbId:a.id,thumbLayers:JSON.stringify(LY)}))toast('Thumbnail saved to the reel ✓')}catch(e){cv._exp=0;drawThumb();toast('Save failed: '+(e.message||e))}};
 
-// live Instagram stats + comments (Windsor get_data while the trial/plan is active)
-let LIVE=null,REPLIED={};
-async function wd(fields,preset){const a={connector:'instagram',accounts:[IG],fields,reasoning:'reel studio dashboard stats'};if(preset)a.date_preset=preset;
-  for(let i=0;i<4;i++){const r=await mcp.callTool(SRV,'get_data',a);let p=r?.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}
-    if(p&&p.status==='done'){if(p.cache_age&&p.cache_age.instagram!=null)window._ca=+p.cache_age.instagram;return p.data||[]}if(p&&Array.isArray(p.data)&&p.status!=='pending')return p.data;if(i<3)await new Promise(z=>setTimeout(z,5000))}
-  throw new Error('Instagram data is still loading — tap Refresh in a minute')}
+// live Instagram stats + comments: official Meta Instagram API, synced into ig/live by the hourly cloud task
+let LIVE=null,STATS=[],QD={};
 const nf=n=>n==null||isNaN(n)?'–':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':Math.round(n).toLocaleString('en-IN');
-async function loadLive(){if(!mcp){$('lvMsg').textContent='Open this dashboard in Claude (signed in) to see live stats.';return}
-  $('lvMsg').textContent='Loading live Instagram data…';$('lvRef').disabled=true;
-  try{const [u,d,m,c]=await Promise.all([wd(['followers_count','follows_count','media_count']),wd(['date','reach','follower_count'],'last_30d'),
-      wd(['date','media_id','media_caption','media_permalink','media_reach','media_views','media_like_count','media_comments_count'],'last_30d'),
-      wd(['date','media_id','comment_id','comment_text','comment_username','comment_timestamp'],'last_30d')]);
-    LIVE={f:+(u[0]?.followers_count||0),fw:+(u[0]?.follows_count||0),posts:+(u[0]?.media_count||0),days:d.sort((a,b)=>a.date<b.date?-1:1),media:m.sort((a,b)=>a.date<b.date?1:-1),
-      comments:c.filter(x=>x.comment_id).sort((a,b)=>(a.comment_timestamp||'')<(b.comment_timestamp||'')?1:-1),at:Date.now()};
-    drawLive();drawGoals();if(db)try{await db.doc('stats/'+new Date().toISOString().slice(0,10)).set({f:LIVE.f,posts:LIVE.posts,reach:LIVE.days.slice(-1)[0]?.reach||0,at:Date.now()})}catch(e){}
-  }catch(e){const msg=String(e?.message||e?.code||e);$('lvMsg').textContent=/plan|trial|subscri|limit|402|403/i.test(msg)?'Windsor free trial has ended — stats pause until you buy a plan. Your last saved numbers are below.':'Could not load: '+msg;loadSaved()}
-  $('lvRef').disabled=false}
-async function loadSaved(){if(!db)return;try{const q=await db.collection('stats').get();const s=q.docs.map(d=>({date:d.id,...d.data()})).sort((a,b)=>a.date<b.date?-1:1);
-  if(s.length&&!LIVE){const l=s[s.length-1];LIVE={f:l.f,posts:l.posts,days:s.map(x=>({date:x.date,reach:x.reach,follower_count:0})),media:[],comments:[],at:l.at,saved:1};drawLive();drawGoals()}}catch(e){}}
-function drawLive(){const L=LIVE;if(!L)return;const days=L.days,nw=days.reduce((s,x)=>s+(+x.follower_count||0),0),rs=days.map(x=>+x.reach||0),avg=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0,
-  views=L.media.reduce((s,x)=>s+(+x.media_views||0),0);
-  $('lvMsg').textContent=(L.saved?'Saved numbers from ':'Live from Instagram · checked ')+new Date(L.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+(!L.saved&&window._ca!=null?` · Windsor's copy is ${Math.max(1,Math.round(window._ca/60))} min old (free plan updates on its own schedule)`:'');
-  $('lvK').innerHTML=[['Followers',nf(L.f),nw?'+'+nw+' in 30 days':'30-day change'],['Avg daily reach',nf(avg),'last 30 days'],['Reel views',nf(views),'posts from last 30 days'],['Following',nf(L.fw),'accounts you follow'],['Total posts',nf(L.posts),'on your profile']]
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
+function onLive(d){if(!d)return;LIVE=d;drawLive();drawGoals();
+  // mark reels the sync has posted
+  for(const [k,p] of Object.entries(d.posted||{})){const s=S[k]||{};if(!s.posted)save(k,{posted:{at:p.at,id:p.id||'',link:p.link||''}}).catch(()=>{})}
+  // keep one follower snapshot per day for the progression chart
+  const t=ds(new Date()),last=STATS.find(x=>x.date===t);if(db&&(!last||last.f!==d.f||last.posts!==d.posts)){const r={f:d.f,posts:d.posts,reach:(d.days||[]).slice(-1)[0]?.reach||0,at:d.at};
+    db.doc('stats/'+t).set(r).catch(()=>{});STATS=[...STATS.filter(x=>x.date!==t),{date:t,...r}].sort((a,b)=>a.date<b.date?-1:1)}}
+function drawLive(){const L=LIVE;if(!L)return;const media=L.media||[],views=media.reduce((s,x)=>s+(+x.views||0),0),likes=media.reduce((s,x)=>s+(+x.likes||0),0);
+  const st=STATS.slice(-30),f30=st.length?st[0].f:L.f,errs=Object.entries(L.errors||{});
+  $('lvMsg').innerHTML=`Live from Instagram (official Meta API) · updated ${esc(ago(L.at))} · updates every hour by itself`+(errs.length?`<br><b style="color:#ff6b6b">Not posted: ${errs.map(([k,e])=>esc((byKey(k)?.title||k)+' — '+e.msg)).join('; ')}</b>`:'');
+  $('lvK').innerHTML=[['Followers',nf(L.f),L.f-f30?(L.f-f30>0?'+':'')+(L.f-f30)+' since '+fmtD(st[0].date):'tracking daily'],L.insights?['Reel views',nf(views),'latest 6 reels']:['Likes',nf(likes),'latest 12 reels'],
+    ['Following',nf(L.fw),'accounts you follow'],['Total posts',nf(L.posts),'on your profile'],['Comments',nf(media.reduce((s,x)=>s+(+x.comments||0),0)),'latest 12 reels']]
     .map(([a,b,c])=>`<div class="lk"><small>${a}</small><b>${b}</b><span>${esc(c)}</span></div>`).join('');
-  // followers progression = today's total minus new followers after each day
-  let run=L.f;const fl=[];for(let i=days.length-1;i>=0;i--){fl.unshift(run);run-=(+days[i].follower_count||0)}
-  const W=600,H=150,mx=Math.max(...rs,1),fmin=Math.min(...fl),fmax=Math.max(...fl,fmin+1),n=Math.max(days.length,1),bw=W/n;
-  const bars=rs.map((r,i)=>`<rect x="${(i*bw+bw*.15).toFixed(1)}" y="${(H-r/mx*(H-20)).toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${(r/mx*(H-20)).toFixed(1)}" rx="3" fill="#ff7a1a55"><title>${esc(days[i].date)}: reach ${r}</title></rect>`).join('');
-  const pts=fl.map((f,i)=>`${(i*bw+bw/2).toFixed(1)},${(H-12-(f-fmin)/(fmax-fmin)*(H-40)).toFixed(1)}`).join(' ');
-  $('lvC').innerHTML=days.length?`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Followers and reach, last 30 days">${bars}<polyline points="${pts}" fill="none" stroke="#3ddc6a" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="lg"><span><i style="background:#3ddc6a"></i>Followers ${nf(fl[0])} → ${nf(L.f)}</span><span><i style="background:#ff7a1a"></i>Daily reach</span></div>`:'';
-  $('lvM').innerHTML=L.media.slice(0,6).map(x=>`<tr><td>${esc(fmtD(x.date))}</td><td class="cap">${String(x.media_permalink||'').startsWith('https://')?`<a href="${esc(x.media_permalink)}" target="_blank" rel="noopener">${esc((x.media_caption||'Reel').slice(0,40))}</a>`:esc((x.media_caption||'Reel').slice(0,40))}</td><td>${nf(+x.media_views)}</td><td>${nf(+x.media_reach)}</td><td>${nf(+x.media_like_count)}</td><td>${nf(+x.media_comments_count)}</td></tr>`).join('')||'<tr><td colspan="6" class="note">No posts in the last 30 days.</td></tr>';
+  const pts0=st.length?st:[{date:ds(new Date()),f:L.f}],W=600,H=150,fs=pts0.map(x=>+x.f||0),fmin=Math.min(...fs),fmax=Math.max(...fs,fmin+1),n=pts0.length,bw=W/n,rd=L.days||[],rmx=Math.max(1,...rd.map(x=>+x.reach||0));
+  const bars=L.insights?pts0.map((x,i)=>{const r=+(rd.find(y=>y.date===x.date)?.reach||0);return `<rect x="${(i*bw+bw*.15).toFixed(1)}" y="${(H-r/rmx*(H-20)).toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${(r/rmx*(H-20)).toFixed(1)}" rx="3" fill="#ff7a1a55"><title>${esc(x.date)}: reach ${r}</title></rect>`}).join(''):'';
+  const pts=fs.map((f,i)=>`${(n<2?W/2:i*bw+bw/2).toFixed(1)},${(H-12-(f-fmin)/(fmax-fmin)*(H-40)).toFixed(1)}`).join(' ');
+  $('lvC').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Followers by day">${bars}<polyline points="${pts}" fill="none" stroke="#3ddc6a" stroke-width="3" vector-effect="non-scaling-stroke"/>${pts0.map((x,i)=>`<circle cx="${n<2?W/2:i*bw+bw/2}" cy="${H-12-(fs[i]-fmin)/(fmax-fmin)*(H-40)}" r="3" fill="#3ddc6a"><title>${esc(x.date)}: ${x.f} followers</title></circle>`).join('')}</svg><div class="lg"><span><i style="background:#3ddc6a"></i>Followers ${nf(fs[0])} → ${nf(L.f)}</span>${L.insights?'<span><i style="background:#ff7a1a"></i>Daily reach</span>':''}</div>`;
+  $('lvM').innerHTML=media.slice(0,6).map(x=>`<tr><td>${esc(fmtD(x.date))}</td><td class="cap">${String(x.link||'').startsWith('https://')?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc((x.cap||'Reel').slice(0,40))}</a>`:esc((x.cap||'Reel').slice(0,40))}</td><td>${nf(x.views)}</td><td>${nf(x.reach)}</td><td>${nf(+x.likes)}</td><td>${nf(+x.comments)}</td></tr>`).join('')||'<tr><td colspan="6" class="note">No posts yet.</td></tr>';
   drawComments()}
-function ruleFor(t){t=String(t||'').toLowerCase();return (A.rules||[]).find(r=>r.kw&&t.includes(String(r.kw).toLowerCase()))}
-function drawComments(){const cs=(LIVE?.comments||[]).filter(c=>c.comment_username!=='devinventor2010').slice(0,20);
-  $('lvCm').innerHTML=cs.map(c=>{const r=ruleFor(c.comment_text),done=REPLIED[c.comment_id];return `<div class="cm"><div><b>@${esc(c.comment_username||'someone')}</b> <small>${esc(String(c.comment_timestamp||'').slice(0,10))}</small><p>${esc(c.comment_text)}</p></div>
-    ${done?'<span class="chip s-posted">Replied ✓</span>':`<div class="cr"><input aria-label="Reply" data-cid="${esc(c.comment_id)}" value="${esc(r?r.reply:'')}" placeholder="Write a reply…"><button data-send="${esc(c.comment_id)}">Reply</button></div>`}</div>`}).join('')||'<p class="note" style="margin:0">No comments in the last 30 days.</p>'}
-async function reply(cid,msg){await mcp.callTool(SRV,'instagram_reply_to_comment',{account:IG,comment_id:cid,message:msg});REPLIED[cid]=1;if(db)try{await db.doc('replied/'+cid).set({at:Date.now(),msg})}catch(e){}}
+function ruleFor(t){t=String(t||'').toLowerCase();const R=(A.rules||[]).filter(r=>r.kw&&r.reply);return R.find(r=>r.kw!=='*'&&t.includes(String(r.kw).toLowerCase()))||R.find(r=>r.kw==='*')}
+function drawComments(){const cs=(LIVE?.comments||[]).slice(0,20);
+  $('lvCm').innerHTML=cs.map(c=>{const r=ruleFor(c.text),st=c.replied?'<span class="chip s-posted">Replied ✓</span>':QD[c.id]?'<span class="chip s-sug">Reply queued ⏳</span>':'';return `<div class="cm"><div><b>@${esc(c.user||'someone')}</b> <small>${esc(String(c.ts||'').slice(0,10))} · ${esc(c.mcap||'')}</small><p>${esc(c.text)}</p></div>
+    ${st||`<div class="cr"><input aria-label="Reply" data-cid="${esc(c.id)}" value="${esc(r?r.reply:'')}" placeholder="Write a reply…"><button data-send="${esc(c.id)}">Reply</button></div>`}</div>`}).join('')||'<p class="note" style="margin:0">No comments yet.</p>'}
+async function reply(cid,msg){await db.doc('queue/reply_'+cid).set({type:'reply',cid,msg,at:Date.now()});QD[cid]=1}
 $('lvCm').addEventListener('click',async e=>{const b=e.target.closest('[data-send]');if(!b)return;const cid=b.dataset.send,inp=document.querySelector(`input[data-cid="${CSS.escape(cid)}"]`),msg=inp.value.trim();
-  if(!msg)return toast('Write a reply first');b.disabled=true;b.textContent='Sending…';try{await reply(cid,msg);toast('Reply posted ✓');drawComments()}catch(er){toast('Not sent: '+(er?.message||er));b.disabled=false;b.textContent='Reply'}});
-$('lvAuto').onclick=async()=>{const todo=(LIVE?.comments||[]).filter(c=>!REPLIED[c.comment_id]&&c.comment_username!=='devinventor2010'&&ruleFor(c.comment_text));
-  if(!todo.length)return toast('No new comments match your keyword rules');if(!confirm(`Reply to ${todo.length} comment(s) using your keyword rules?`))return;
-  let ok=0;for(const c of todo){try{await reply(c.comment_id,ruleFor(c.comment_text).reply);ok++}catch(e){}}toast(`Replied to ${ok} comment(s) ✓`);drawComments()};
-$('lvRef').onclick=loadLive;setInterval(()=>{if(mcp&&!document.hidden)loadLive()},600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mcp&&LIVE&&Date.now()-LIVE.at>120000)loadLive()});
+  if(!msg)return toast('Write a reply first');b.disabled=true;try{await reply(cid,msg);toast('Reply queued ✓ It is posted within 1 hour');drawComments()}catch(er){toast('Not saved: '+(er?.message||er));b.disabled=false}});
+$('lvAuto').onclick=async()=>{const todo=(LIVE?.comments||[]).filter(c=>!c.replied&&!QD[c.id]&&ruleFor(c.text));
+  if(!todo.length)return toast('No new comments match your rules. Add rules in Automation (use * to reply to every comment)');if(!confirm(`Queue replies to ${todo.length} comment(s) using your rules?`))return;
+  let ok=0;for(const c of todo){try{await reply(c.id,ruleFor(c.text).reply);ok++}catch(e){}}toast(`Queued ${ok} repl${ok==1?'y':'ies'} ✓`);drawComments()};
+$('lvRef').onclick=()=>{drawLive();toast('Numbers refresh by themselves every hour')};setInterval(()=>LIVE&&drawLive(),60000);
 
 // automation
 function drawRules(){$('rules').innerHTML=(A.rules||[]).map((r,i)=>`<div class="rule"><input aria-label="Keyword" data-i="${i}" data-k="kw" value="${esc(r.kw)}" placeholder="AI30"><input aria-label="Reply" data-i="${i}" data-k="reply" value="${esc(r.reply)}" placeholder="Sent you a DM! 🚀"><button data-del="${i}" aria-label="Remove rule">✕</button></div>`).join('')||'<p class="note" style="margin:0">No rules yet.</p>'}
@@ -675,7 +694,9 @@ $('aSave').onclick=async()=>{if(!db)return toast('Sign in to save');
 
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x===a))));
 $('promoB').onclick=$('insB').onclick=()=>{const v=nextUp()[0];if(v)openDay(v.key)};
-$('today').textContent='📅 '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+let DAY0=ds(new Date());const setToday=()=>{$('today').textContent='📅 '+new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};setToday();
+// keep the date, calendar and countdown right when the page stays open past midnight
+setInterval(()=>{setToday();const t=ds(new Date());if(t!==DAY0){DAY0=t;const n=new Date();mon=new Date(n.getFullYear(),n.getMonth(),1);redraw()}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){setToday();if(ds(new Date())!==DAY0){DAY0=ds(new Date());redraw()}}});
 
 function redraw(){drawKpis();drawNow();drawDonut();drawCal();drawUp();drawGoals();tDays();fill()}
 redraw();drawRefsLib();drawTpl();drawAuto();drawRefs();drawThumb();setInterval(tick,1000);
@@ -693,8 +714,9 @@ redraw();drawRefsLib();drawTpl();drawAuto();drawRefs();drawThumb();setInterval(t
     }else clearTimeout(timer);
   }catch(e){clearTimeout(timer)}
   try{mcp=await claude.use('mcp')}catch(e){}
-  if(db)try{const q=await db.collection('replied').get();q.docs.forEach(x=>REPLIED[x.id]=1)}catch(e){}
-  loadLive();
+  if(db){try{const q=await db.collection('stats').get();STATS=q.docs.map(d=>({date:d.id,...d.data()})).sort((a,b)=>a.date<b.date?-1:1)}catch(e){}
+    db.doc('ig/live').onSnapshot(x=>{if(x.exists)onLive(x.data());else $('lvMsg').textContent='Waiting for the first Meta sync (runs every hour)…'},()=>{});
+    db.collection('queue').onSnapshot(q=>{QD={};q.docs.forEach(d=>{const v=d.data();if(v.type==='reply')QD[v.cid]=1});drawComments()},()=>{})}
   try{assets=await claude.use('assets')}catch(e){}
 })();
 }

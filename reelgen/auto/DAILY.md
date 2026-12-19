@@ -13,10 +13,10 @@ The owner makes one reel every evening (plus bonus reels on big viral AI/tech ne
   - `auto/templates` = {chosen:[ids]} templates to prefer; `auto/settings` = aPost/aReply/rules/prompt.
 - Days 2026-12-19 .. 2027-01-17 have full scripts in `reelgen/content/days.json` (field `date`).
 - If the db tools are missing, use days.json only.
-- If the month after the plan has no content, write 30 new AI-tools days to `plan/<date>` like the existing ones.
+- Refill (owner's rule): the dashboard has 72 styles and 72 video ideas. When fewer than 7 planned days are left, write 30 new AI-tools days to `plan/<date>` like the existing ones. If the owner wrote topics in `auto/settings.prompt` or sent new ideas, use those first.
 
-## Viral check (every run)
-Search the web for AI/tech launches or viral AI hacks from the last 24 h. If something is clearly big, make that the reel today (move the planned topic to the next free day via `days/<key>.date`).
+## Trending first (owner's rule, every run)
+The timetable is only a fallback. FIRST search the web for AI/tech news from the last 24 h: new AI tools, big launches and updates (e.g. ChatGPT Skydive), viral AI hacks, popular trending tools. If something is trending, make today's reel on it (move the planned topic to the next free day via `days/<key>.date`). Skip topics already in reel-factory/history.json or in the dashboard's recent posts (`ig/live.media` captions). Only when nothing is trending, make the planned topic.
 
 ## Make the reel
 - Write a day entry like days.json: scenes with `v` = voice in Telugu script mixed with English tech words (Tanglish), 25–45 s, teacher/explainer tone. If lang is "hi", write Hinglish in English letters and set `"lang":"hi"`.
@@ -32,15 +32,15 @@ Search the web for AI/tech launches or viral AI hacks from the last 24 h. If som
    - a "▶ Watch video" link to URL
    - the full caption + hashtags in a box
    - a big orange button (a link styled as a button: background #ff7a1a, white bold text, padding 16px 28px, border-radius 12px) "✅ Approve & post on Instagram" -> https://claude.ai/artifact/4DhnTcML7wbuRS58DvGHc5#approve=<key>
-   - one line: "The button opens your dashboard; tap 'Approve & post now' to confirm. Don't want it? Just ignore this email."
+   - one line: "The button opens your dashboard; tap 'Approve & post' to confirm; it goes live within 1 hour. Don't want it? Just ignore this email."
 4. If the db tools are missing, still send the email with the video link and caption.
 
-## When the Windsor trial ends (owner's rule)
-Windsor is on a free 30-day Trial. When it is over (Windsor `get_current_user` shows the plan is not paid and the trial has expired, or Windsor calls fail with a plan/limit error):
-- Do NOT use Windsor at all (no posting, no comment replies).
-- Only email the reel to 2465devendra@gmail.com: the video link (downloadable), the caption and hashtags ready to copy, and the thumbnail if one exists, so the owner can post it from the Instagram app.
+## Instagram = official Meta API (Windsor is no longer used)
+- Stats, comment replies and posting go through the Meta API (graph.facebook.com; the proxy adds the token).
+- This daily run never posts. Posting happens only after the owner taps "Approve & post" (dashboard or email button), which queues `queue/post_<key>`; the hourly Meta sync task (auto/META_SYNC.md) publishes it.
+- If Meta calls fail (token removed/expired), still email the reel to 2465devendra@gmail.com with the video link, caption and hashtags so the owner can post from the Instagram app.
 
-## Comments (if aReply)
-Read the last 24 h comments (Windsor get_data instagram comment fields) and reply with `instagram_reply_to_comment` using the keyword rules, else a short friendly Tanglish reply in English letters. Skip spam and anything already replied to.
+## Comments
+The hourly Meta sync replies to comments with the owner's keyword rules (`auto/settings.rules`, `*` = every comment). Nothing to do here.
 
 Keep token and ElevenLabs use small: one voice render per scene, no re-renders unless broken.
