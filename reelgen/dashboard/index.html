@@ -48,7 +48,7 @@ main{padding:22px clamp(14px,2.4vw,28px) 40px;display:grid;gap:18px;align-conten
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 .lvh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lvh button,.cr button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#ffffff0d;color:inherit;font:inherit;font-size:13px;cursor:pointer;min-height:40px}
 .lvk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.lk{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:12px}.lk small{color:var(--mut);display:block}.lk b{font-size:26px;display:block;font-variant-numeric:tabular-nums}.lk span{color:var(--mut);font-size:12px}
-.lvc svg{width:100%;height:150px;margin-top:14px;display:block}.lg{display:flex;gap:16px;font-size:12px;color:var(--mut);margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.lvc{display:grid;gap:14px;margin-top:14px}.chart{position:relative;margin:0}.chart figcaption{font-weight:700;font-size:13px;margin-bottom:4px}.chart svg{width:100%;height:auto;display:block}.chart .ax{fill:#a9a9b8;font-size:12px}.chart .at{fill:#8a8a99;font-size:11px}.chart .tip{position:absolute;pointer-events:none;background:#000d;border:1px solid #ffffff2a;border-radius:8px;padding:5px 9px;font-size:12px;white-space:nowrap}.lg{display:flex;gap:16px;font-size:12px;color:var(--mut);margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .lt{width:100%;border-collapse:collapse;font-size:13px}.lt th,.lt td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.lt th:nth-child(-n+2),.lt td:nth-child(-n+2){text-align:left}.lt .cap{white-space:normal;min-width:140px}.lt a{color:inherit}
 .cms{display:grid;gap:8px;max-height:420px;overflow:auto;margin-top:8px}.cm{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}.cm p{margin:2px 0 0}.cm small{color:var(--mut)}.cr{display:flex;gap:6px}.cr input{flex:1;min-width:0}
 @media(max-width:860px){.lvk{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -293,7 +293,7 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
             <label>Reel<select id="tDay"></select></label>
             <div><span class="note">Quick titles (tap to put on the selected text)</span><div class="tbar" id="tPre" style="margin-top:6px"></div></div>
             <label>Custom title<input id="tCustom" placeholder="Type anything, e.g. Devendra Superstar"></label>
-            <div class="tbar"><button id="addText">+ Text</button><button id="addBadge">+ Badge</button><button id="addArr">+ Arrow</button>
+            <div class="tbar"><button id="addText">+ Text</button><button id="addBadge">+ Badge</button><button id="addArr">+ Arrow</button><button id="addFog">🌫️ Fog</button><button id="addSmoke">💨 Smoke</button><button id="addCloud">☁️ Clouds</button>
               <select id="addStk" aria-label="Add sticker"><option value="">+ Sticker</option><option>🔥</option><option>🤯</option><option>🚀</option><option>✅</option><option>💸</option><option>⚡</option><option>👉</option><option>❌</option><option>🤖</option><option>💡</option></select><button id="tReset">Reset layout</button></div>
             <div class="tlayers" id="tLayers" aria-label="Layers"></div>
             <div id="tTextCtl" style="display:grid;gap:10px">
@@ -319,6 +319,14 @@ select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10
               <label>Opacity<input type="range" id="lOp" min="10" max="100"></label>
             </div>
             <div id="tArrCtl" class="two" style="display:none"><label>Arrow colour<input type="color" id="aColor"></label><label>Thickness<input type="range" id="aW" min="8" max="60"></label></div>
+            <div id="tFxCtl" style="display:none;gap:10px">
+              <div class="tbar" role="group" aria-label="Effect type"><button data-fx="fog">🌫️ Fog</button><button data-fx="smoke">💨 Smoke</button><button data-fx="clouds">☁️ Clouds</button></div>
+              <div class="two"><label>Density <b id="fDV"></b><input type="range" id="fD" min="5" max="100"></label><label>Size <b id="fWV"></b><input type="range" id="fW" min="200" max="2200"></label></div>
+              <div class="two"><label>Direction angle <b id="fAV"></b><input type="range" id="fA" min="0" max="360"></label><label>Softness <b id="fSV"></b><input type="range" id="fS" min="0" max="100"></label></div>
+              <div class="two"><label>Colour<input type="color" id="fC"></label><button id="fSeed" type="button">🎲 New shape</button></div>
+              <div class="tbar sw" data-sw="fC"><button style="background:#ffffff" data-c="#ffffff" aria-label="White"></button><button style="background:#cfd8e3" data-c="#cfd8e3" aria-label="Grey"></button><button style="background:#9aa4b2" data-c="#9aa4b2" aria-label="Dark grey"></button><button style="background:#ff7a1a" data-c="#ff7a1a" aria-label="Orange"></button><button style="background:#a855f7" data-c="#a855f7" aria-label="Purple"></button><button style="background:#38bdf8" data-c="#38bdf8" aria-label="Blue"></button><button style="background:#ff4f8b" data-c="#ff4f8b" aria-label="Pink"></button><button style="background:#3ddc6a" data-c="#3ddc6a" aria-label="Green"></button></div>
+              <p class="note" style="margin:0">Drag the effect on the picture to move it. Use "Back" to put it behind text.</p>
+            </div>
             <div class="tbar"><button id="lDup">Duplicate</button><button id="lUp">Forward</button><button id="lDown">Back</button><button id="lDel">Delete</button></div>
             <div class="two"><label>Bottom shade<input type="range" id="tDim" min="0" max="95" value="80"></label><label>Image zoom<input type="range" id="tZoom" min="100" max="200" value="100"></label></div>
             <label>Background colour (no image)<input type="color" id="tBg" value="#ff7a1a"></label>
@@ -578,11 +586,24 @@ function drawArrow(l){const {x1,y1,x2,y2}=l,an=Math.atan2(y2-y1,x2-x1);cx.stroke
   cx.beginPath();cx.moveTo(x1,y1);cx.quadraticCurveTo((x1+x2)/2+120,(y1+y2)/2,x2,y2);cx.stroke();const k=l.width*3.4;cx.beginPath();cx.moveTo(x2+Math.cos(an)*l.width,y2+Math.sin(an)*l.width);
   cx.lineTo(x2-Math.cos(an-.5)*k,y2-Math.sin(an-.5)*k);cx.lineTo(x2-Math.cos(an+.5)*k,y2-Math.sin(an+.5)*k);cx.fill();
   return {x:Math.min(x1,x2)-40,y:Math.min(y1,y2)-40,w:Math.abs(x2-x1)+80,h:Math.abs(y2-y1)+80}}
+// fog / smoke / clouds layer (procedural, seeded so it looks the same every time)
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function puff(x,y,r,c,al){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c+Math.round(al*255).toString(16).padStart(2,'0'));g.addColorStop(1,c+'00');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+function drawFx(l){const R=rng(l.seed||7),a=(l.ang??0)*Math.PI/180,ux=Math.cos(a),uy=-Math.sin(a),vx=-uy,vy=ux,W=l.w||1000,d=(l.dens??50)/100,sf=1+(l.soft??50)/60,c=(l.color||'#ffffff').slice(0,7);
+  cx.save();cx.globalCompositeOperation='screen';cx.globalAlpha=l.op!=null?l.op/100:1;
+  if(l.kind==='smoke'){// rising wisps along the direction, growing and fading
+    for(let s=0;s<3;s++){const off=(R()-.5)*W*.25;for(let i=0;i<34;i++){const t=i/33,sw=Math.sin(t*6+s*2+R())*W*.06*(.4+t),x=l.x+ux*t*W*.9+vx*(off+sw),y=l.y+uy*t*W*.9+vy*(off+sw);puff(x,y,W*(.04+t*.12)*sf,c,d*.32*(1-t*.75))}}}
+  else if(l.kind==='clouds'){// clumps of many small puffs with a flatter base
+    for(let k=0;k<5;k++){const t=(k/4-.5),bx=l.x+ux*t*W*.9+vx*(R()-.5)*W*.12,by=l.y+uy*t*W*.9+vy*(R()-.5)*W*.12;
+      for(let i=0;i<22;i++){const r=W*(.025+R()*.05)*sf,dx=(R()-.5)*W*.2,dy=-Math.abs(R()-.35)*W*.09;puff(bx+dx,by+dy,r,c,d*(.25+R()*.25))}}}
+  else{// fog: long, stretched, very soft wisps along the direction
+    for(let i=0;i<40;i++){const t=R()-.5,o=(R()-.5)*W*.22;cx.save();cx.translate(l.x+ux*t*W+vx*o,l.y+uy*t*W+vy*o);cx.rotate(-a);cx.scale(2.6,1);puff(0,0,W*(.05+R()*.07)*sf,c,d*.2);cx.restore()}}
+  cx.restore();const h=W*.5;return {x:l.x-W/2,y:l.y-h/2,w:W,h}}
 function drawThumb(){const W=1080,H=1920;cx.clearRect(0,0,W,H);const dim=+$('tDim').value;
   if(bgImg){const s=Math.max(W/bgImg.width,H/bgImg.height)*(+$('tZoom').value/100);cx.drawImage(bgImg,(W-bgImg.width*s)/2,(H-bgImg.height*s)/2,bgImg.width*s,bgImg.height*s)}
   else{const g=cx.createRadialGradient(540,700,50,540,700,1100);g.addColorStop(0,$('tBg').value);g.addColorStop(.45,'#1a0b04');g.addColorStop(1,'#050404');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
   if(dim){const sh=cx.createLinearGradient(0,H*.35,0,H);sh.addColorStop(0,'#0000');sh.addColorStop(1,`rgba(0,0,0,${dim/100})`);cx.fillStyle=sh;cx.fillRect(0,0,W,H)}
-  BOX=LY.map(l=>l.type==='arrow'?drawArrow(l):drawText(l));
+  BOX=LY.map(l=>l.type==='arrow'?drawArrow(l):l.type==='fx'?drawFx(l):drawText(l));
   const b=BOX[sel];if(b&&!cv._exp){cx.save();cx.setLineDash([18,12]);cx.strokeStyle='#38bdf8';cx.lineWidth=5;cx.strokeRect(b.x,b.y,b.w,b.h);cx.restore();
     const l=LY[sel];if(l.type==='arrow'){cx.fillStyle='#38bdf8';[[l.x1,l.y1],[l.x2,l.y2]].forEach(([x,y])=>{cx.beginPath();cx.arc(x,y,22,0,7);cx.fill()})}}}
 function pt(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*1080,y:(e.clientY-r.top)/r.height*1920}}
@@ -595,12 +616,21 @@ cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e),dx=p.x-drag.
   if(drag.sh){const ox=-Math.cos(l.da*Math.PI/180)*l.dd+dx,oy=Math.sin(l.da*Math.PI/180)*l.dd+dy;dsXY(l,ox,oy);drawThumb();dsSync();return}
   if(drag.end){l['x'+drag.end]+=dx;l['y'+drag.end]+=dy}else if(l.type==='arrow'){l.x1+=dx;l.x2+=dx;l.y1+=dy;l.y2+=dy}else{l.x+=dx;l.y+=dy}drawThumb()});
 ['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>drag=null));
-function ctl(){const l=LY[sel];$('tLayers').innerHTML=LY.map((x,i)=>`<button class="${i===sel?'on':''}" data-l="${i}">${x.type==='arrow'?'➜ Arrow':esc((x.text||'').slice(0,18)||'Text')}</button>`).join('');
-  $('tTextCtl').style.display=l&&l.type==='text'?'':'none';$('tArrCtl').style.display=l&&l.type==='arrow'?'':'none';if(!l)return;
+function ctl(){const l=LY[sel];$('tLayers').innerHTML=LY.map((x,i)=>`<button class="${i===sel?'on':''}" data-l="${i}">${x.type==='arrow'?'➜ Arrow':x.type==='fx'?({fog:'🌫️ Fog',smoke:'💨 Smoke',clouds:'☁️ Clouds'}[x.kind]||'Effect'):esc((x.text||'').slice(0,18)||'Text')}</button>`).join('');
+  $('tTextCtl').style.display=l&&l.type==='text'?'':'none';$('tArrCtl').style.display=l&&l.type==='arrow'?'':'none';$('tFxCtl').style.display=l&&l.type==='fx'?'grid':'none';if(!l)return;if(l.type==='fx'){fxSync();return}
   if(l.type==='text'){$('lText').value=l.text;$('lSize').value=l.size;$('lSizeV').textContent=l.size;$('lFont').value=l.font;$('lWeight').value=l.weight;$('lColor').value=l.color;$('lBg').value=l.bg;$('lStyle').value=l.style;$('lRot').value=l.rot;$('lW').value=l.w;$('lOp').value=l.op;
     document.querySelectorAll('[data-cs]').forEach(b=>b.classList.toggle('on',b.dataset.cs===l.cs));dsSync();document.querySelectorAll('[data-al]').forEach(b=>b.classList.toggle('on',b.dataset.al===l.align))}
   else{$('aColor').value=l.color;$('aW').value=l.width}}
 $('tLayers').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){sel=+b.dataset.l;drawThumb();ctl()}});
+// fog / smoke / clouds controls
+const FXD={fog:{dens:45,w:1400,ang:0,soft:60,color:'#ffffff'},smoke:{dens:60,w:900,ang:90,soft:40,color:'#cfd8e3'},clouds:{dens:70,w:1000,ang:0,soft:30,color:'#ffffff'}};
+function addFx(kind){LY.unshift({type:'fx',kind,x:540,y:kind==='smoke'?1500:kind==='clouds'?300:1350,seed:1+Math.random()*1e9|0,...FXD[kind]});sel=0;drawThumb();ctl();toast('Effect added behind your text. Drag it to move.')}
+$('addFog').onclick=()=>addFx('fog');$('addSmoke').onclick=()=>addFx('smoke');$('addCloud').onclick=()=>addFx('clouds');
+function fxSync(){const l=LY[sel];$('fD').value=l.dens;$('fW').value=l.w;$('fA').value=l.ang;$('fS').value=l.soft;$('fC').value=l.color;$('fDV').textContent=l.dens+'%';$('fWV').textContent=l.w;$('fAV').textContent=l.ang+'°';$('fSV').textContent=l.soft;
+  document.querySelectorAll('[data-fx]').forEach(b=>b.classList.toggle('on',b.dataset.fx===l.kind))}
+[['fD','dens'],['fW','w'],['fA','ang'],['fS','soft'],['fC','color']].forEach(([id,k])=>$(id).addEventListener('input',()=>{const l=LY[sel];if(!l||l.type!=='fx')return;l[k]=k==='color'?$(id).value:+$(id).value;drawThumb();fxSync()}));
+document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const l=LY[sel];if(l&&l.type==='fx'){l.kind=b.dataset.fx;drawThumb();ctl()}});
+$('fSeed').onclick=()=>{const l=LY[sel];if(l&&l.type==='fx'){l.seed=1+Math.random()*1e9|0;drawThumb()}};
 // drop shadow (Photoshop-style: angle = light direction, shadow falls the opposite way)
 let DSD=false;const dsDef=l=>{l.da??=135;l.dd??=24;l.db??=16;l.dc??='#000000';l.do??=80};
 function dsXY(l,ox,oy){l.dd=Math.min(150,Math.round(Math.hypot(ox,oy)));l.da=Math.round((Math.atan2(oy,-ox)*180/Math.PI+360)%360)}
@@ -661,12 +691,27 @@ function drawLive(){const L=LIVE;if(!L)return;const media=L.media||[],views=medi
   $('lvK').innerHTML=[['Followers',nf(L.f),L.f-f30?(L.f-f30>0?'+':'')+(L.f-f30)+' since '+fmtD(st[0].date):'tracking daily'],L.insights?['Reel views',nf(views),'latest 6 reels']:['Likes',nf(likes),'latest 12 reels'],
     ['Following',nf(L.fw),'accounts you follow'],['Total posts',nf(L.posts),'on your profile'],['Comments',nf(media.reduce((s,x)=>s+(+x.comments||0),0)),'latest 12 reels']]
     .map(([a,b,c])=>`<div class="lk"><small>${a}</small><b>${b}</b><span>${esc(c)}</span></div>`).join('');
-  const pts0=st.length?st:[{date:ds(new Date()),f:L.f}],W=600,H=150,fs=pts0.map(x=>+x.f||0),fmin=Math.min(...fs),fmax=Math.max(...fs,fmin+1),n=pts0.length,bw=W/n,rd=L.days||[],rmx=Math.max(1,...rd.map(x=>+x.reach||0));
-  const bars=L.insights?pts0.map((x,i)=>{const r=+(rd.find(y=>y.date===x.date)?.reach||0);return `<rect x="${(i*bw+bw*.15).toFixed(1)}" y="${(H-r/rmx*(H-20)).toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${(r/rmx*(H-20)).toFixed(1)}" rx="3" fill="#ff7a1a55"><title>${esc(x.date)}: reach ${r}</title></rect>`}).join(''):'';
-  const pts=fs.map((f,i)=>`${(n<2?W/2:i*bw+bw/2).toFixed(1)},${(H-12-(f-fmin)/(fmax-fmin)*(H-40)).toFixed(1)}`).join(' ');
-  $('lvC').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Followers by day">${bars}<polyline points="${pts}" fill="none" stroke="#3ddc6a" stroke-width="3" vector-effect="non-scaling-stroke"/>${pts0.map((x,i)=>`<circle cx="${n<2?W/2:i*bw+bw/2}" cy="${H-12-(fs[i]-fmin)/(fmax-fmin)*(H-40)}" r="3" fill="#3ddc6a"><title>${esc(x.date)}: ${x.f} followers</title></circle>`).join('')}</svg><div class="lg"><span><i style="background:#3ddc6a"></i>Followers ${nf(fs[0])} → ${nf(L.f)}</span>${L.insights?'<span><i style="background:#ff7a1a"></i>Daily reach</span>':''}</div>`;
+  const pts0=st.length?st:[{date:ds(new Date()),f:L.f}];$('lvC').innerHTML=lineChart(pts0.map(x=>({d:x.date,v:+x.f||0})),'Followers')+(L.insights&&(L.days||[]).length?lineChart(L.days.map(x=>({d:x.date,v:+x.reach||0})),'Daily reach',1):'');
   $('lvM').innerHTML=media.slice(0,6).map(x=>`<tr><td>${esc(fmtD(x.date))}</td><td class="cap">${String(x.link||'').startsWith('https://')?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc((x.cap||'Reel').slice(0,40))}</a>`:esc((x.cap||'Reel').slice(0,40))}</td><td>${nf(x.views)}</td><td>${nf(x.reach)}</td><td>${nf(+x.likes)}</td><td>${nf(+x.comments)}</td></tr>`).join('')||'<tr><td colspan="6" class="note">No posts yet.</td></tr>';
   drawComments()}
+// line chart with real axes: y = value (nice ticks + gridlines), x = dates; hover shows the exact value
+function niceTicks(lo,hi,n=4){if(lo===hi){lo=Math.max(0,lo-5);hi+=5}const raw=(hi-lo)/n,p=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(m=>m*p).find(m=>m>=raw);const a=Math.floor(lo/st)*st,b=Math.ceil(hi/st)*st,t=[];for(let v=a;v<=b+1e-9;v+=st)t.push(+v.toFixed(6));return t}
+function lineChart(P,name,bars){const W=640,H=230,ml=52,mr=18,mt=16,mb=40,pw=W-ml-mr,ph=H-mt-mb,vs=P.map(p=>p.v),T=niceTicks(bars?0:Math.min(...vs),Math.max(...vs)),y0=T[0],y1=T[T.length-1],n=P.length;
+  const X=i=>ml+(n<2?pw/2:i*pw/(n-1)),Y=v=>mt+ph-(v-y0)/((y1-y0)||1)*ph,lab=d=>new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  const step=Math.max(1,Math.ceil(n/6)),xi=P.map((_,i)=>i).filter(i=>i%step===0||i===n-1).filter((i,j,a)=>!(j===a.length-2&&a[j+1]-i<step*.6));
+  const grid=T.map(t=>`<line x1="${ml}" x2="${W-mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="#ffffff14"/><text x="${ml-8}" y="${Y(t)+4}" text-anchor="end" class="ax">${nf(t)}</text>`).join('');
+  const xs=xi.map(i=>`<line x1="${X(i)}" x2="${X(i)}" y1="${mt+ph}" y2="${mt+ph+5}" stroke="#ffffff40"/><text x="${X(i)}" y="${mt+ph+19}" text-anchor="middle" class="ax">${lab(P[i].d)}</text>`).join('');
+  const marks=bars?P.map((p,i)=>{const bw=Math.max(3,pw/n*.6);return `<rect x="${X(i)-bw/2}" y="${Y(p.v)}" width="${bw}" height="${mt+ph-Y(p.v)}" rx="3" fill="#ff7a1a"/>`}).join('')
+    :`<polyline points="${P.map((p,i)=>X(i)+','+Y(p.v)).join(' ')}" fill="none" stroke="#3ddc6a" stroke-width="2" stroke-linejoin="round"/>`+P.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="4" fill="#3ddc6a" stroke="#15151b" stroke-width="2"/>`).join('');
+  const hit=P.map((p,i)=>`<rect class="hz" x="${X(i)-Math.max(8,pw/n/2)}" y="${mt}" width="${Math.max(16,pw/n)}" height="${ph}" fill="transparent" data-t="${esc(lab(p.d))}: ${nf(p.v)} ${esc(name.toLowerCase())}" data-x="${X(i)}"/>`).join('');
+  return `<figure class="chart"><figcaption>${esc(name)}${n<3?' <span class="note">· a new point is added every day</span>':''}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name)} by day, ${P.length} days, latest ${nf(vs[vs.length-1])}">
+  ${grid}<line x1="${ml}" x2="${ml}" y1="${mt}" y2="${mt+ph}" stroke="#ffffff40"/><line x1="${ml}" x2="${W-mr}" y1="${mt+ph}" y2="${mt+ph}" stroke="#ffffff40"/>${xs}
+  <text x="14" y="${mt+ph/2}" transform="rotate(-90 14 ${mt+ph/2})" text-anchor="middle" class="at">${esc(name)}</text><text x="${ml+pw/2}" y="${H-4}" text-anchor="middle" class="at">Date</text>
+  ${marks}<line class="xh" x1="0" x2="0" y1="${mt}" y2="${mt+ph}" stroke="#ffffff66" stroke-dasharray="3 3" visibility="hidden"/>${hit}</svg><div class="tip" hidden></div></figure>`}
+$('lvC').addEventListener('pointermove',e=>{const r=e.target.closest('.hz'),f=e.target.closest('.chart');document.querySelectorAll('#lvC .chart').forEach(c=>{if(c!==f){c.querySelector('.tip').hidden=true;c.querySelector('.xh').setAttribute('visibility','hidden')}});if(!f)return;
+  const tip=f.querySelector('.tip'),xh=f.querySelector('.xh');if(!r){tip.hidden=true;xh.setAttribute('visibility','hidden');return}
+  xh.setAttribute('x1',r.dataset.x);xh.setAttribute('x2',r.dataset.x);xh.setAttribute('visibility','visible');tip.textContent=r.dataset.t;tip.hidden=false;const b=f.getBoundingClientRect();tip.style.left=Math.min(b.width-150,Math.max(0,e.clientX-b.left+12))+'px';tip.style.top=(e.clientY-b.top-34)+'px'});
+$('lvC').addEventListener('pointerleave',()=>document.querySelectorAll('#lvC .tip').forEach(t=>t.hidden=true));
 function ruleFor(t){t=String(t||'').toLowerCase();const R=(A.rules||[]).filter(r=>r.kw&&r.reply);return R.find(r=>r.kw!=='*'&&t.includes(String(r.kw).toLowerCase()))||R.find(r=>r.kw==='*')}
 function drawComments(){const cs=(LIVE?.comments||[]).slice(0,20);
   $('lvCm').innerHTML=cs.map(c=>{const r=ruleFor(c.text),st=c.replied?'<span class="chip s-posted">Replied ✓</span>':QD[c.id]?'<span class="chip s-sug">Reply queued ⏳</span>':'';return `<div class="cm"><div><b>@${esc(c.user||'someone')}</b> <small>${esc(String(c.ts||'').slice(0,10))} · ${esc(c.mcap||'')}</small><p>${esc(c.text)}</p></div>
