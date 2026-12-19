@@ -518,12 +518,12 @@ $('freset').onclick=async()=>{const s=S[cur]||{};if(s.custom){if(!confirmDel())r
 const confirmDel=()=>true;
 
 function askPost(k){const v=byKey(k);if(!v||!v.url)return toast('Add a video link first');cur=k;
-  $('askt').textContent=`"${v.title}" will be posted as a Reel on @devinventor2010 with its caption and hashtags, within about 1 hour (the next Meta sync). This can't be undone.`;$('ask').showModal()}
+  $('askt').textContent=`"${v.title}" will be posted as a Reel on @devinventor2010 with its caption and hashtags, within about 5 hours (the next Meta sync). This can't be undone.`;$('ask').showModal()}
 $('askno').onclick=()=>$('ask').close();
 $('askyes').onclick=async()=>{const k=cur,v=byKey(k),b=$('askyes');b.disabled=true;b.textContent='Approving…';
   try{if(!db)throw new Error('Open this dashboard in Claude (signed in)');
     await db.doc('queue/post_'+k).set({type:'post',key:k,url:v.url,cap:v.cap||'',cover:v.thumbUrl||'',at:Date.now()});
-    await save(k,{approved:{at:Date.now()}});$('ask').close();$('dlg').open&&$('dlg').close();confetti();toast('Approved ✓ It goes live on Instagram within 1 hour');
+    await save(k,{approved:{at:Date.now()}});$('ask').close();$('dlg').open&&$('dlg').close();confetti();toast('Approved ✓ It goes live on Instagram within 5 hours');
   }catch(e){toast('Not approved: '+(e?.message||e?.code||e))}
   b.disabled=false;b.textContent='Approve & post'};
 
@@ -645,11 +645,11 @@ $('tSave').onclick=async()=>{const k=$('tDay').value;if(!k)return toast('Pick a 
   try{cv._exp=1;drawThumb();const blob=await new Promise((r,j)=>{try{cv.toBlob(b=>b?r(b):j(new Error('Could not export')),'image/jpeg',.9)}catch(er){j(er)}});cv._exp=0;drawThumb();
     const a=await assets.upload(blob);if(await save(k,{thumbUrl:a.url,thumbId:a.id,thumbLayers:JSON.stringify(LY)}))toast('Thumbnail saved to the reel ✓')}catch(e){cv._exp=0;drawThumb();toast('Save failed: '+(e.message||e))}};
 
-// live Instagram stats + comments: official Meta Instagram API, synced into ig/live by the hourly cloud task
+// live Instagram stats + comments: official Meta Instagram API, synced into ig/live by the 5-hourly cloud task
 let LIVE=null,STATS=[],QD={};
 const nf=n=>n==null||isNaN(n)?'–':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':Math.round(n).toLocaleString('en-IN');
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
-function onLive(d){if(!d)return;LIVE=d;drawLive();drawGoals();
+function onLive(d){if(!d)return;LIVE=d;for(const h of d.hist||[]){if(!STATS.find(x=>x.date===h.date))STATS.push({...h})}STATS.sort((a,b)=>a.date<b.date?-1:1);drawLive();drawGoals();
   // mark reels the sync has posted
   for(const [k,p] of Object.entries(d.posted||{})){const s=S[k]||{};if(!s.posted)save(k,{posted:{at:p.at,id:p.id||'',link:p.link||''}}).catch(()=>{})}
   // keep one follower snapshot per day for the progression chart
@@ -657,7 +657,7 @@ function onLive(d){if(!d)return;LIVE=d;drawLive();drawGoals();
     db.doc('stats/'+t).set(r).catch(()=>{});STATS=[...STATS.filter(x=>x.date!==t),{date:t,...r}].sort((a,b)=>a.date<b.date?-1:1)}}
 function drawLive(){const L=LIVE;if(!L)return;const media=L.media||[],views=media.reduce((s,x)=>s+(+x.views||0),0),likes=media.reduce((s,x)=>s+(+x.likes||0),0);
   const st=STATS.slice(-30),f30=st.length?st[0].f:L.f,errs=Object.entries(L.errors||{});
-  $('lvMsg').innerHTML=`Live from Instagram (official Meta API) · updated ${esc(ago(L.at))} · updates every hour by itself`+(errs.length?`<br><b style="color:#ff6b6b">Not posted: ${errs.map(([k,e])=>esc((byKey(k)?.title||k)+' — '+e.msg)).join('; ')}</b>`:'');
+  $('lvMsg').innerHTML=`Live from Instagram (official Meta API) · updated ${esc(ago(L.at))} · updates every 5 hours by itself`+(errs.length?`<br><b style="color:#ff6b6b">Not posted: ${errs.map(([k,e])=>esc((byKey(k)?.title||k)+' — '+e.msg)).join('; ')}</b>`:'');
   $('lvK').innerHTML=[['Followers',nf(L.f),L.f-f30?(L.f-f30>0?'+':'')+(L.f-f30)+' since '+fmtD(st[0].date):'tracking daily'],L.insights?['Reel views',nf(views),'latest 6 reels']:['Likes',nf(likes),'latest 12 reels'],
     ['Following',nf(L.fw),'accounts you follow'],['Total posts',nf(L.posts),'on your profile'],['Comments',nf(media.reduce((s,x)=>s+(+x.comments||0),0)),'latest 12 reels']]
     .map(([a,b,c])=>`<div class="lk"><small>${a}</small><b>${b}</b><span>${esc(c)}</span></div>`).join('');
@@ -673,11 +673,11 @@ function drawComments(){const cs=(LIVE?.comments||[]).slice(0,20);
     ${st||`<div class="cr"><input aria-label="Reply" data-cid="${esc(c.id)}" value="${esc(r?r.reply:'')}" placeholder="Write a reply…"><button data-send="${esc(c.id)}">Reply</button></div>`}</div>`}).join('')||'<p class="note" style="margin:0">No comments yet.</p>'}
 async function reply(cid,msg){await db.doc('queue/reply_'+cid).set({type:'reply',cid,msg,at:Date.now()});QD[cid]=1}
 $('lvCm').addEventListener('click',async e=>{const b=e.target.closest('[data-send]');if(!b)return;const cid=b.dataset.send,inp=document.querySelector(`input[data-cid="${CSS.escape(cid)}"]`),msg=inp.value.trim();
-  if(!msg)return toast('Write a reply first');b.disabled=true;try{await reply(cid,msg);toast('Reply queued ✓ It is posted within 1 hour');drawComments()}catch(er){toast('Not saved: '+(er?.message||er));b.disabled=false}});
+  if(!msg)return toast('Write a reply first');b.disabled=true;try{await reply(cid,msg);toast('Reply queued ✓ It is posted within 5 hours');drawComments()}catch(er){toast('Not saved: '+(er?.message||er));b.disabled=false}});
 $('lvAuto').onclick=async()=>{const todo=(LIVE?.comments||[]).filter(c=>!c.replied&&!QD[c.id]&&ruleFor(c.text));
   if(!todo.length)return toast('No new comments match your rules. Add rules in Automation (use * to reply to every comment)');if(!confirm(`Queue replies to ${todo.length} comment(s) using your rules?`))return;
   let ok=0;for(const c of todo){try{await reply(c.id,ruleFor(c.text).reply);ok++}catch(e){}}toast(`Queued ${ok} repl${ok==1?'y':'ies'} ✓`);drawComments()};
-$('lvRef').onclick=()=>{drawLive();toast('Numbers refresh by themselves every hour')};setInterval(()=>LIVE&&drawLive(),60000);
+$('lvRef').onclick=()=>{drawLive();toast('Numbers refresh by themselves every 5 hours')};setInterval(()=>LIVE&&drawLive(),60000);
 
 // automation
 function drawRules(){$('rules').innerHTML=(A.rules||[]).map((r,i)=>`<div class="rule"><input aria-label="Keyword" data-i="${i}" data-k="kw" value="${esc(r.kw)}" placeholder="AI30"><input aria-label="Reply" data-i="${i}" data-k="reply" value="${esc(r.reply)}" placeholder="Sent you a DM! 🚀"><button data-del="${i}" aria-label="Remove rule">✕</button></div>`).join('')||'<p class="note" style="margin:0">No rules yet.</p>'}
@@ -715,7 +715,7 @@ redraw();drawRefsLib();drawTpl();drawAuto();drawRefs();drawThumb();setInterval(t
   }catch(e){clearTimeout(timer)}
   try{mcp=await claude.use('mcp')}catch(e){}
   if(db){try{const q=await db.collection('stats').get();STATS=q.docs.map(d=>({date:d.id,...d.data()})).sort((a,b)=>a.date<b.date?-1:1)}catch(e){}
-    db.doc('ig/live').onSnapshot(x=>{if(x.exists)onLive(x.data());else $('lvMsg').textContent='Waiting for the first Meta sync (runs every hour)…'},()=>{});
+    db.doc('ig/live').onSnapshot(x=>{if(x.exists)onLive(x.data());else $('lvMsg').textContent='Waiting for the first Meta sync (runs every 5 hours)…'},()=>{});
     db.collection('queue').onSnapshot(q=>{QD={};q.docs.forEach(d=>{const v=d.data();if(v.type==='reply')QD[v.cid]=1});drawComments()},()=>{})}
   try{assets=await claude.use('assets')}catch(e){}
 })();

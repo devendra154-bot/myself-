@@ -164,7 +164,7 @@ def main():
             days.append({'date': v.get('end_time', '')[:10], 'reach': v.get('value', 0)})
 
     rules = [r for r in (st.get('rules') or []) if str(r.get('kw') or '').strip() and str(r.get('reply') or '').strip()]
-    auto = st.get('aReply', True) and rules
+    auto = st.get('aReply') is True and rules  # owner replies to comments manually unless aReply is on
     comments, auto_n = [], 0
     for x in media[:10]:
         if not x['comments']:
@@ -187,7 +187,12 @@ def main():
     if auto_n:
         LOG.append(f'auto-replied to {auto_n} comment(s)')
 
-    live = {'at': int(time.time() * 1000), 'src': 'meta', 'f': acc.get('followers_count', 0), 'fw': acc.get('follows_count', 0),
+    # daily follower history for the dashboard graph (kept here so it grows even when the page is closed)
+    today = time.strftime('%Y-%m-%d', time.gmtime(time.time() + 19800))  # Asia/Kolkata
+    hist = [h for h in (prev.get('hist') or []) if h.get('date') != today]
+    hist.append({'date': today, 'f': acc.get('followers_count', 0), 'posts': acc.get('media_count', 0)})
+    hist = sorted(hist, key=lambda h: h['date'])[-90:]
+    live = {'hist': hist, 'at': int(time.time() * 1000), 'src': 'meta', 'f': acc.get('followers_count', 0), 'fw': acc.get('follows_count', 0),
             'posts': acc.get('media_count', 0), 'media': media, 'comments': comments[:30], 'days': days, 'insights': insights,
             'posted': posted, 'errors': errors, 'log': LOG[-10:]}
     json.dump(live, open(os.path.join(out, 'live.json'), 'w'), ensure_ascii=False)
