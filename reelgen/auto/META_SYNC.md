@@ -1,4 +1,4 @@
-# Meta sync (every 5 hours) for the DevInventor dashboard
+# daily Meta sync (about 8:45 PM IST) for the DevInventor dashboard
 
 Dashboard artifact slug `1a1179a0-fa42-4edd-8dc3-0816e65a391a` (claude-artifacts db tools). Keep this run SHORT: no web search, no other work.
 

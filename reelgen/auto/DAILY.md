@@ -32,12 +32,12 @@ The timetable is only a fallback. FIRST search the web for AI/tech news from the
    - a "▶ Watch video" link to URL
    - the full caption + hashtags in a box
    - a big orange button (a link styled as a button: background #ff7a1a, white bold text, padding 16px 28px, border-radius 12px) "✅ Approve & post on Instagram" -> https://claude.ai/artifact/4DhnTcML7wbuRS58DvGHc5#approve=<key>
-   - one line: "The button opens your dashboard; tap 'Approve & post' to confirm; it goes live within 5 hours. Don't want it? Just ignore this email."
+   - one line: "The button opens your dashboard; tap 'Approve & post' to confirm; it goes live at the next daily Meta sync (about 8:45 PM IST). Don't want it? Just ignore this email."
 4. If the db tools are missing, still send the email with the video link and caption.
 
 ## Instagram = official Meta API (Windsor is no longer used)
 - Stats, comment replies and posting go through the Meta API (graph.facebook.com; the proxy adds the token).
-- This daily run never posts. Posting happens only after the owner taps "Approve & post" (dashboard or email button), which queues `queue/post_<key>`; the Meta sync (every 5 hours) task (auto/META_SYNC.md) publishes it.
+- This daily run never posts. Posting happens only after the owner taps "Approve & post" (dashboard or email button), which queues `queue/post_<key>`; the daily Meta sync (about 8:45 PM IST) task (auto/META_SYNC.md) publishes it.
 - If Meta calls fail (token removed/expired), still email the reel to 2465devendra@gmail.com with the video link, caption and hashtags so the owner can post from the Instagram app.
 
 ## Comments
