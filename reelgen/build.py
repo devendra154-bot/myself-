@@ -38,7 +38,14 @@ LANG = "te"
 def tts(text, voice=None):
     voice = voice or VOICE
     key = hashlib.sha1(((text if voice == VOICE else voice + text) + ("" if LANG == "te" else LANG)).encode()).hexdigest()[:16]
+    if os.environ.get("TTS") == "omnivoice":  # free local voice (no ElevenLabs credits)
+        key = "ov" + hashlib.sha1((key + os.environ.get("OV_VOICE", "") + os.environ.get("OV_REF", "")).encode()).hexdigest()[:14]
     raw, wav = f"{OUT}/vo/{key}.mp3", f"{OUT}/vo/{key}.wav"
+    if not os.path.exists(wav) and os.environ.get("TTS") == "omnivoice":
+        os.makedirs(f"{OUT}/vo", exist_ok=True)
+        subprocess.run([os.environ.get("OV_PY", "/home/user/ov/bin/python"), "-W", "ignore", f"{HERE}/auto/ov_tts.py", raw + ".wav", text], check=True, capture_output=True)
+        trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw + ".wav", "-af", trim, "-ar", "44100", wav], check=True)
     if not os.path.exists(wav):
         body = json.dumps({"text": text, "model_id": "eleven_v3", "language_code": LANG,
                            "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}}).encode()
