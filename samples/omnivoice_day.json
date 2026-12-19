@@ -1,0 +1,66 @@
+[
+ {
+  "title": "Free AI voice — OmniVoice",
+  "pillar": "Series launch",
+  "why": "Series start: viewers follow to see every part. Ends with a send-to-friend ask (sends drive non-follower reach).",
+  "keyword": "VOICE",
+  "caption": "Free ga AI voice! 🎙️ OmniVoice tho 600+ languages lo matladinchandi.",
+  "tags": "#OmniVoice #AIVoice #AITelugu #TeluguTech",
+  "time": "19:00",
+  "day": 99,
+  "date": "2026-12-19",
+  "palette": [
+   "#ff7a3d",
+   "#6d4bff",
+   "#13c4a3",
+   "#ff8a4c"
+  ],
+  "badge": "FREE AI TOOL",
+  "style": "neon",
+  "styleName": "Teacher board (explainer)",
+  "postCaption": "30 rojullo AI nerchukundam! 🚀 rojuko reel, rojuko kotha skill. ee roju nunche modalu!\n\n💬 'AI30' ani comment cheyyandi\n🔔 Follow @devinventor2010 — roju Telugu lo AI\n\n#AITelugu30 #AITelugu #TeluguTech #LearnAITelugu #AIChallenge #30DaysChallenge",
+  "scenes": [
+   {
+    "k": "hook",
+    "pill": "FREE AI TOOL",
+    "lines": [
+     "AI voice kosam",
+     "**dabbulu** kadutunnara? 💸"
+    ],
+    "v": "AI voice కోసం డబ్బులు కడుతున్నారా? ఇక అవసరం లేదు!"
+   },
+   {
+    "k": "explain",
+    "a": "OmniVoice",
+    "b": "*Free* AI voice tool 🎙️",
+    "ex": "600+ languages, Telugu kuda",
+    "v": "OmniVoice అనేది ఒక free AI voice tool. ఇది Telugu తో సహా 600 కి పైగా languages లో మాట్లాడుతుంది."
+   },
+   {
+    "k": "steps",
+    "title": "Ela *use* cheyali ✅",
+    "items": [
+     {
+      "t": "Text type cheyyandi"
+     },
+     {
+      "t": "Voice select cheyyandi"
+     },
+     {
+      "t": "Generate — ready!"
+     }
+    ],
+    "v": "Text type చేయండి, voice select చేయండి, generate నొక్కండి. అంతే, మీ voice ready!"
+   },
+   {
+    "k": "cta",
+    "lines": [
+     "Ilanti **AI tools** kosam",
+     "follow cheyyandi 🚀"
+    ],
+    "button": "Comment VOICE 💬",
+    "v": "ఇలాంటి free AI tools కోసం VOICE అని comment చేయండి!"
+   }
+  ]
+ }
+]
