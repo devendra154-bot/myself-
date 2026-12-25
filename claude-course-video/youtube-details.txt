@@ -1,0 +1,30 @@
+TITLE
+Claude Course in Telugu | Zero to Pro in 6 Minutes | Projects, Artifacts, Skills, Claude Code
+
+DESCRIPTION
+Claude AI ni zero nunchi pro varaku step by step nerchukondi. Oke example: Amma pickles business. Chat, models, files, artifacts, projects, memory, research, connectors, skills, Cowork, Claude Code, limits, safety, 7-day plan.
+
+TIMESTAMPS
+0:00 - Intro
+0:17 - Claude ante enti?
+0:38 - First chat: ela adagali?
+1:02 - Ae model vaadali?
+1:25 - Files & photos ivvadam
+1:43 - Artifacts
+2:08 - Excel, PPT, Word files
+2:32 - Projects
+2:58 - Memory
+3:18 - Web Search & Research
+3:41 - Connectors
+4:01 - Skills
+4:23 - Cowork & Scheduled tasks
+4:45 - Claude Code
+5:08 - Limits & Safety
+5:31 - 7 days: Zero to Pro
+
+Mee first project ento comment lo raayandi!
+
+Features and plans can change. Check support.claude.com for the latest.
+Not affiliated with Anthropic. AI-generated voiceover.
+
+#ClaudeAI #TeluguTech #AITelugu #ClaudeCode #AITools

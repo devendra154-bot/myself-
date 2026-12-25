@@ -1,0 +1,571 @@
+1
+00:00:00,423 --> 00:00:02,277
+Claude open chesi, hi ani type chesi,
+
+2
+00:00:02,277 --> 00:00:03,384
+close chesesthunnara?
+
+3
+00:00:03,384 --> 00:00:06,304
+Aithe meeru 10% kuda vaadatledu!
+
+4
+00:00:06,304 --> 00:00:08,608
+Ee video lo zero nunchi pro varaku,
+
+5
+00:00:08,608 --> 00:00:10,224
+step by step nerchukundam.
+
+6
+00:00:10,224 --> 00:00:11,824
+Oke example tho veldam.
+
+7
+00:00:11,824 --> 00:00:13,824
+Amma intlo avakaya pachadi chestundi.
+
+8
+00:00:13,824 --> 00:00:15,744
+Daanni chinna business ga marchali.
+
+9
+00:00:15,744 --> 00:00:17,354
+Mana helper, Claude!
+
+10
+00:00:19,055 --> 00:00:23,108
+Claude ante Anthropic ane company tayaru chesina AI assistant.
+
+11
+00:00:23,108 --> 00:00:24,806
+ChatGPT, Gemini lantide.
+
+12
+00:00:24,806 --> 00:00:27,726
+Browser lo, phone app lo, computer app lo,
+
+13
+00:00:27,726 --> 00:00:28,824
+moodu chotla vaadochu.
+
+14
+00:00:28,824 --> 00:00:30,336
+First, FREE plan tho start cheyandi.
+
+15
+00:00:30,336 --> 00:00:33,904
+Chat, web search, files, kontha limit varaku free.
+
+16
+00:00:33,904 --> 00:00:37,384
+Konni advanced features ki matram paid plan kavali.
+
+17
+00:00:37,384 --> 00:00:38,554
+Avi evo nenu chepthu untanu.
+
+18
+00:00:40,156 --> 00:00:41,634
+Step 1, CHAT.
+
+19
+00:00:41,634 --> 00:00:43,874
+Pachadiki peru cheppu, ani adigithe,
+
+20
+00:00:43,874 --> 00:00:45,554
+edo common list vasthundi.
+
+21
+00:00:45,554 --> 00:00:46,674
+Ila adagandi.
+
+22
+00:00:46,674 --> 00:00:49,074
+Maa amma Guntur style avakaya chestundi.
+
+23
+00:00:49,074 --> 00:00:51,154
+Customers, city lo unde students.
+
+24
+00:00:51,154 --> 00:00:54,165
+Telugu touch unna 5 short names ivvu.
+
+25
+00:00:54,165 --> 00:00:55,934
+First answer daggara aagakandi.
+
+26
+00:00:55,934 --> 00:00:59,192
+Rendodi bagundi, inka simple chey, ani cheppandi.
+
+27
+00:00:59,192 --> 00:01:02,344
+Claude tho magic antha, ee follow-up lone undi!
+
+28
+00:01:04,004 --> 00:01:05,833
+Claude lo vere vere models untayi.
+
+29
+00:01:05,833 --> 00:01:07,807
+Deenni vehicles la anukondi.
+
+30
+00:01:07,807 --> 00:01:10,934
+HAIKU ante scooter. Fast, chinna panulaki.
+
+31
+00:01:10,934 --> 00:01:13,532
+SONNET ante car. Rojuvari panulaki.
+
+32
+00:01:13,532 --> 00:01:16,568
+OPUS ante lorry. Pedda, kashtamaina panulaki.
+
+33
+00:01:16,568 --> 00:01:18,928
+Paalu tevadaniki lorry akkarledu kada?
+
+34
+00:01:18,928 --> 00:01:22,168
+Heavy model vaadithe, mee limit kuda fast ga aipothundi.
+
+35
+00:01:22,168 --> 00:01:24,818
+Mee plan ni batti, kanipinche models marathayi.
+
+36
+00:01:26,470 --> 00:01:28,294
+Step 2, FILES.
+
+37
+00:01:28,294 --> 00:01:30,054
+Amma orders anni notebook lo raasthundi.
+
+38
+00:01:30,054 --> 00:01:32,694
+Aa page photo teesi, Claude ki ivvandi.
+
+39
+00:01:32,694 --> 00:01:34,134
+Deenni table ga marchu,
+
+40
+00:01:34,134 --> 00:01:36,827
+ae pachadi ekkuva ammudavuthondo cheppu, ani adagandi.
+
+41
+00:01:36,827 --> 00:01:38,934
+Table ready, answer kuda ready.
+
+42
+00:01:38,934 --> 00:01:41,307
+Kani handwriting ni thappuga chadavochu.
+
+43
+00:01:41,307 --> 00:01:43,344
+So numbers okasari meere check cheyandi.
+
+44
+00:01:44,946 --> 00:01:46,712
+Step 3, ARTIFACTS.
+
+45
+00:01:46,712 --> 00:01:47,944
+Chat lo text kaadu,
+
+46
+00:01:47,944 --> 00:01:50,244
+vaadagalige nijamaina vasthuvu tayaravuthundi.
+
+47
+00:01:50,244 --> 00:01:52,724
+Example, price calculator tayaru chey.
+
+48
+00:01:52,724 --> 00:01:56,345
+Jar size, quantity, delivery charge vesthe,
+
+49
+00:01:56,345 --> 00:01:57,224
+total raavali, ani cheppandi.
+
+50
+00:01:57,224 --> 00:02:00,027
+Chat pakkane calculator open avuthundi!
+
+51
+00:02:00,027 --> 00:02:02,328
+Colour marchu, WhatsApp button pettu,
+
+52
+00:02:02,328 --> 00:02:03,861
+ani chepthu improve cheyochu.
+
+53
+00:02:03,861 --> 00:02:05,794
+First adi meeku matrame kanipisthundi.
+
+54
+00:02:05,794 --> 00:02:08,471
+Share chesthene, vere vallu chudagalaru.
+
+55
+00:02:10,032 --> 00:02:13,256
+Artifacts tho paatu, ready-made files kuda teesukovachu.
+
+56
+00:02:13,256 --> 00:02:16,429
+Excel sheet, PPT, Word document, PDF.
+
+57
+00:02:16,429 --> 00:02:20,277
+Example, stall pettadaniki college permission kavali.
+
+58
+00:02:20,277 --> 00:02:21,969
+5 slides PPT chey,
+
+59
+00:02:21,969 --> 00:02:27,043
+product, price, safety, photos, contact, ani cheppandi.
+
+60
+00:02:27,043 --> 00:02:29,641
+File download chesi, mee laptop lo open cheyandi.
+
+61
+00:02:29,641 --> 00:02:31,651
+Chinna maarpulu meere chesukovachu.
+
+62
+00:02:33,253 --> 00:02:35,398
+Step 4, PROJECTS.
+
+63
+00:02:35,398 --> 00:02:38,171
+Prathi kotha chat lo, maa business idi,
+
+64
+00:02:38,171 --> 00:02:41,291
+maa prices ivi, ani malli malli cheppala?
+
+65
+00:02:41,291 --> 00:02:44,411
+Akkarledu! Amma Pickles ani oka project create cheyandi.
+
+66
+00:02:44,411 --> 00:02:48,332
+Price list, recipes, customer questions, andulo pettandi.
+
+67
+00:02:48,332 --> 00:02:53,089
+Polite ga, Telugu lo reply ivvu, ani instructions raayandi.
+
+68
+00:02:53,089 --> 00:02:54,848
+Ika aa project lo prathi chat ki,
+
+69
+00:02:54,848 --> 00:02:55,889
+ivanni munde telusu!
+
+70
+00:02:55,889 --> 00:02:58,059
+Free lo kuda konni projects chesukovachu.
+
+71
+00:02:59,855 --> 00:03:01,985
+Project okka business ni gurthupettukuntundi.
+
+72
+00:03:01,985 --> 00:03:04,899
+MEMORY matram, mimmalni gurthupettukuntundi.
+
+73
+00:03:04,899 --> 00:03:08,803
+Naaku answers Tanglish lo, short ga kavali, ani okasari chepthe,
+
+74
+00:03:08,803 --> 00:03:10,939
+next chats lo kuda adi use avvachu.
+
+75
+00:03:10,939 --> 00:03:13,138
+Em gurthundo settings lo chudochu.
+
+76
+00:03:13,138 --> 00:03:16,740
+Vaddu anukunte, memory OFF kuda cheyochu.
+
+77
+00:03:16,740 --> 00:03:17,789
+Control mee chethilone!
+
+78
+00:03:19,397 --> 00:03:21,609
+Step 5, WEB SEARCH.
+
+79
+00:03:21,609 --> 00:03:24,150
+Eeroju mamidikaya rate entha? lanti latest vishayalaki,
+
+80
+00:03:24,150 --> 00:03:25,690
+search ON cheyandi.
+
+81
+00:03:25,690 --> 00:03:27,590
+Inka deep ga kavalante, RESEARCH.
+
+82
+00:03:27,590 --> 00:03:29,830
+Idi paid plans lo vasthundi.
+
+83
+00:03:29,830 --> 00:03:33,503
+Chala websites chadivi, sources tho report isthundi.
+
+84
+00:03:33,503 --> 00:03:36,254
+Example, intlo food business ki license rules enti?
+
+85
+00:03:36,254 --> 00:03:40,881
+Report chadavandi, kani last lo official website lo confirm chesukondi.
+
+86
+00:03:42,505 --> 00:03:44,556
+Step 6, CONNECTORS.
+
+87
+00:03:44,556 --> 00:03:46,396
+Claude ni mee apps tho kalapadam.
+
+88
+00:03:46,396 --> 00:03:49,476
+Gmail, Google Drive, Calendar lantivi.
+
+89
+00:03:49,476 --> 00:03:51,716
+Ee week vachina order mails anni chusi,
+
+90
+00:03:51,716 --> 00:03:53,516
+pending list ivvu, ani adagochu.
+
+91
+00:03:53,516 --> 00:03:54,597
+Copy-paste avasarame ledu!
+
+92
+00:03:54,597 --> 00:03:55,157
+Okka jagratha.
+
+93
+00:03:55,157 --> 00:03:57,517
+Avasaramaina app matrame connect cheyandi.
+
+94
+00:03:57,517 --> 00:04:00,966
+Mail pampe mundu, okasari chadivi approve cheyandi.
+
+95
+00:04:02,568 --> 00:04:04,446
+Step 7, SKILLS.
+
+96
+00:04:04,446 --> 00:04:07,406
+Amma kotha helper ki okasari recipe nerpisthundi.
+
+97
+00:04:07,406 --> 00:04:09,446
+Tarvata prathi saari cheppakkarledu.
+
+98
+00:04:09,446 --> 00:04:10,526
+Skill kuda anthe.
+
+99
+00:04:10,526 --> 00:04:13,806
+Mana bill ela undali, logo ekkada, tax ela,
+
+100
+00:04:13,806 --> 00:04:15,486
+okasari skill ga save chesthe,
+
+101
+00:04:15,486 --> 00:04:17,822
+prathi saari same style lo bill vasthundi.
+
+102
+00:04:17,822 --> 00:04:18,923
+Theda gurthupettukondi.
+
+103
+00:04:18,923 --> 00:04:20,822
+PROJECT ante, vishayam teliyadam.
+
+104
+00:04:20,822 --> 00:04:23,513
+SKILL ante, pani chese paddhathi teliyadam.
+
+105
+00:04:24,913 --> 00:04:26,984
+Ippudu PRO level! COWORK.
+
+106
+00:04:26,984 --> 00:04:28,584
+Idi paid plans lo untundi.
+
+107
+00:04:28,584 --> 00:04:30,344
+Ikkada Claude answer matrame kaadu,
+
+108
+00:04:30,344 --> 00:04:33,114
+pedda panini step by step poorthi chestundi.
+
+109
+00:04:33,114 --> 00:04:34,824
+Example, 50 bills ichi,
+
+110
+00:04:34,824 --> 00:04:38,264
+month-wise kharchula sheet, oka summary tayaru chey, ani cheppandi.
+
+111
+00:04:38,264 --> 00:04:39,901
+Meeru vere pani chusukovachu.
+
+112
+00:04:39,901 --> 00:04:41,384
+Scheduled task kuda pettochu.
+
+113
+00:04:41,384 --> 00:04:44,727
+Prathi Monday udayam, last week sales report ready!
+
+114
+00:04:46,396 --> 00:04:49,247
+Next, CLAUDE CODE. Idi kuda paid.
+
+115
+00:04:49,247 --> 00:04:52,424
+Mee project files chadivi, code raasi, run chesi,
+
+116
+00:04:52,424 --> 00:04:54,260
+errors kuda fix chestundi.
+
+117
+00:04:54,260 --> 00:04:56,500
+Amma Pickles ki order website kavali.
+
+118
+00:04:56,500 --> 00:04:58,567
+First PLAN MODE lo, plan adagandi.
+
+119
+00:04:58,567 --> 00:05:01,499
+Plan nachithene, build cheyamanandi.
+
+120
+00:05:01,499 --> 00:05:03,920
+CLAUDE.md ani oka file untundi.
+
+121
+00:05:03,920 --> 00:05:05,400
+Mana project rules andulo raasthe,
+
+122
+00:05:05,400 --> 00:05:08,415
+prathi session lo Claude adi munde chaduvuthundi.
+
+123
+00:05:10,402 --> 00:05:11,543
+Limits gurinchi telusukondi.
+
+124
+00:05:11,543 --> 00:05:13,879
+Paid plans lo kuda, 5 hours ki oka limit,
+
+125
+00:05:13,879 --> 00:05:15,479
+week ki oka limit untundi.
+
+126
+00:05:15,479 --> 00:05:17,255
+Save cheyadaniki 3 tips.
+
+127
+00:05:17,255 --> 00:05:19,254
+Kotha topic ki KOTHA CHAT.
+
+128
+00:05:19,254 --> 00:05:20,735
+Chinna paniki CHINNA MODEL.
+
+129
+00:05:20,735 --> 00:05:22,824
+Questions anni OKE MESSAGE lo.
+
+130
+00:05:22,824 --> 00:05:23,995
+Safety kuda mukhyam.
+
+131
+00:05:23,995 --> 00:05:27,521
+OTP, password, bank details eppudu ivvakandi.
+
+132
+00:05:27,521 --> 00:05:31,192
+Claude kuda thappu cheppochu, important vishayalu check cheyandi.
+
+133
+00:05:32,699 --> 00:05:34,199
+Ippudu mee 7-day plan!
+
+134
+00:05:34,199 --> 00:05:36,019
+Day 1, chat, follow-ups.
+
+135
+00:05:36,019 --> 00:05:37,699
+Day 2, files, photos.
+
+136
+00:05:37,699 --> 00:05:39,159
+Day 3, oka artifact.
+
+137
+00:05:39,159 --> 00:05:41,369
+Day 4, mee first project.
+
+138
+00:05:41,369 --> 00:05:43,459
+Day 5, web search, connectors.
+
+139
+00:05:43,459 --> 00:05:45,159
+Day 6, oka skill.
+
+140
+00:05:45,159 --> 00:05:49,694
+Day 7, mee nijamaina pani okati, start to finish poorthi cheyandi.
+
+141
+00:05:49,694 --> 00:05:51,394
+Features, plans maruthu untayi.
+
+142
+00:05:51,394 --> 00:05:55,954
+Kani clear ga adagadam, check cheyadam, ee rendu eppatiki panikosthayi.
+
+143
+00:05:55,954 --> 00:05:59,644
+Mee first project ento comment lo raayandi. Thank you!
