@@ -1,0 +1,13 @@
+// node thumbnail-options.js <cutout.png> <outdir>
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const [,,ph,out]=process.argv,b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:720}});
+await p.goto('file://'+__dirname+'/video.html');const src='data:image/png;base64,'+fs.readFileSync(ph).toString('base64');
+const ol=(c,n)=>`filter:drop-shadow(${n}px 0 0 ${c}) drop-shadow(-${n}px 0 0 ${c}) drop-shadow(0 -${n}px 0 ${c})`;
+const L=(x,y,s,c,t,e='')=>`<div style="position:absolute;left:${x}px;top:${y}px;font-size:${s}px;line-height:1;color:${c};white-space:nowrap;${e}">${t}</div>`;
+const box=(x,y,s,bg,c,t,e='')=>L(x,y,s,c,t,`background:${bg};padding:14px 28px 18px;border-radius:10px;${e}`);
+const img=e=>`<img src="${src}" style="position:absolute;right:0;bottom:0;height:712px;${e}">`;
+const V={
+'1-white-notebook':[`#fff;background-image:linear-gradient(#dbe4f3 2px,transparent 2px),linear-gradient(90deg,#dbe4f3 2px,transparent 2px);background-size:48px 48px`,img('')+L(48,48,84,'#141a26','Complete')+box(44,150,190,'#ffd83d','#141a26','AI')+L(44,366,176,'#141a26','BASICS')+box(0,556,64,'#d5281e','#fff','9 minutes lo, Telugu lo','padding-left:48px;width:830px;height:164px;border-radius:0;line-height:2.1')],
+'2-dark-yellow':[`#0b0d14;background-image:radial-gradient(circle at 80% 45%,#2a4fa8 0,#0b0d14 52%)`,img(ol('#fff',4))+L(48,52,84,'#fff','Complete')+L(40,136,250,'#ffd83d','AI')+L(44,366,176,'#fff','BASICS')+box(0,556,64,'#ffd83d','#0b0d14','LLM  RAG  Agents  MCP','padding-left:48px;width:830px;height:164px;border-radius:0;line-height:2.1;word-spacing:22px')],
+'3-blue-white':[`#1557e6;background-image:linear-gradient(120deg,#0d3bb0,#2f7bff)`,img(ol('#fff',4))+box(48,52,64,'#fff','#1557e6','9 minutes lo')+L(40,162,240,'#fff','AI')+L(44,366,176,'#fff','BASICS')+box(0,556,64,'#0a1f57','#fff','Telugu lo, simple ga','padding-left:48px;width:830px;height:164px;border-radius:0;line-height:2.1')],
+'4-yellow-black':[`#ffd21f`,img(ol('#fff',4))+box(48,48,68,'#141a26','#fff','Zero nunchi')+L(40,160,240,'#d5281e','AI')+L(44,366,176,'#141a26','BASICS')+box(0,556,64,'#141a26','#ffd21f','LLM  RAG  Agents  MCP','padding-left:48px;width:830px;height:164px;border-radius:0;line-height:2.1;word-spacing:22px')]};
+for(const [n,[bg,h]] of Object.entries(V)){await p.evaluate(async h=>{document.body.innerHTML=h;await document.fonts.load('900 40px Bow');await document.querySelector('img').decode()},`<div style="position:absolute;width:1280px;height:720px;background:${bg};font-family:Bow;font-weight:900;letter-spacing:-.035em;overflow:hidden">${h}</div>`);await p.screenshot({path:`${out}/${n}.png`})}await b.close()})()
