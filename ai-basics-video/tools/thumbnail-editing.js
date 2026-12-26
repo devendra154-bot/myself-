@@ -1,0 +1,22 @@
+// node thumbnail-dark.js <cutout.png> <out.png>
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const [,,ph,out]=process.argv,b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:720}});
+const src='data:image/png;base64,'+fs.readFileSync(ph).toString('base64');
+const f=(n,file)=>`@font-face{font-family:${n};src:url(data:font/woff2;base64,${fs.readFileSync(__dirname+'/fonts/'+file).toString('base64')})}`;
+const word=(st)=>`<svg width=1280 height=720 style="position:absolute;inset:0"><defs><linearGradient id=wg x1=0 y1=0 x2=0 y2=1><stop offset=.55 stop-color="#fff"/><stop offset=1 stop-color="#e9e4da"/></linearGradient><filter id=ol x=-5% y=-20% width=110% height=140%><feMorphology in=SourceAlpha operator=erode radius=2.2 result=e /><feComposite in=SourceGraphic in2=e operator=out /></filter></defs><g transform="translate(38 320) skewY(-5.5)"><text font-family=M font-size=250 letter-spacing=-10 textLength=1200 lengthAdjust=spacingAndGlyphs ${st}>EDITING</text></g></svg>`;
+const shelf=[0,1,2,3].map(i=>`<div style="position:absolute;left:0;right:0;top:${i*118}px;height:9px;background:#a4937a"></div>`).join('')+[[20,60,26,56],[52,48,20,68],[78,66,24,50],[190,70,60,46],[30,186,90,46],[170,170,28,62],[204,182,22,50],[60,300,40,50],[150,290,90,60]].map(([x,y,w,h],i)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${['#c9b48d','#7c6a4f','#e0d3b8'][i%3]};border-radius:3px"></div>`).join('');
+await p.setContent(`<style>${f('M','montserrat-900.woff2')}${f('T','ramabhadra.woff2')}*{margin:0;box-sizing:border-box}body{width:1280px;height:720px;overflow:hidden;position:relative;font-family:M;background:#2b261d}div,img,svg{position:absolute}</style>
+<div style="inset:0;background:linear-gradient(90deg,#3a3326,#6a5d47 45%,#5a4e3b 70%,#40382b)"></div>
+<div style="inset:0;filter:blur(5px)">${[210,420,640,850].map(x=>`<div style="left:${x}px;top:0;width:3px;height:720px;background:#2d271d"></div>`).join('')}<div style="left:985px;top:300px;width:290px;height:420px;background:#4b402f;border:8px solid #8d7c62">${shelf}</div></div>
+<div style="inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,226,170,.28),transparent 45%),radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(8,7,4,.82) 95%)"></div>
+<div style="inset:0;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))">${word('fill="url(#wg)"')}</div>
+<img src="${src}" style="left:418px;bottom:-14px;height:640px;filter:drop-shadow(0 0 22px rgba(0,0,0,.6));-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent 99%)">
+<div style="inset:0;clip-path:inset(0 440px 430px 500px)">${word('fill="#fff" filter="url(#ol)" opacity=.8')}</div>
+<svg width=1280 height=720 style="left:0;top:0"><defs><linearGradient id=lp x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#b9b6b1"/><stop offset=.5 stop-color="#827f7b"/><stop offset=1 stop-color="#4c4a48"/></linearGradient><radialGradient id=gl><stop offset=.45 stop-color="#5aa2ff" stop-opacity=.95 /><stop offset=1 stop-color="#5aa2ff" stop-opacity=0 /></radialGradient></defs>
+<path d="M-20 408L432 352q26-3 30 22l58 366H-20z" fill="#1c1a18"/><path d="M-20 414L426 359q24-3 28 20l57 361H-20z" fill="url(#lp)"/>
+<circle cx=226 cy=520 r=120 fill="url(#gl)"/><circle cx=226 cy=520 r=74 fill="#fff"/><path d="M226 464q8 48 56 56-48 8-56 56-8-48-56-56 48-8 56-56z" fill="#1557e6"/><path d="M268 470q3 15 18 18-15 3-18 18-3-15-18-18 15-3 18-18z" fill="#f5b02e"/></svg>
+<div style="inset:0;background:linear-gradient(transparent 72%,rgba(5,4,2,.85))"></div>
+<div style="left:44px;top:34px;transform:rotate(-5.5deg);background:linear-gradient(#ffe9bd,#e9c88a);color:#3b2c12;font-size:44px;padding:8px 24px;border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,.5)">CLAUDE AI</div>
+<div style="right:44px;top:330px;text-align:right;font-size:82px;line-height:.92;letter-spacing:-3px;color:#fff;text-shadow:0 6px 16px rgba(0,0,0,.8)">SIMPLE<br><span style="color:#f7d9a0">GUIDE</span></div>
+<div style="left:250px;bottom:0;font:80px/1.35 T;color:#fff;text-shadow:0 4px 12px #000">తెలుగులో</div>
+<div style="right:150px;bottom:20px;background:#fff;color:#5a3d12;font-size:50px;line-height:1;padding:10px 22px;border-radius:10px">6 MINUTES</div>`);
+await p.evaluate(()=>Promise.all([document.fonts.load('40px M'),document.fonts.load('40px T','తె')]));await p.waitForTimeout(200);await p.screenshot({path:out});await b.close()})()

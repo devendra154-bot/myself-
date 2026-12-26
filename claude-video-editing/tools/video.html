@@ -1,0 +1,62 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Bow;src:url(fonts/figtree.woff2);font-weight:300 900}
+@font-face{font-family:Anek;src:url(fonts/anek.woff2);font-weight:100 800;font-stretch:75% 125%}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#fff}
+.sc{position:absolute;inset:0;font-family:Bow,Anek;color:#141a26;background:radial-gradient(circle at 100% 0,#dfebff 0,rgba(223,235,255,0) 760px),radial-gradient(circle at 0 100%,#fff0c2 0,rgba(255,240,194,0) 760px),#fff;overflow:hidden}
+.sc>.e{position:absolute;transform-origin:50% 50%}
+.b{font-family:Bow,Anek;font-weight:800;line-height:1.12;letter-spacing:-.015em}svg text{font-weight:800}.c{text-align:center}
+.card{background:#fff;color:#141a26;border:2px solid #d5dbe6;border-radius:14px;padding:30px 38px}
+.row{display:flex;align-items:center;justify-content:center;gap:20px;height:100%}
+#cap{position:absolute;left:0;right:0;bottom:52px;display:flex;justify-content:center;z-index:50}
+#cap span{background:#141a26;color:#fff;font:600 46px/1.2 Bow;padding:14px 32px 15px;border-radius:10px;max-width:1720px;text-align:center}
+#pg{position:absolute;left:0;bottom:0;height:8px;width:100%;display:flex;gap:5px;z-index:51}
+#pg i{height:100%;background:#dfe4ec;position:relative}#pg i b{position:absolute;left:0;top:0;bottom:0;background:#1557e6}
+svg{overflow:visible;display:block}
+</style><body><div id=root></div><div id=cap><span></span></div><div id=pg></div>
+<script>
+const I='#141a26',Y='#f5b02e',R='#d5281e',G='#0f8a50',B='#7fa6f5',V='#1557e6',A=V,W='#fff',M='#eaf0fd';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-(1-x)**3,back=x=>1+2.4*(x-1)**3+1.4*(x-1)**2;
+let D,SC=[],cur;
+/* time spec: beat.phrase, e.g. 2.1 = beat 2, second phrase */
+function at(s,b){if(b==null)return null;const i=Math.floor(b+1e-6),j=Math.round((b-i)*10);
+ const q=s.caps.filter(c=>c[0]>=s.beats[i]-.01&&c[0]<s.beats[i+1]-.01);return j==0?s.beats[i]:(q[j]?q[j][0]:s.beats[i+1])}
+function E(b,x,y,w,html,o={}){const d=document.createElement('div');d.className='e '+(o.k||'');d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;${o.s||''}`;d.innerHTML=html;cur.el.append(d);
+ const z={d,t0:b<0?-9:at(cur,b)+(o.d||0),t1:o.out==null?1e9:at(cur,o.out)+(o.od||0),fx:o.fx||'pop',bob:o.bob||0,rot:o.rot||0,ph:cur.els.length};cur.els.push(z);return d}
+const T=(b,x,y,w,t,sz,o={})=>E(b,x,y,w,t,{...o,k:(o.k||'')+' b',s:`font-size:${sz}px;`+(o.s||'')});
+const P=(b,x,y,w,t,sz,o={})=>E(b,x,y,w,t,{...o,s:`font-size:${sz}px;font-weight:700;line-height:1.2;`+(o.s||'')});
+const C=(b,x,y,w,h,t,o={})=>E(b,x,y,w,t,{...o,k:'card '+(o.k||''),s:`height:${h}px;`+(o.s||'')});
+const S=(b,x,y,w,h,vb,inner,o={})=>E(b,x,y,w,`<svg width=${w} height=${h} viewBox="0 0 ${vb}">${inner}</svg>`,o);
+const U=f=>cur.up.push(f);
+function scene(id,bg,f,fg){const s=D.find(s=>s.id==id);cur=Object.assign(s,{els:[],up:[],el:document.createElement('div')});s.el.className='sc';root.append(s.el);SC.push(s);
+ if(id!='hook'){E(-1,120,58,1680,`<div style="display:flex;align-items:baseline;gap:26px;border-bottom:3px solid #c3d6fb;padding-bottom:20px"><span style="color:${A};font-size:40px">${String(SC.length-1).padStart(2,'0')}</span>${s.title}</div>`,{k:'b',s:'font-size:58px'})}f(s)}
+/* ---- drawings ---- */
+const ai=()=>`<rect x=14 y=14 width=172 height=172 rx=36 fill=${A} /><text x=100 y=130 text-anchor=middle font-family=Bow font-size=86 fill=#fff>AI</text>`;
+const man=()=>`<circle cx=100 cy=60 r=44 fill=#3b465c /><path d="M20 200q0-84 80-84t80 84z" fill=#3b465c />`;
+const dosa=(c='#e0a04a',b=0)=>`<ellipse cx=200 cy=140 rx=190 ry=78 fill=#3a3654 /><rect x=380 y=126 width=130 height=26 rx=13 fill=${I} /><ellipse cx=200 cy=128 rx=182 ry=70 fill=#55507a /><ellipse cx=200 cy=126 rx=150 ry=54 fill=${c} /><path d="M200 126q22-10 24 4t-40 12-46-22 60-28 74 26-60 38-104-14" fill=none stroke=${b?'#2a1710':'#b9742a'} stroke-width=6 />${b?'<path d="M130 60q-20-30 0-56M200 50q-20-30 0-56M270 60q-20-30 0-56" stroke=#6b6780 stroke-width=12 fill=none stroke-linecap=round />':''}`;
+const mango=(c='#f6a81c')=>`<path d="M70 200C0 130 40 30 140 26c110-4 170 70 150 160s-140 120-220 14z" fill=${c} /><path d="M140 28q4-26 26-36" stroke=#6b4423 stroke-width=12 fill=none stroke-linecap=round /><path d="M160-4q50-40 100-6-50 34-100 6z" fill=${G} /><g fill=#c9780c><circle cx=200 cy=110 r=6 /><circle cx=232 cy=150 r=5 /><circle cx=180 cy=170 r=6 /><circle cx=130 cy=120 r=5 /><circle cx=220 cy=200 r=6 /></g>`;
+const umb=`<path d="M10 120C20 40 90 10 150 10s130 30 140 110q-24-24-46 0-24-24-48 0-24-24-46 0-24-24-48 0-22-24-46 0-22-24-46 0z" fill=${R} /><path d="M150 110v130q0 26 26 26t26-26" stroke=${I} stroke-width=12 fill=none stroke-linecap=round />`;
+const auto=`<path d="M20 150V60q0-40 50-40h150q50 0 70 60l20 70v40H20z" fill=${Y} /><path d="M20 60q0-44 50-44h150q40 0 58 44z" fill=${I} /><rect x=60 y=74 width=80 height=70 rx=8 fill=#fff /><path d="M166 74h100l22 70H166z" fill=#dff3ff /><rect x=20 y=160 width=290 height=14 fill=${G} /><circle cx=80 cy=196 r=32 fill=${I} /><circle cx=80 cy=196 r=12 fill=#fff /><circle cx=262 cy=196 r=32 fill=${I} /><circle cx=262 cy=196 r=12 fill=#fff />`;
+const bus=`<rect x=10 y=20 width=400 height=160 rx=22 fill=${R} /><rect x=10 y=120 width=400 height=16 fill=#fff /><g fill=#dff3ff><rect x=34 y=46 width=62 height=54 rx=8 /><rect x=108 y=46 width=62 height=54 rx=8 /><rect x=182 y=46 width=62 height=54 rx=8 /><rect x=256 y=46 width=62 height=54 rx=8 /><rect x=334 y=46 width=76 height=70 rx=8 /></g><circle cx=100 cy=184 r=32 fill=${I} /><circle cx=316 cy=184 r=32 fill=${I} /><circle cx=100 cy=184 r=12 fill=#fff /><circle cx=316 cy=184 r=12 fill=#fff />`;
+const wash=(e='E4')=>`<rect width=300 height=360 rx=26 fill=#fff stroke=#b9c3d4 stroke-width=4 /><rect width=300 height=80 rx=26 fill=#dfe6f5 /><rect x=170 y=18 width=104 height=46 rx=8 fill=${I} /><text x=222 y=54 text-anchor=middle font-family=Bow font-size=34 fill=${R}>${e}</text><circle cx=50 cy=41 r=18 fill=${B} /><circle cx=150 cy=215 r=108 fill=#b8c4de /><circle cx=150 cy=215 r=82 fill=${B} /><path d="M72 220q38-34 78 0t78 0a80 80 0 0 1-156 0z" fill=#fff opacity=.55 />`;
+const page=(l=6,c='#c9cfe4')=>`<path d="M0 14Q0 0 14 0h140l46 46v200q0 14-14 14H14q-14 0-14-14z" fill=#fff stroke=#b9c3d4 stroke-width=3 /><path d="M154 0v46h46z" fill=${c} />`+[...Array(l)].map((_,i)=>`<rect x=26 y=${66+i*30} width=${i%3==2?96:146} height=12 rx=6 fill=${c} />`).join('');
+const cart=`<path d="M0 20h40l40 120h150l34-90H54" stroke=${I} stroke-width=16 fill=none stroke-linejoin=round stroke-linecap=round /><circle cx=100 cy=180 r=20 fill=${I} /><circle cx=210 cy=180 r=20 fill=${I} />`;
+const mic=`<rect x=60 y=0 width=80 height=140 rx=40 fill=${R} /><path d="M24 90q0 88 76 88t76-88M100 178v44M56 224h88" stroke=${I} stroke-width=14 fill=none stroke-linecap=round />`;
+const tick=`<circle cx=40 cy=40 r=40 fill=${G} /><path d="M20 42l14 14 28-30" stroke=#fff stroke-width=10 fill=none stroke-linecap=round stroke-linejoin=round />`;
+const cross=`<circle cx=40 cy=40 r=40 fill=${R} /><path d="M26 26l28 28M54 26l-28 28" stroke=#fff stroke-width=10 stroke-linecap=round />`;
+const arrow=(c=I)=>`<path d="M0 30h120M90 4l32 26-32 26" stroke=${c} stroke-width=14 fill=none stroke-linecap=round stroke-linejoin=round />`;
+const num=(n,c)=>`<div class=b style="width:92px;height:92px;border-radius:50%;background:${A};color:#fff;font-size:46px;display:grid;place-items:center;flex:none">${n}</div>`;
+const chip=(t,bg,c,sz=54)=>{const d=bg==R||bg==V||bg==G,k=bg==I;return `<div class=b style="display:inline-block;background:${d?A:k?I:M};color:${d||k?W:I};border-radius:12px;padding:18px 34px;font-size:${sz}px;white-space:nowrap">${t}</div>`};
+
+/*SCENES*/</script><script src=scenes.js></script><script>
+function draw(s,t){for(const f of s.up)f(t);for(const z of s.els){const v=t>=z.t0&&t<z.t1+.22;z.d.style.visibility=v?'visible':'hidden';if(!v)continue;
+ const p=cl((t-z.t0)/.42);let o=cl((t-z.t0)/.28),x=0,y=0,k=1,cp='';if(z.fx=='pop'){k=.95+.05*eo(p);y=16*(1-eo(p))}else if(z.fx=='hit')k=1.07-.07*eo(p);else if(z.fx=='up')y=44*(1-eo(p));else if(z.fx=='left')x=-60*(1-eo(p));else if(z.fx=='wipe')cp=`inset(-50% ${100-100*eo(cl((t-z.t0)/.8))}% -50% 0)`;else if(z.fx=='cut')o=1;
+ if(z.t0<0)o=1;if(t>z.t1){o*=1-(t-z.t1)/.22}z.d.style.opacity=o;z.d.style.clipPath=cp||'none';z.d.style.transform=`${z.xf||''} translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(0deg) scale(${k.toFixed(4)})`}}
+function seek(t){let i=SC.findIndex(s=>t<s.end);if(i<0)i=SC.length-1;SC.forEach((s,j)=>{s.el.style.display='none'});const s=SC[i];s.el.style.display='block';s.el.style.zIndex=2;draw(s,t);
+ const p=cl((t-s.start)/.5);if(i&&p<1){const q=SC[i-1];q.el.style.display='block';q.el.style.zIndex=1;draw(q,q.end-.01);s.el.style.clipPath=`inset(0 0 0 ${100-100*eo(p)}%)`}else s.el.style.clipPath='none';
+ const c=s.caps.find(c=>t>=c[0]-.05&&t<c[1]-.05),sp=cap.firstChild;sp.textContent=c?c[2]:'';cap.style.visibility=c?'visible':'hidden';
+ [...pg.children].forEach((e,j)=>e.firstChild.style.width=100*cl((t-SC[j].start)/(SC[j].end-SC[j].start))+'%')}
+async function init(d){D=d;
+ // cap rows arrive as [start,text,end] -> normalise
+ D.forEach(s=>s.caps=s.caps.map(c=>typeof c[1]=='string'?[c[0],c[2],c[1]]:c));
+ await Promise.all([document.fonts.load('800 40px Bow'),document.fonts.load('700 40px Anek')]);build();D.forEach(s=>{const i=document.createElement('i');i.style.flex=s.end-s.start;i.innerHTML='<b></b>';pg.append(i)});seek(0)}
+</script>

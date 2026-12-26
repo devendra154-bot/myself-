@@ -1,0 +1,515 @@
+1
+00:00:00,373 --> 00:00:02,689
+Ee video ni edit chesindi evaro telusa?
+
+2
+00:00:02,689 --> 00:00:04,339
+Human editor kaadu.
+
+3
+00:00:04,339 --> 00:00:05,439
+CLAUDE!
+
+4
+00:00:05,439 --> 00:00:07,973
+Graphics, captions, music, timing,
+
+5
+00:00:07,973 --> 00:00:09,783
+anni CODE tho tayarayyayi.
+
+6
+00:00:09,783 --> 00:00:12,133
+Editing software open kuda cheyaledu!
+
+7
+00:00:12,133 --> 00:00:15,013
+Idi ela pani chestundi, meeru ela cheyali,
+
+8
+00:00:15,013 --> 00:00:16,932
+deentho EARNING ela start cheyali,
+
+9
+00:00:16,932 --> 00:00:18,499
+anni simple ga chuddam.
+
+10
+00:00:20,099 --> 00:00:21,199
+First oka nijam.
+
+11
+00:00:21,199 --> 00:00:23,499
+Claude manala video chusi, sound vinadu.
+
+12
+00:00:23,499 --> 00:00:25,083
+Mari ela edit chestundi?
+
+13
+00:00:25,083 --> 00:00:29,003
+Step 1, maatalanni TEXT ga marathayi, time tho saha.
+
+14
+00:00:29,003 --> 00:00:35,089
+Step 2, Claude aa text chadivi, cuts decide chestundi.
+
+15
+00:00:35,089 --> 00:00:38,560
+Step 3, graphics, captions kosam CODE raasthundi.
+
+16
+00:00:38,560 --> 00:00:43,280
+Step 4, tools aa code ni final video ga marusthayi.
+
+17
+00:00:43,280 --> 00:00:45,520
+Ante Claude oka DIRECTOR.
+
+18
+00:00:45,520 --> 00:00:48,165
+Nijamaina kathera, tools chethilo untundi!
+
+19
+00:00:49,641 --> 00:00:50,955
+Naalugu tools chaalu.
+
+20
+00:00:50,955 --> 00:00:54,591
+CLAUDE CODE, idi brain. Deeniki paid plan kavali.
+
+21
+00:00:54,591 --> 00:00:57,641
+WHISPER, maatalni text ga marusthundi.
+
+22
+00:00:57,641 --> 00:01:01,241
+FFMPEG, video ni cut chesi join chestundi.
+
+23
+00:01:01,241 --> 00:01:02,500
+Ee rendu free.
+
+24
+00:01:02,500 --> 00:01:05,126
+HYPERFRAMES, leda REMOTION.
+
+25
+00:01:05,126 --> 00:01:07,994
+Ivi code ni motion graphics ga marusthayi.
+
+26
+00:01:07,994 --> 00:01:09,687
+HyperFrames open source.
+
+27
+00:01:09,687 --> 00:01:13,217
+Remotion ki, pedda companies aithe license chusukovali.
+
+28
+00:01:14,993 --> 00:01:16,303
+Setup ki bhayapadakandi.
+
+29
+00:01:16,303 --> 00:01:17,716
+Computer lo oka FOLDER cheyandi.
+
+30
+00:01:17,716 --> 00:01:19,837
+Andulo raw video, logo, photos pettandi.
+
+31
+00:01:19,837 --> 00:01:23,864
+Aa folder lo Claude Code open chesi, ila cheppandi.
+
+32
+00:01:23,864 --> 00:01:26,357
+Video editing ki kavalsina tools check chey,
+
+33
+00:01:26,357 --> 00:01:29,044
+lenivi ela install cheyalo cheppu.
+
+34
+00:01:29,044 --> 00:01:31,727
+Install chese mundu, permission aduguthundi.
+
+35
+00:01:31,727 --> 00:01:33,387
+Official tool ena ani chusi, appude YES cheppandi.
+
+36
+00:01:33,387 --> 00:01:37,324
+Original video ki oka copy, BACKUP ga unchandi.
+
+37
+00:01:38,761 --> 00:01:40,121
+Ippudu example.
+
+38
+00:01:40,121 --> 00:01:42,414
+Kiran anna ki bike repair shop undi.
+
+39
+00:01:42,414 --> 00:01:46,121
+Chain ela clean cheyalo, phone lo 12 min video teesadu.
+
+40
+00:01:46,121 --> 00:01:48,841
+Madhyalo customer vachadu, phone mogindi,
+
+41
+00:01:48,841 --> 00:01:50,681
+oke maata moodu saarlu cheppadu.
+
+42
+00:01:50,681 --> 00:01:54,001
+Manaki kavalsindi, 60 seconds vertical REEL.
+
+43
+00:01:54,001 --> 00:01:57,731
+Clean cuts, captions, tool names, shop logo.
+
+44
+00:01:59,157 --> 00:02:00,904
+Kani mundu RECORDING!
+
+45
+00:02:00,904 --> 00:02:04,245
+Audio clear ga lekapothe, text thappu vasthundi.
+
+46
+00:02:04,245 --> 00:02:06,917
+Text thappaithe, cuts kuda thappe.
+
+47
+00:02:06,917 --> 00:02:09,037
+Mic daggaraga pettandi. Fan OFF cheyandi.
+
+48
+00:02:09,037 --> 00:02:10,997
+Thappu maatladithe, 2 seconds aagi, malli cheppandi.
+
+49
+00:02:10,997 --> 00:02:15,327
+Aa GAP tho, thappu take teeseyadam easy.
+
+50
+00:02:16,953 --> 00:02:18,880
+Video edit chey, ani okka line chepthe,
+
+51
+00:02:18,880 --> 00:02:21,166
+Claude GUESS chestundi. Meeku nachadu.
+
+52
+00:02:21,166 --> 00:02:22,266
+Aidu vishayalu cheppandi.
+
+53
+00:02:22,266 --> 00:02:24,828
+GOAL, 60 seconds reel.
+
+54
+00:02:24,828 --> 00:02:26,886
+AUDIENCE, kotha bike owners.
+
+55
+00:02:26,886 --> 00:02:30,110
+STYLE, white background, blue titles.
+
+56
+00:02:30,110 --> 00:02:32,789
+KEEP, chain clean chese steps.
+
+57
+00:02:32,789 --> 00:02:36,695
+REMOVE, silence, repeats, phone sound.
+
+58
+00:02:36,695 --> 00:02:38,410
+Last lo oka MAGIC LINE.
+
+59
+00:02:38,410 --> 00:02:40,826
+Edit chese mundu, naaku PLAN chupinchu.
+
+60
+00:02:40,826 --> 00:02:43,740
+Ee okka line, chala time save chestundi!
+
+61
+00:02:45,218 --> 00:02:46,317
+Mundu CUTS.
+
+62
+00:02:46,317 --> 00:02:48,738
+Claude oka CUT LIST isthundi.
+
+63
+00:02:48,738 --> 00:02:52,138
+Ae second nunchi ae second varaku unchali, enduku, ani.
+
+64
+00:02:52,138 --> 00:02:55,831
+Kiran anna moodu saarlu cheppina maatalo, BEST TAKE unchuthundi.
+
+65
+00:02:55,831 --> 00:02:59,438
+Phone mogina bhagam, silence, anni OUT!
+
+66
+00:02:59,438 --> 00:03:01,365
+Meeru list chadivi, OK cheppandi.
+
+67
+00:03:01,365 --> 00:03:03,788
+Ikkada thappu pattukunte, tarvata pani miguluthundi.
+
+68
+00:03:05,233 --> 00:03:06,993
+Tarvata CAPTIONS.
+
+69
+00:03:06,993 --> 00:03:08,673
+Maata time munde telusu kabatti,
+
+70
+00:03:08,673 --> 00:03:10,194
+prathi word sync cheyadam easy.
+
+71
+00:03:10,194 --> 00:03:12,515
+Kani Tanglish lo spelling thappulu vasthayi.
+
+72
+00:03:12,515 --> 00:03:14,455
+So oka NAMES LIST ivvandi.
+
+73
+00:03:14,455 --> 00:03:19,355
+Kiran, chain lube, sprocket, ilage raayali, ani.
+
+74
+00:03:19,355 --> 00:03:20,888
+2 lines kante ekkuva vaddu.
+
+75
+00:03:20,888 --> 00:03:23,182
+Phone lo chadavagaligentha peddaga undali.
+
+76
+00:03:24,671 --> 00:03:26,618
+Ippudu MOTION GRAPHICS.
+
+77
+00:03:26,618 --> 00:03:30,191
+Brush ani cheppagane, brush peru screen meeda raavali.
+
+78
+00:03:30,191 --> 00:03:34,271
+Step 1, 2, 3, number tho kanipinchali.
+
+79
+00:03:34,271 --> 00:03:37,002
+Ivanni web page laaga, code tho tayaravuthayi.
+
+80
+00:03:37,002 --> 00:03:40,190
+Colour nachaleda? Okka line chepthe chaalu,
+
+81
+00:03:40,190 --> 00:03:41,502
+anni chotla maruthundi!
+
+82
+00:03:41,502 --> 00:03:42,862
+Oka rule gurthupettukondi.
+
+83
+00:03:42,862 --> 00:03:44,912
+Oka screen meeda, OKE IDEA.
+
+84
+00:03:44,912 --> 00:03:48,103
+Effects ekkuvaithe, video cartoon la untundi.
+
+85
+00:03:49,949 --> 00:03:52,415
+MUSIC, maata kante thakkuvaga undali.
+
+86
+00:03:52,415 --> 00:03:55,482
+Voice vachinappudu, music thagginchu, ani cheppandi.
+
+87
+00:03:55,482 --> 00:03:57,459
+Deenne DUCKING antaru.
+
+88
+00:03:57,459 --> 00:04:00,422
+Cinema song vaadakandi, COPYRIGHT samasya vasthundi.
+
+89
+00:04:00,422 --> 00:04:04,292
+YouTube Audio Library lanti chota, licence chusi teesukondi.
+
+90
+00:04:05,772 --> 00:04:08,532
+Mari ONE SHOT lo perfect vasthunda?
+
+91
+00:04:08,532 --> 00:04:11,172
+Nijam cheppalante, first version oka DRAFT matrame.
+
+92
+00:04:11,172 --> 00:04:15,185
+Ee video kuda, check chesi, fix chesina tarvathe vachindi!
+
+93
+00:04:15,185 --> 00:04:17,772
+Feedback ila ivvakandi. Baaledu, marchu.
+
+94
+00:04:17,772 --> 00:04:22,621
+Ila ivvandi. 0:12 daggara, title logo meeda paduthondi.
+
+95
+00:04:22,621 --> 00:04:24,512
+TIME, PROBLEM, SOLUTION.
+
+96
+00:04:24,512 --> 00:04:27,285
+Ee moodu chepthe, fix fast ga vasthundi.
+
+97
+00:04:27,285 --> 00:04:30,762
+Final ga, motham video ni sound tho MEERE chudandi.
+
+98
+00:04:32,348 --> 00:04:33,559
+Claude ki baaga vachevi.
+
+99
+00:04:33,559 --> 00:04:37,176
+Talking videos, explainers, captions, repeat ayye panulu.
+
+100
+00:04:37,176 --> 00:04:38,629
+Human kavalsinavi.
+
+101
+00:04:38,629 --> 00:04:41,006
+Pelli video lo EMOTION, comedy timing,
+
+102
+00:04:41,006 --> 00:04:44,879
+cinema colour, ae shot gundeki thaguluthundo, adi mee TASTE!
+
+103
+00:04:46,411 --> 00:04:47,428
+Ippudu EARNING.
+
+104
+00:04:47,428 --> 00:04:49,291
+Client, Claude ki dabbulu ivvadu.
+
+105
+00:04:49,291 --> 00:04:51,078
+Thana PROBLEM solve aithe isthadu.
+
+106
+00:04:51,078 --> 00:04:52,798
+Ilanti SERVICES ivvochu.
+
+107
+00:04:52,798 --> 00:04:54,127
+Shops ki reels.
+
+108
+00:04:54,127 --> 00:04:56,531
+Teachers ki, long class nunchi short clips.
+
+109
+00:04:56,531 --> 00:04:58,459
+Podcast ki captions.
+
+110
+00:04:58,459 --> 00:05:00,547
+Real estate ki property videos.
+
+111
+00:05:00,547 --> 00:05:03,473
+Mundu mee area lo oka shop ki, oka SAMPLE cheyandi.
+
+112
+00:05:03,473 --> 00:05:04,947
+BEFORE, AFTER chupinchandi.
+
+113
+00:05:04,947 --> 00:05:06,077
+Ade mee PORTFOLIO!
+
+114
+00:05:07,698 --> 00:05:09,031
+PRICE ela cheppali?
+
+115
+00:05:09,031 --> 00:05:13,751
+Mee time, tools kharchu, revisions, moodu kalapandi.
+
+116
+00:05:13,751 --> 00:05:16,111
+Enni revisions free ani munde raasukondi.
+
+117
+00:05:16,111 --> 00:05:19,168
+Oka nelalo lakshalu vasthayi ani cheppithe nammakandi.
+
+118
+00:05:19,168 --> 00:05:23,098
+Income, mee SKILL, clients, quality meeda untundi.
+
+119
+00:05:23,098 --> 00:05:25,660
+Client video vaade mundu PERMISSION teesukondi.
+
+120
+00:05:25,660 --> 00:05:29,363
+AI voice leda nijamla kanipinche AI scenes unte,
+
+121
+00:05:29,363 --> 00:05:31,643
+YouTube lo DISCLOSE cheyalemo chudandi.
+
+122
+00:05:33,334 --> 00:05:35,442
+Ika mee vanthu! Chinnaga start cheyandi.
+
+123
+00:05:35,442 --> 00:05:37,379
+TODAY, 1 minute video record cheyandi.
+
+124
+00:05:37,379 --> 00:05:40,295
+TOMORROW, cuts, captions matrame cheyandi.
+
+125
+00:05:40,295 --> 00:05:42,615
+Ee WEEK lo, graphics add cheyandi.
+
+126
+00:05:42,615 --> 00:05:45,675
+NEXT WEEK, oka shop ki sample ivvandi.
+
+127
+00:05:45,675 --> 00:05:47,815
+Claude SPEED isthundi. TASTE matram meede!
+
+128
+00:05:47,815 --> 00:05:49,235
+Mee first video deni gurinchi?
+
+129
+00:05:49,235 --> 00:05:51,104
+Comment lo raayandi. Thank you!
