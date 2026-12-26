@@ -5,12 +5,17 @@ export const SUBS = [ // subtitles, in the lower bar
   [1.2, 4.35, 'Every great thing starts as a spark.'], [5.95, 8.5, 'This one is Claude Opus 5.6.'], [9.9, 11.2, 'It writes the code.'], [11.3, 13.2, 'Then it checks its own work.'],
   [15.9, 17.8, 'It sees in three dimensions,'], [17.85, 19.9, 'and builds what it sees.'], [20.2, 22.05, 'From an entire skyline'], [22.15, 24.4, 'down to the atoms inside it.'],
   [38.0, 39.1, 'And the price?'], [39.5, 40.85, 'Exactly the same.']];
-// Tanglish cut: index.html?lang=ta
+// Tamil-English cut: index.html?lang=ta
 const SUBS_TA = [
   [1.2, 4.75, 'Ovvoru periya vishayamum oru spark-la dhaan start aagum.'], [5.95, 8.6, 'Idhu dhaan Claude Opus 5.6.'], [9.9, 11.3, 'Code-a adhuve ezhudhum.'], [11.4, 13.6, 'Apparam, adhuve check pannum.'],
   [15.9, 17.75, 'Three dimensions-la paakkum.'], [17.8, 20.0, 'Paaththadha appadiye build pannum.'], [20.2, 22.1, 'Oru full skyline-la irundhu'], [22.2, 24.6, 'adhukkulla irukkura atoms varaikkum.'],
   [37.9, 39.4, 'Aana price enna?'], [39.5, 40.9, 'Adhe pazhaya price dhaan.']];
-const TA = new URLSearchParams(location.search).get('lang') === 'ta', LINES = TA ? SUBS_TA : SUBS, ASK = TA ? 'Neenga enna build panna poreenga?' : 'What will you build?';
+// Telugu-English cut: index.html?lang=te
+const SUBS_TE = [
+  [1.2, 4.75, 'Prathi goppa vishayam oka spark thone start avuthundi.'], [5.95, 8.6, 'Idhe Claude Opus 5.6.'], [9.9, 11.35, 'Code adhe raasthundi.'], [11.4, 13.6, 'Tharvatha, adhe check chesthundi.'],
+  [15.9, 17.75, 'Three dimensions lo choosthundi.'], [17.8, 20.0, 'Choosindi alaage build chesthundi.'], [20.2, 22.1, 'Oka full skyline nunchi'], [22.2, 24.6, 'dhaani lopala unna atoms varaku.'],
+  [37.9, 39.4, 'Mari, price entha?'], [39.5, 40.9, 'Adhe paatha price.']];
+const LANG = new URLSearchParams(location.search).get('lang'), LINES = { ta: SUBS_TA, te: SUBS_TE }[LANG] || SUBS, ASK = { ta: 'Neenga enna build panna poreenga?', te: 'Meeru em build chesthaaru?' }[LANG] || 'What will you build?';
 async function init() {
   for (const [n, f, w, s] of [['Serif4', 'source-serif-4-latin-400-normal', '400', 'normal'], ['Serif4', 'source-serif-4-latin-700-normal', '700', 'normal'], ['Serif4', 'source-serif-4-latin-400-italic', '400', 'italic'], ['Mono', 'jetbrains-mono-latin-600-normal', '600', 'normal']]) { const ff = new FontFace(n, `url(fonts/${f}.woff2)`, { weight: w, style: s }); await ff.load(); document.fonts.add(ff); }
   const cv = document.getElementById('c'); cv.width = W; cv.height = H;

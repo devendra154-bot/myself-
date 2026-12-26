@@ -32,5 +32,9 @@ Needs Node, Playwright with Chromium, ffmpeg.
 
 Picture: three.js and hand-written shaders, no stock footage. Voice, music and effects: ElevenLabs. Fonts: Source Serif 4, JetBrains Mono (SIL OFL).
 
-## Tanglish cut
-`opus-5-6-film-tanglish.mp4`: same picture, Tamil-English narration, subtitles and closing line. Rebuild with `bash mix.sh ta` and `FILM_LANG=ta node render.cjs film 0 1080 silent_ta.mp4`, then join with `audio/mix_ta.wav` as above.
+## Other languages
+Same picture; narration, subtitles and closing line change.
+- `opus-5-6-film-telugu-english.mp4` (language code `te`)
+- `opus-5-6-film-tamil-english.mp4` (language code `ta`)
+
+Rebuild with `bash mix.sh te` and `FILM_LANG=te node render.cjs film 0 1080 silent_te.mp4`, then join with `audio/mix_te.wav` as above.
