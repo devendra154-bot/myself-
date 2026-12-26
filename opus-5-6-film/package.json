@@ -1,0 +1,1 @@
+{ "name": "opus-5-6-film", "private": true, "scripts": { "build": "esbuild src/main.js --bundle --minify --outfile=bundle.js", "render": "node render.cjs film" }, "dependencies": { "three": "0.180.0", "esbuild": "^0.25.0" } }

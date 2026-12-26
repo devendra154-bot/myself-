@@ -1,0 +1,33 @@
+# Claude Opus 5.6: a 45-second film
+
+`opus-5-6-film.mp4`: 1920×1080, 2.39:1 picture, 24 fps, stereo, English narration with subtitles in the lower bar.
+Independent fan film, not made by Anthropic.
+
+| Time | Shot | Transition out |
+|---|---|---|
+| 0–5 | A spark falls toward black water | It touches the water and bursts |
+| 5–9 | 52,000 embers form the title | Fly through the "5" into white |
+| 9–15 | A city built from code; a scan checks it | Two code towers become two bridge towers |
+| 15–22.9 | Bridge: ink drawing, solid, dawn to night | Dive into the tower beacon |
+| 22.9–27 | Flight through a crystal lattice | Into an atom's core, flash |
+| 27–37.5 | Three rolling counters | Cuts on the score's downbeats, then silence |
+| 37.5–41 | The price | The spark hits the water again |
+| 41–45 | Title | Fade |
+
+## Claims and source
+All from Anthropic's announcement of December 21, 2026: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+- AA Intelligence Index v5.1: Opus 5.5 55, Opus 5.6 65
+- AutomationBench 1.5: 27.0% to 63.0%
+- BenchCAD 2.1 (with tools): 65.3% to 91.4%
+- "Doing more to check its work"; improvements in vision and spatial awareness; same price as Opus 5.5
+- API price: $4 per million input tokens, $20 per million output tokens
+
+## Rebuild
+Needs Node, Playwright with Chromium, ffmpeg.
+
+    npm install && npm run build
+    bash mix.sh
+    node render.cjs film 0 1080 silent.mp4
+    ffmpeg -i silent.mp4 -i audio/mix.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart opus-5-6-film.mp4
+
+Picture: three.js and hand-written shaders, no stock footage. Voice, music and effects: ElevenLabs. Fonts: Source Serif 4, JetBrains Mono (SIL OFL).
