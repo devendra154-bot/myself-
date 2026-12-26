@@ -1,5 +1,5 @@
 # glyph outlines for the 3D logo + word cues from the voice timings
-import json,sys,re
+import json,sys,re,pathops  # pip install skia-pathops (removes self-crossing outlines)
 sys.path.insert(0,'../../channel-logo/dev-talks/tools')
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -20,7 +20,7 @@ def line(t,top,width,gap):
             th=h*.235;s=(h-3*th)/2
             for i,f in enumerate((1,.7,1)): out.append(dict(c='E%d'%i,x=l*k,y=top+i*(th+s),w=w*k*f,h=th))
             continue
-        p=SVGPathPen(gs);gs[cm[ord(c)]].draw(TransformPen(p,(k,0,0,-k,o*k,top+h)));out.append(dict(c=c,d=p.getCommands()))
+        q=pathops.Path();gs[cm[ord(c)]].draw(TransformPen(q.getPen(glyphSet=gs),(k,0,0,-k,o*k,top+h)));q.simplify();p=SVGPathPen(None);q.draw(p);out.append(dict(c=c,d=p.getCommands()))
     return out,h
 a,h=line('DEV',0,1000,52);b,h2=line('TALKS',h+54,1000,46)
 p=SVGPathPen(gs);q=box('?');k=700/q[3];gs[cm[ord('?')]].draw(TransformPen(p,(k,0,0,-k,-(q[0]+q[2])/2*k,700)))
