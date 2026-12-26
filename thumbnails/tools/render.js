@@ -1,3 +1,3 @@
-// node render.js  -> writes the three thumbnails (1920x1080) to the parent folder
-const {chromium}=require('playwright'),path=require('path');(async()=>{const b=await chromium.launch();
-await Promise.all([['basics','1-ai-basics'],['course','2-claude-course'],['editing','3-ai-editor']].map(async([k,f])=>{const p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1.5});p.on('pageerror',e=>console.log(k,e.message));await p.goto('file://'+__dirname+'/thumbs.html#'+k);await p.waitForFunction('window.ok',null,{timeout:15000});await p.waitForTimeout(300);await p.screenshot({path:path.join(__dirname,'..',f+'.png')})}));await b.close()})()
+// node render.js [red]  -> writes the three thumbnails (1920x1080) to the parent folder
+const {chromium}=require('playwright'),path=require('path'),R=process.argv[2]=='red';(async()=>{const b=await chromium.launch();
+await Promise.all([['basics','1-ai-basics'],['course','2-claude-course'],['editing','3-ai-editor']].map(async([k,f])=>{const p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1.5});p.on('pageerror',e=>console.log(k,e.message));await p.goto('file://'+__dirname+'/thumbs'+(R?'-red':'')+'.html#'+k);await p.waitForFunction('window.ok',null,{timeout:15000});await p.waitForTimeout(300);await p.screenshot({path:path.join(__dirname,'..',f+(R?'-red':'')+'.png')})}));await b.close()})()
