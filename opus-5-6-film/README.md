@@ -35,6 +35,7 @@ Picture: three.js and hand-written shaders, no stock footage. Voice, music and e
 ## Other languages
 Same picture; narration, subtitles and closing line change.
 - `opus-5-6-film-telugu-english.mp4` (language code `te`)
+- `opus-5-6-film-telugu-english-bunty.mp4` (picture `te`, sound `bash mix.sh te_bunty`; same subtitles file as the Telugu-English cut)
 - `opus-5-6-film-tamil-english.mp4` (language code `ta`)
 
 Rebuild with `bash mix.sh te` and `FILM_LANG=te node render.cjs film 0 1080 silent_te.mp4`, then join with `audio/mix_te.wav` as above.
