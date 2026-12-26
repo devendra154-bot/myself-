@@ -1,0 +1,59 @@
+1
+00:00:01,200 --> 00:00:04,750
+Ovvoru periya vishayamum oru spark-la dhaan start aagum.
+
+2
+00:00:05,950 --> 00:00:08,600
+Idhu dhaan Claude Opus 5.6.
+
+3
+00:00:09,900 --> 00:00:11,300
+Code-a adhuve ezhudhum.
+
+4
+00:00:11,400 --> 00:00:13,600
+Apparam, adhuve check pannum.
+
+5
+00:00:15,900 --> 00:00:17,750
+Three dimensions-la paakkum.
+
+6
+00:00:17,800 --> 00:00:20,000
+Paaththadha appadiye build pannum.
+
+7
+00:00:20,200 --> 00:00:22,100
+Oru full skyline-la irundhu
+
+8
+00:00:22,200 --> 00:00:24,600
+adhukkulla irukkura atoms varaikkum.
+
+9
+00:00:27,150 --> 00:00:31,000
+General intelligence: 55-la irundhu 65.
+
+10
+00:00:31,050 --> 00:00:33,990
+Business workflows: 27-la irundhu 63.
+
+11
+00:00:34,050 --> 00:00:37,450
+Visual reasoning: 65-la irundhu 91.
+
+12
+00:00:37,900 --> 00:00:39,400
+Aana price enna?
+
+13
+00:00:39,500 --> 00:00:40,900
+Adhe pazhaya price dhaan.
+
+14
+00:00:41,350 --> 00:00:42,700
+Claude Opus 5.6.
+
+15
+00:00:42,750 --> 00:00:44,600
+Neenga enna build panna poreenga?

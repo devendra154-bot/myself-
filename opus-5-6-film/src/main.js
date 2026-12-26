@@ -5,6 +5,12 @@ export const SUBS = [ // subtitles, in the lower bar
   [1.2, 4.35, 'Every great thing starts as a spark.'], [5.95, 8.5, 'This one is Claude Opus 5.6.'], [9.9, 11.2, 'It writes the code.'], [11.3, 13.2, 'Then it checks its own work.'],
   [15.9, 17.8, 'It sees in three dimensions,'], [17.85, 19.9, 'and builds what it sees.'], [20.2, 22.05, 'From an entire skyline'], [22.15, 24.4, 'down to the atoms inside it.'],
   [38.0, 39.1, 'And the price?'], [39.5, 40.85, 'Exactly the same.']];
+// Tanglish cut: index.html?lang=ta
+const SUBS_TA = [
+  [1.2, 4.75, 'Ovvoru periya vishayamum oru spark-la dhaan start aagum.'], [5.95, 8.6, 'Idhu dhaan Claude Opus 5.6.'], [9.9, 11.3, 'Code-a adhuve ezhudhum.'], [11.4, 13.6, 'Apparam, adhuve check pannum.'],
+  [15.9, 17.75, 'Three dimensions-la paakkum.'], [17.8, 20.0, 'Paaththadha appadiye build pannum.'], [20.2, 22.1, 'Oru full skyline-la irundhu'], [22.2, 24.6, 'adhukkulla irukkura atoms varaikkum.'],
+  [37.9, 39.4, 'Aana price enna?'], [39.5, 40.9, 'Adhe pazhaya price dhaan.']];
+const TA = new URLSearchParams(location.search).get('lang') === 'ta', LINES = TA ? SUBS_TA : SUBS, ASK = TA ? 'Neenga enna build panna poreenga?' : 'What will you build?';
 async function init() {
   for (const [n, f, w, s] of [['Serif4', 'source-serif-4-latin-400-normal', '400', 'normal'], ['Serif4', 'source-serif-4-latin-700-normal', '700', 'normal'], ['Serif4', 'source-serif-4-latin-400-italic', '400', 'italic'], ['Mono', 'jetbrains-mono-latin-600-normal', '600', 'normal']]) { const ff = new FontFace(n, `url(fonts/${f}.woff2)`, { weight: w, style: s }); await ff.load(); document.fonts.add(ff); }
   const cv = document.getElementById('c'); cv.width = W; cv.height = H;
@@ -46,20 +52,20 @@ async function init() {
   function text(s, x, y, px, a, o = {}) { if (a <= 0) return; X.save(); X.font = `${o.it ? 'italic ' : ''}${o.w || 400} ${px}px Serif4`; X.fontVariantNumeric = 'lining-nums'; X.textAlign = o.al || 'center'; X.fillStyle = `rgba(${o.c || CREAM},${a})`; if (o.sh) { X.shadowColor = `rgba(0,0,0,${.55 * a})`; X.shadowBlur = 26; } X.fillText(s, x, y); X.restore(); }
   function overlay(t) {
     X.clearRect(0, 0, W, H);
-    for (const [a, b, s] of SUBS) if (t >= a && t < b) text(s, W / 2, 1024, 40, .92 * Math.min(ss(a, a + .15, t), ss(b, b - .15, t)));
+    for (const [a, b, s] of LINES) if (t >= a && t < b) text(s, W / 2, 1024, 40, .92 * Math.min(ss(a, a + .15, t), ss(b, b - .15, t)));
     for (const s of STATS) if (t >= s.t0 && t < s.t1) { const a = ss(s.t0 + .1, s.t0 + .4, t), done = t >= s.land + .05, k = done ? outExpo((t - s.land - .05) / .4) : 0, u = s.pct ? '%' : '';
       const dark = s.bg[0] > .7, c = dark ? '38,22,14' : CREAM; const y = 838, sx = (1 - outExpo((t - s.t0) / .7)) * 60;
       text(s.label, 120 + sx, y, 56, a, { al: 'left', c }); text(s.src, 122 + sx, y + 46, 29, a * .82, { al: 'left', c });
       if (!done) text(`Opus 5.5: ${s.from}${u}`, 1800, y, 56, a * (1 - ss(s.roll, s.land, t) * .65), { al: 'right', c }); else { text(`Opus 5.6: ${s.to}${u}`, 1800, y + (1 - k) * 18, 56, k, { al: 'right', c, w: 700 }); text(`up from ${s.from}${u}`, 1798, y + 46, 29, k * .82, { al: 'right', c }); } }
     if (t >= 39.45 && t < 41) { const a = ss(39.5, 39.9, t) * (1 - ss(40.75, 40.98, t)); text('$4 in. $20 out.', 1050, 560, 104, a, { al: 'left' }); text('Per million tokens, unchanged from Opus 5.5', 1056, 622, 32, a * .75 * ss(39.8, 40.2, t), { al: 'left' }); }
-    if (t >= 42.9) { const f = 1 - ss(44.45, 44.95, t), a = ss(42.95, 43.4, t) * f; text('What will you build?', W / 2, 1002 - 262 - 0 + (1 - outExpo((t - 42.95) / .8)) * 16, 58, a, { it: 1 }); }
+    if (t >= 42.9) { const f = 1 - ss(44.45, 44.95, t), a = ss(42.95, 43.4, t) * f; text(ASK, W / 2, 1002 - 262 - 0 + (1 - outExpo((t - 42.95) / .8)) * 16, 58, a, { it: 1 }); }
     if (t >= 41.9) { const f = 1 - ss(44.45, 44.95, t); text('Independent fan film, not made by Anthropic. Benchmark scores as published by Anthropic, December 21, 2026.', W / 2, 1020, 25, .72 * ss(41.9, 42.4, t) * f); }
     ovT.needsUpdate = true;
   }
   const HAL = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
   window.renderFrame = (f, nScale = 1) => {
     const t0 = f / FPS, e = edit(t0); R.setRenderTarget(acc); R.setClearColor(0, 1); R.clear();
-    for (const [name, wt] of e.mix) { const s = S[name], n = Math.max(2, Math.round(e.n * nScale * (e.mix.length > 1 ? .6 : 1)));
+    for (const [name, wt] of nScale ? e.mix : []) { const s = S[name], n = Math.max(2, Math.round(e.n * nScale * (e.mix.length > 1 ? .6 : 1)));
       for (let i = 0; i < n; i++) { const t = t0 + (i + .5) / n * (t0 >= 9 && t0 < 14.5 ? .3 : .5) / FPS; s.update(t, e.mode); const c = s.camera;
         const k = i + 1 + (f % 7) * n, r = Math.sqrt(HAL(k, 2)), th = HAL(k, 3) * 6.2832, jx = HAL(k, 5) - .5, jy = HAL(k, 7) - .5, ox = r * Math.cos(th) * s.ap, oy = r * Math.sin(th) * s.ap, P = c.projectionMatrix;
         c.updateProjectionMatrix(); c.translateX(ox); c.translateY(oy); c.updateMatrixWorld(); P.elements[8] += -P.elements[0] * ox / s.focus + jx * 2 / W; P.elements[9] += -P.elements[5] * oy / s.focus + jy * 2 / VH; c.projectionMatrixInverse.copy(P).invert();

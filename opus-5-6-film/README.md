@@ -31,3 +31,6 @@ Needs Node, Playwright with Chromium, ffmpeg.
     ffmpeg -i silent.mp4 -i audio/mix.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart opus-5-6-film.mp4
 
 Picture: three.js and hand-written shaders, no stock footage. Voice, music and effects: ElevenLabs. Fonts: Source Serif 4, JetBrains Mono (SIL OFL).
+
+## Tanglish cut
+`opus-5-6-film-tanglish.mp4`: same picture, Tamil-English narration, subtitles and closing line. Rebuild with `bash mix.sh ta` and `FILM_LANG=ta node render.cjs film 0 1080 silent_ta.mp4`, then join with `audio/mix_ta.wav` as above.
