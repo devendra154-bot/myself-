@@ -945,3 +945,7 @@ comment lo raayandi.
 237
 00:08:59,359 --> 00:09:00,394
 Thank you!
+
+238
+00:09:02,950 --> 00:09:05,250
+Subscribe chesi, maatho nerchukondi!
