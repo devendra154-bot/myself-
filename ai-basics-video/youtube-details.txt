@@ -1,5 +1,5 @@
 TITLE
-AI Basics in 9 Minutes | LLM, Tokens, RAG, Agents, MCP Simple ga Telugu lo
+AI Basics in 9 Minutes: LLM, RAG, Agents (Telugu)
 
 DESCRIPTION
 AI, LLM, token, RAG, agent, MCP. Ee words roju vintunnam, kani simple ga evaru cheppatledu. Ee video lo dosa, mamidipandu, auto meter, washing machine, UPI lanti daily life examples tho anni clear ga nerchukondi. Coding avasaram ledu.
