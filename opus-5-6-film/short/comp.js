@@ -61,7 +61,7 @@ const S = {
     X.save(); X.translate(W / 2 - 10, 760); X.scale(lerp(.9, 1, e), lerp(.9, 1, e)); X.shadowColor = 'rgba(60,30,10,.28)'; X.shadowBlur = 70; X.shadowOffsetY = 30; rr(-440, -400, 880, 800, 44, '#1b1512'); X.shadowColor = 'transparent';
     tx('Prompt', -376, -300, 46, CLAY); font(64, 400); let ln = '', y = -190, x = 0; for (const w of P.split(' ')) { if (X.measureText(ln + w).width > 750) { draw(ln); ln = ''; y += 88; } ln += w + ' '; } let used = 0; function draw() {} // measured pass below
     ln = ''; y = -190; const L = []; for (const w of P.split(' ')) { font(64, 400); if (X.measureText(ln + w).width > 750) { L.push(ln); ln = ''; } ln += w + ' '; } L.push(ln);
-    for (const l of L) { const s = l.slice(0, Math.max(0, n - used)); if (s) x = tx(s, -376, y, 64, CREAM, { w: 400 }); if (n >= used && n <= used + l.length) { X.fillStyle = CLAY; if (n < P.length || Math.floor(t * 3) % 2) X.fillRect(-376 + (s ? x : 0) + 4, y - 52, 6, 64); } used += l.length; y += 88; } X.restore();
+    for (const l of L) { const s = l.slice(0, Math.max(0, n - used)); if (s) x = tx(s, -376, y, 64, CREAM, { w: 400 }); if (n >= used && (n < used + l.length || l === L.at(-1))) { X.fillStyle = CLAY; if (n < P.length || Math.floor(t * 3) % 2) X.fillRect(-376 + (s ? x : 0) + 4, y - 52, 6, 64); } used += l.length; y += 88; } X.restore();
   },
   async facts(t) {
     X.fillStyle = CLAY; X.fillRect(0, 0, W, H); const e = out(t / .5); tx('Step 1', 100, 250 - (1 - e) * 30, 50, INK, { a: e }); tx('Web lo fact check', 98, 352 + (1 - e) * 40, 96, CREAM, { a: e, ls: '-2px' });
@@ -102,7 +102,7 @@ const S = {
     const k = ss(5.35, 5.9, t); X.fillStyle = `rgba(0,0,0,${k})`; X.fillRect(0, 0, W, H);
   },
   async film(t) {
-    full(await clip('film', t * FPS, 1116)); const pale = ss(9, 9.5, t) * ss(22.8, 22, t) + ss(22.9, 23.4, t) * ss(26.95, 26.5, t);
+    full(await clip('film', t * FPS, 1116)); const pale = ss(9, 9.5, t) * ss(26.95, 26.5, t);
     if (pale > 0) { const g = X.createLinearGradient(0, 1180, 0, H); g.addColorStop(0, 'rgba(12,8,6,0)'); g.addColorStop(.3, `rgba(12,8,6,${.62 * pale})`); g.addColorStop(1, `rgba(12,8,6,${.7 * pale})`); X.fillStyle = g; X.fillRect(0, 1180, W, H - 1180); }
     tx('The full film', W / 2, 800, 120, CREAM, { al: 'center', ls: '-3px', a: ss(.15, .35, t) * ss(1.2, .95, t) });
     for (const [a, b, l, lab, src, from, to, col] of STATS) if (t >= a && t < b) { const e = out((t - a - .08) / .5), d = out((t - l) / .35); tx(lab, 100, 246 + (1 - e) * 30, 88, col, { a: e, ls: '-2px' }); tx(src, 102, 304, 38, col, { a: e * .85, w: 400 }); if (t < l) tx(`Opus 5.5: ${from}`, 100, 390, 60, col, { a: ss(l - .85, l - .65, t), w: 400 }); else tx(`Opus 5.6: ${to}`, 100, 390 + (1 - d) * 24, 72, col, { a: d }); }

@@ -46,3 +46,6 @@ Rebuild with `bash mix.sh te` and `FILM_LANG=te node render.cjs film 0 1080 sile
 - `short/comp.js`: the edit, captions and on-screen graphics; `short/mix.sh`: the sound; `short/render.cjs`: frames to video
 - `short/img` (not in git): wall of all 1,080 film frames, the first-draft and final city stills, and waveforms of the film's audio layers
 - The demo's `time` value is the film's own time-of-day value (`tod` in `src/bridge.js`), renamed for viewers
+
+`opus-5-6-making-of-with-film-short.mp4` (86.4 s) is the longer cut: the same making-of, then the whole film re-rendered in portrait with its narration. `short/comp.js` and `short/mix.sh` now build this cut; the 49.5 s cut is built by the version in commit 9f9dafb.
+To rebuild: `node render.cjs shots film short/clips`, `bash mix.sh short`, `bash short/mix.sh`, then `node short/render.cjs film 0 2074 out.mp4`.
