@@ -6,21 +6,21 @@ AI, LLM, token, RAG, agent, MCP. Ee words roju vintunnam, kani simple ga evaru c
 
 TIMESTAMPS
 0:00 - Intro
-0:31 - AI & Machine Learning
-1:11 - Deep Learning
-1:42 - LLM ante enti?
-2:21 - Token & Context Window
-3:02 - Strong Prompt: 4 parts
-3:42 - Hallucination: 3 rules
-4:23 - Training Cutoff & Web Search
-4:45 - Multimodal AI
-5:06 - AI images & videos
-5:42 - RAG ante enti?
-6:20 - AI Agent vs Chatbot
-6:56 - MCP ante enti?
-7:23 - Ae paniki ae tool?
-7:55 - Students: 3 ways, 2 warnings
-8:37 - Quick Recap
+0:33 - AI & Machine Learning
+1:13 - Deep Learning
+1:44 - LLM ante enti?
+2:23 - Token & Context Window
+3:04 - Strong Prompt: 4 parts
+3:44 - Hallucination: 3 rules
+4:25 - Training Cutoff & Web Search
+4:47 - Multimodal AI
+5:08 - AI images & videos
+5:44 - RAG ante enti?
+6:22 - AI Agent vs Chatbot
+6:58 - MCP ante enti?
+7:25 - Ae paniki ae tool?
+7:57 - Students: 3 ways, 2 warnings
+8:39 - Quick Recap
 
 Kotha AI & IoT videos kosam DEV TALKS ni subscribe cheyandi!
 Ae word inka doubt undo comment lo raayandi!

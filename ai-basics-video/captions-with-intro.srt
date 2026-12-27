@@ -1,951 +1,955 @@
 1
-00:00:06,615 --> 00:00:08,202
-AI, LLM, token,
+00:00:06,050 --> 00:00:08,150
+Ee video lo, AI basics nerchukundam!
 
 2
-00:00:08,202 --> 00:00:10,762
-RAG, agent, MCP!
+00:00:08,615 --> 00:00:10,202
+AI, LLM, token,
 
 3
-00:00:10,762 --> 00:00:12,602
-Ee words roju vintunnam kada?
+00:00:10,202 --> 00:00:12,762
+RAG, agent, MCP!
 
 4
-00:00:12,602 --> 00:00:14,042
-Kani evaraina aapi,
+00:00:12,762 --> 00:00:14,602
+Ee words roju vintunnam kada?
 
 5
-00:00:14,042 --> 00:00:15,802
-RAG ante enti ani adigithe?
+00:00:14,602 --> 00:00:16,042
+Kani evaraina aapi,
 
 6
-00:00:15,802 --> 00:00:17,482
-Anthe, full silent!
+00:00:16,042 --> 00:00:17,802
+RAG ante enti ani adigithe?
 
 7
-00:00:17,482 --> 00:00:20,042
-Ee video lo anni simple ga crack cheddam.
+00:00:17,802 --> 00:00:19,482
+Anthe, full silent!
 
 8
-00:00:20,042 --> 00:00:21,212
-Dosa, mamidipandu,
+00:00:19,482 --> 00:00:22,042
+Ee video lo anni simple ga crack cheddam.
 
 9
-00:00:21,212 --> 00:00:22,922
-washing machine, UPI,
+00:00:22,042 --> 00:00:23,212
+Dosa, mamidipandu,
 
 10
-00:00:22,922 --> 00:00:25,216
-anni mana daily life examples thone!
+00:00:23,212 --> 00:00:24,922
+washing machine, UPI,
 
 11
-00:00:25,216 --> 00:00:26,949
-Coding rakapoyina no problem.
+00:00:24,922 --> 00:00:27,216
+anni mana daily life examples thone!
 
 12
-00:00:26,949 --> 00:00:28,585
-Last ki ee words meere
+00:00:27,216 --> 00:00:28,949
+Coding rakapoyina no problem.
 
 13
-00:00:28,585 --> 00:00:30,125
-friends ki explain chestaru.
+00:00:28,949 --> 00:00:30,585
+Last ki ee words meere
 
 14
-00:00:30,125 --> 00:00:30,735
-Let's go!
+00:00:30,585 --> 00:00:32,125
+friends ki explain chestaru.
 
 15
-00:00:32,328 --> 00:00:33,317
-First question.
+00:00:32,125 --> 00:00:32,735
+Let's go!
 
 16
-00:00:33,317 --> 00:00:36,688
-Normal software ki, AI ki difference enti?
+00:00:34,328 --> 00:00:35,317
+First question.
 
 17
-00:00:36,688 --> 00:00:38,688
-Oka dosa machine undanukondi.
+00:00:35,317 --> 00:00:38,688
+Normal software ki, AI ki difference enti?
 
 18
-00:00:38,688 --> 00:00:40,328
-Rendu nimishalu kaalchu, tarvata thippu.
+00:00:38,688 --> 00:00:40,688
+Oka dosa machine undanukondi.
 
 19
-00:00:40,328 --> 00:00:43,288
-Manam raasina rule ni alage follow avuthundi.
+00:00:40,688 --> 00:00:42,328
+Rendu nimishalu kaalchu, tarvata thippu.
 
 20
-00:00:43,288 --> 00:00:45,648
-Idi normal software.
+00:00:42,328 --> 00:00:45,288
+Manam raasina rule ni alage follow avuthundi.
 
 21
-00:00:45,648 --> 00:00:46,948
-Kani pindi palchaga unte?
+00:00:45,288 --> 00:00:47,648
+Idi normal software.
 
 22
-00:00:46,948 --> 00:00:48,128
-Penam baaga heat ekkithe?
+00:00:47,648 --> 00:00:48,948
+Kani pindi palchaga unte?
 
 23
-00:00:48,128 --> 00:00:51,068
-Rule maaradu, dosa maadipothundi!
+00:00:48,948 --> 00:00:50,128
+Penam baaga heat ekkithe?
 
 24
-00:00:51,068 --> 00:00:53,068
-Ippudu tiffin center master ni chudandi.
+00:00:50,128 --> 00:00:53,068
+Rule maaradu, dosa maadipothundi!
 
 25
-00:00:53,068 --> 00:00:54,668
-Aayana daggara rule book ledu.
+00:00:53,068 --> 00:00:55,068
+Ippudu tiffin center master ni chudandi.
 
 26
-00:00:54,668 --> 00:00:56,668
-Vela dosalu vesi, colour chusi,
+00:00:55,068 --> 00:00:56,668
+Aayana daggara rule book ledu.
 
 27
-00:00:56,668 --> 00:00:58,428
-eppudu thippalo nerchukunnaru.
+00:00:56,668 --> 00:00:58,668
+Vela dosalu vesi, colour chusi,
 
 28
-00:00:58,428 --> 00:00:59,859
-Ila rules rayakunda,
+00:00:58,668 --> 00:01:00,428
+eppudu thippalo nerchukunnaru.
 
 29
-00:00:59,859 --> 00:01:02,318
-examples nunchi computer nerchukovadame,
+00:01:00,428 --> 00:01:01,859
+Ila rules rayakunda,
 
 30
-00:01:02,318 --> 00:01:03,694
-Machine Learning!
+00:01:01,859 --> 00:01:04,318
+examples nunchi computer nerchukovadame,
 
 31
-00:01:03,694 --> 00:01:07,554
-Thelivi kavalsina panulu computer tho cheyinchadam, AI.
+00:01:04,318 --> 00:01:05,694
+Machine Learning!
 
 32
-00:01:07,554 --> 00:01:09,674
-Aa pedda umbrella kinda unna oka method,
+00:01:05,694 --> 00:01:09,554
+Thelivi kavalsina panulu computer tho cheyinchadam, AI.
 
 33
-00:01:09,674 --> 00:01:11,164
-Machine Learning.
+00:01:09,554 --> 00:01:11,674
+Aa pedda umbrella kinda unna oka method,
 
 34
-00:01:12,640 --> 00:01:14,240
-Mari Deep Learning?
+00:01:11,674 --> 00:01:13,164
+Machine Learning.
 
 35
-00:01:14,240 --> 00:01:16,000
-Oka mamidipandu photo teesukundam.
+00:01:14,640 --> 00:01:16,240
+Mari Deep Learning?
 
 36
-00:01:16,000 --> 00:01:17,884
-Adi Banginapalla, Rasala?
+00:01:16,240 --> 00:01:18,000
+Oka mamidipandu photo teesukundam.
 
 37
-00:01:17,884 --> 00:01:19,520
-Computer ela chepthundi?
+00:01:18,000 --> 00:01:19,884
+Adi Banginapalla, Rasala?
 
 38
-00:01:19,520 --> 00:01:21,733
-Aa photo chala layers gunda velthundi.
+00:01:19,884 --> 00:01:21,520
+Computer ela chepthundi?
 
 39
-00:01:21,733 --> 00:01:24,354
-First layers, edges, colours chustayi.
+00:01:21,520 --> 00:01:23,733
+Aa photo chala layers gunda velthundi.
 
 40
-00:01:24,354 --> 00:01:25,920
-Middle layers vatini kalipi,
+00:01:23,733 --> 00:01:26,354
+First layers, edges, colours chustayi.
 
 41
-00:01:25,920 --> 00:01:28,522
-shape, thokka meeda machchalu gurthistayi.
+00:01:26,354 --> 00:01:27,920
+Middle layers vatini kalipi,
 
 42
-00:01:28,522 --> 00:01:30,666
-Last layer anni kalipi chepthundi.
+00:01:27,920 --> 00:01:30,522
+shape, thokka meeda machchalu gurthistayi.
 
 43
-00:01:30,666 --> 00:01:34,309
-Idi Banginapalli, 96% confidence!
+00:01:30,522 --> 00:01:32,666
+Last layer anni kalipi chepthundi.
 
 44
-00:01:34,309 --> 00:01:37,449
-Thappu chepthe, lopala connections konchem adjust avuthayi.
+00:01:32,666 --> 00:01:36,309
+Idi Banginapalli, 96% confidence!
 
 45
-00:01:37,449 --> 00:01:40,429
-Ila lakshala sarlu jarigithe, ade learning.
+00:01:36,309 --> 00:01:39,449
+Thappu chepthe, lopala connections konchem adjust avuthayi.
 
 46
-00:01:40,429 --> 00:01:42,596
-Layers ekkuva, anduke peru Deep!
+00:01:39,449 --> 00:01:42,429
+Ila lakshala sarlu jarigithe, ade learning.
 
 47
-00:01:44,076 --> 00:01:45,708
-Ippudu asalu hero!
+00:01:42,429 --> 00:01:44,596
+Layers ekkuva, anduke peru Deep!
 
 48
-00:01:45,708 --> 00:01:48,716
-ChatGPT, Claude, Gemini,
+00:01:46,076 --> 00:01:47,708
+Ippudu asalu hero!
 
 49
-00:01:48,716 --> 00:01:50,556
-veeti venaka unnadi LLM.
+00:01:47,708 --> 00:01:50,716
+ChatGPT, Claude, Gemini,
 
 50
-00:01:50,556 --> 00:01:52,876
-Large Language Model.
+00:01:50,716 --> 00:01:52,556
+veeti venaka unnadi LLM.
 
 51
-00:01:52,876 --> 00:01:54,156
-Chinna game aadadam.
+00:01:52,556 --> 00:01:54,876
+Large Language Model.
 
 52
-00:01:54,156 --> 00:01:55,355
-Bayata vaana paduthondi,
+00:01:54,876 --> 00:01:56,156
+Chinna game aadadam.
 
 53
-00:01:55,355 --> 00:01:57,324
-vellettappudu teesukellu oka...
+00:01:56,156 --> 00:01:57,355
+Bayata vaana paduthondi,
 
 54
-00:01:57,324 --> 00:01:59,076
-Next word enti?
+00:01:57,355 --> 00:01:59,324
+vellettappudu teesukellu oka...
 
 55
-00:01:59,076 --> 00:02:00,957
-Godugu, anukunnaru kada?
+00:01:59,324 --> 00:02:01,076
+Next word enti?
 
 56
-00:02:00,957 --> 00:02:02,537
-Meeru next word guess chesaru.
+00:02:01,076 --> 00:02:02,957
+Godugu, anukunnaru kada?
 
 57
-00:02:02,537 --> 00:02:05,258
-LLM chesedi kuda exactly ide!
+00:02:02,957 --> 00:02:04,537
+Meeru next word guess chesaru.
 
 58
-00:02:05,258 --> 00:02:07,018
-Kotla pageela text chadivi,
+00:02:04,537 --> 00:02:07,258
+LLM chesedi kuda exactly ide!
 
 59
-00:02:07,018 --> 00:02:10,298
-next ae word vache chance ekkuvo calculate chestundi.
+00:02:07,258 --> 00:02:09,018
+Kotla pageela text chadivi,
 
 60
-00:02:10,298 --> 00:02:11,458
-Oka word, tarvata inko word,
+00:02:09,018 --> 00:02:12,298
+next ae word vache chance ekkuvo calculate chestundi.
 
 61
-00:02:11,458 --> 00:02:14,178
-ala full answer ready!
+00:02:12,298 --> 00:02:13,458
+Oka word, tarvata inko word,
 
 62
-00:02:14,178 --> 00:02:16,958
-Ante usual ga adi answer ni copy cheyatledu.
+00:02:13,458 --> 00:02:16,178
+ala full answer ready!
 
 63
-00:02:16,958 --> 00:02:18,298
-Prathi saari fresh ga raasthondi.
+00:02:16,178 --> 00:02:18,958
+Ante usual ga adi answer ni copy cheyatledu.
 
 64
-00:02:18,298 --> 00:02:20,628
-Ee okka point gurthupettukondi!
+00:02:18,958 --> 00:02:20,298
+Prathi saari fresh ga raasthondi.
 
 65
-00:02:22,088 --> 00:02:24,408
-Nijaniki LLM words chudadu.
+00:02:20,298 --> 00:02:22,628
+Ee okka point gurthupettukondi!
 
 66
-00:02:24,408 --> 00:02:25,768
-Mukkalu chustundi.
+00:02:24,088 --> 00:02:26,408
+Nijaniki LLM words chudadu.
 
 67
-00:02:25,768 --> 00:02:28,087
-Aa mukka pere, token!
+00:02:26,408 --> 00:02:27,768
+Mukkalu chustundi.
 
 68
-00:02:28,087 --> 00:02:29,928
-Chinna word oke token avvachu.
+00:02:27,768 --> 00:02:30,087
+Aa mukka pere, token!
 
 69
-00:02:29,928 --> 00:02:31,929
-Pedda word moodu, naalugu mukkalu avvachu.
+00:02:30,087 --> 00:02:31,928
+Chinna word oke token avvachu.
 
 70
-00:02:31,929 --> 00:02:35,709
-Telugu ki usual ga English kante ekkuva tokens padathayi.
+00:02:31,928 --> 00:02:33,929
+Pedda word moodu, naalugu mukkalu avvachu.
 
 71
-00:02:35,709 --> 00:02:37,880
-Auto meter kilometers count chesinattu,
+00:02:33,929 --> 00:02:37,709
+Telugu ki usual ga English kante ekkuva tokens padathayi.
 
 72
-00:02:37,880 --> 00:02:40,428
-AI companies tokens count chestayi.
+00:02:37,709 --> 00:02:39,880
+Auto meter kilometers count chesinattu,
 
 73
-00:02:40,428 --> 00:02:41,728
-Meeru pampinavi, adi raasinavi, rendu!
+00:02:39,880 --> 00:02:42,428
+AI companies tokens count chestayi.
 
 74
-00:02:41,728 --> 00:02:44,988
-Next, context window.
+00:02:42,428 --> 00:02:43,728
+Meeru pampinavi, adi raasinavi, rendu!
 
 75
-00:02:44,988 --> 00:02:47,148
-Oka chinna table imagine chesukondi.
+00:02:43,728 --> 00:02:46,988
+Next, context window.
 
 76
-00:02:47,148 --> 00:02:48,989
-AI okesari chudagalige papers anni,
+00:02:46,988 --> 00:02:49,148
+Oka chinna table imagine chesukondi.
 
 77
-00:02:48,989 --> 00:02:51,893
-aa table meede undali.
+00:02:49,148 --> 00:02:50,989
+AI okesari chudagalige papers anni,
 
 78
-00:02:51,893 --> 00:02:53,173
-Table full aithe,
+00:02:50,989 --> 00:02:53,893
+aa table meede undali.
 
 79
-00:02:53,173 --> 00:02:54,081
-paatha papers kinda padipothayi.
+00:02:53,893 --> 00:02:55,173
+Table full aithe,
 
 80
-00:02:54,081 --> 00:02:56,296
-Anduke chala pedda chat lo,
+00:02:55,173 --> 00:02:56,081
+paatha papers kinda padipothayi.
 
 81
-00:02:56,296 --> 00:02:58,822
-meeru first cheppindi AI marchipovachu.
+00:02:56,081 --> 00:02:58,296
+Anduke chala pedda chat lo,
 
 82
-00:02:58,822 --> 00:02:59,896
-Simple tip.
+00:02:58,296 --> 00:03:00,822
+meeru first cheppindi AI marchipovachu.
 
 83
-00:02:59,896 --> 00:03:01,903
-Kotha topic ki, kotha chat!
+00:03:00,822 --> 00:03:01,896
+Simple tip.
 
 84
-00:03:03,516 --> 00:03:06,519
-AI ki manam iche instruction e prompt.
+00:03:01,896 --> 00:03:03,903
+Kotha topic ki, kotha chat!
 
 85
-00:03:06,519 --> 00:03:09,639
-Instruction clear ga unte, answer kuda clear!
+00:03:05,516 --> 00:03:08,519
+AI ki manam iche instruction e prompt.
 
 86
-00:03:09,639 --> 00:03:12,359
-Araku trip plan chey, ani matrame adigithe,
+00:03:08,519 --> 00:03:11,639
+Instruction clear ga unte, answer kuda clear!
 
 87
-00:03:12,359 --> 00:03:14,866
-evarikaina set ayye basic answer vasthundi.
+00:03:11,639 --> 00:03:14,359
+Araku trip plan chey, ani matrame adigithe,
 
 88
-00:03:14,866 --> 00:03:16,313
-So, naalugu parts lo raaddam.
+00:03:14,359 --> 00:03:16,866
+evarikaina set ayye basic answer vasthundi.
 
 89
-00:03:16,313 --> 00:03:17,959
-Number one, PANI.
+00:03:16,866 --> 00:03:18,313
+So, naalugu parts lo raaddam.
 
 90
-00:03:17,959 --> 00:03:19,473
-Araku trip plan chey.
+00:03:18,313 --> 00:03:19,959
+Number one, PANI.
 
 91
-00:03:19,473 --> 00:03:21,594
-Number two, BACKGROUND.
+00:03:19,959 --> 00:03:21,473
+Araku trip plan chey.
 
 92
-00:03:21,594 --> 00:03:22,954
-Memu naluguru students,
+00:03:21,473 --> 00:03:23,594
+Number two, BACKGROUND.
 
 93
-00:03:22,954 --> 00:03:24,908
-Vizag nunchi train lo veltham.
+00:03:23,594 --> 00:03:24,954
+Memu naluguru students,
 
 94
-00:03:24,908 --> 00:03:27,194
-Number three, LIMITS.
+00:03:24,954 --> 00:03:26,908
+Vizag nunchi train lo veltham.
 
 95
-00:03:27,194 --> 00:03:28,154
-Rendu rojulu,
+00:03:26,908 --> 00:03:29,194
+Number three, LIMITS.
 
 96
-00:03:28,154 --> 00:03:29,948
-manishiki moodu velu daatakudadu.
+00:03:29,194 --> 00:03:30,154
+Rendu rojulu,
 
 97
-00:03:29,948 --> 00:03:31,946
-Number four, FORMAT.
+00:03:30,154 --> 00:03:31,948
+manishiki moodu velu daatakudadu.
 
 98
-00:03:31,946 --> 00:03:33,834
-Hour by hour table lo ivvu,
+00:03:31,948 --> 00:03:33,946
+Number four, FORMAT.
 
 99
-00:03:33,834 --> 00:03:35,939
-last lo total kharchu chupinchu.
+00:03:33,946 --> 00:03:35,834
+Hour by hour table lo ivvu,
 
 100
-00:03:35,939 --> 00:03:38,259
-Pani, background, limits, format!
+00:03:35,834 --> 00:03:37,939
+last lo total kharchu chupinchu.
 
 101
-00:03:38,259 --> 00:03:39,539
-Ee naalugu unte,
+00:03:37,939 --> 00:03:40,259
+Pani, background, limits, format!
 
 102
-00:03:39,539 --> 00:03:42,073
-same AI chala better answer isthundi.
+00:03:40,259 --> 00:03:41,539
+Ee naalugu unte,
 
 103
-00:03:43,517 --> 00:03:44,477
-Kani careful!
+00:03:41,539 --> 00:03:44,073
+same AI chala better answer isthundi.
 
 104
-00:03:44,477 --> 00:03:46,989
-AI konnisarlu thappu ni kuda,
+00:03:45,517 --> 00:03:46,477
+Kani careful!
 
 105
-00:03:46,989 --> 00:03:49,037
-full confidence tho chepthundi.
+00:03:46,477 --> 00:03:48,989
+AI konnisarlu thappu ni kuda,
 
 106
-00:03:49,037 --> 00:03:51,177
-Deenne hallucination antaru.
+00:03:48,989 --> 00:03:51,037
+full confidence tho chepthundi.
 
 107
-00:03:51,177 --> 00:03:54,904
-Example, maa ooriki last bus eppudu? ani adigaru.
+00:03:51,037 --> 00:03:53,177
+Deenne hallucination antaru.
 
 108
-00:03:54,904 --> 00:03:56,317
-AI takkuna cheppindi,
+00:03:53,177 --> 00:03:56,904
+Example, maa ooriki last bus eppudu? ani adigaru.
 
 109
-00:03:56,317 --> 00:03:57,604
-raathri 9:40!
+00:03:56,904 --> 00:03:58,317
+AI takkuna cheppindi,
 
 110
-00:03:57,604 --> 00:03:59,044
-Meeru bus stand ki velthe,
+00:03:58,317 --> 00:03:59,604
+raathri 9:40!
 
 111
-00:03:59,044 --> 00:04:00,484
-asalu aa time ki bus e ledu!
+00:03:59,604 --> 00:04:01,044
+Meeru bus stand ki velthe,
 
 112
-00:04:00,484 --> 00:04:03,524
-Endukante, adi next word guess chestundi.
+00:04:01,044 --> 00:04:02,484
+asalu aa time ki bus e ledu!
 
 113
-00:04:03,524 --> 00:04:06,697
-Nijama kaada ani, daanantata adi check cheyakapovachu.
+00:04:02,484 --> 00:04:05,524
+Endukante, adi next word guess chestundi.
 
 114
-00:04:06,697 --> 00:04:08,374
-So, three rules.
+00:04:05,524 --> 00:04:08,697
+Nijama kaada ani, daanantata adi check cheyakapovachu.
 
 115
-00:04:08,374 --> 00:04:10,484
-One, SOURCE adagandi.
+00:04:08,697 --> 00:04:10,374
+So, three rules.
 
 116
-00:04:10,484 --> 00:04:12,305
-Aa link open chesi chudandi.
+00:04:10,374 --> 00:04:12,484
+One, SOURCE adagandi.
 
 117
-00:04:12,305 --> 00:04:15,285
-Two, names, dates, NUMBERS,
+00:04:12,484 --> 00:04:14,305
+Aa link open chesi chudandi.
 
 118
-00:04:15,285 --> 00:04:17,682
-veetini eppudu vere chota check cheyandi.
+00:04:14,305 --> 00:04:17,285
+Two, names, dates, NUMBERS,
 
 119
-00:04:17,682 --> 00:04:20,082
-Three, health, dabbu, law,
+00:04:17,285 --> 00:04:19,682
+veetini eppudu vere chota check cheyandi.
 
 120
-00:04:20,082 --> 00:04:23,394
-ilanti vaatilo final decision, EXPERTS de!
+00:04:19,682 --> 00:04:22,082
+Three, health, dabbu, law,
 
 121
-00:04:24,824 --> 00:04:27,624
-Inko limit, training cutoff.
+00:04:22,082 --> 00:04:25,394
+ilanti vaatilo final decision, EXPERTS de!
 
 122
-00:04:27,624 --> 00:04:30,051
-AI chaduvu oka date daggara aagipothundi.
+00:04:26,824 --> 00:04:29,624
+Inko limit, training cutoff.
 
 123
-00:04:30,051 --> 00:04:31,584
-Paatha newspaper lantidi.
+00:04:29,624 --> 00:04:32,051
+AI chaduvu oka date daggara aagipothundi.
 
 124
-00:04:31,584 --> 00:04:33,065
-Andulo ninnati match score undadu kada?
+00:04:32,051 --> 00:04:33,584
+Paatha newspaper lantidi.
 
 125
-00:04:33,065 --> 00:04:34,985
-Anduke web search!
+00:04:33,584 --> 00:04:35,065
+Andulo ninnati match score undadu kada?
 
 126
-00:04:34,985 --> 00:04:38,905
-Idi ON lo unte, AI eeroju pages vethiki, chadivi,
+00:04:35,065 --> 00:04:36,985
+Anduke web search!
 
 127
-00:04:38,905 --> 00:04:40,185
-appudu answer chepthundi.
+00:04:36,985 --> 00:04:40,905
+Idi ON lo unte, AI eeroju pages vethiki, chadivi,
 
 128
-00:04:40,185 --> 00:04:43,705
-Prices, news, exam dates adigetappudu,
+00:04:40,905 --> 00:04:42,185
+appudu answer chepthundi.
 
 129
-00:04:43,705 --> 00:04:45,154
-search ON lo undo ledo chudandi.
+00:04:42,185 --> 00:04:45,705
+Prices, news, exam dates adigetappudu,
 
 130
-00:04:46,758 --> 00:04:48,337
-AI ippudu text matrame kaadu.
+00:04:45,705 --> 00:04:47,154
+search ON lo undo ledo chudandi.
 
 131
-00:04:48,337 --> 00:04:51,670
-Photo, voice, PDF kuda artham chesukuntundi.
+00:04:48,758 --> 00:04:50,337
+AI ippudu text matrame kaadu.
 
 132
-00:04:51,670 --> 00:04:54,390
-Deeni peru, multimodal!
+00:04:50,337 --> 00:04:53,670
+Photo, voice, PDF kuda artham chesukuntundi.
 
 133
-00:04:54,390 --> 00:04:56,110
-Current bill photo teesi,
+00:04:53,670 --> 00:04:56,390
+Deeni peru, multimodal!
 
 134
-00:04:56,110 --> 00:04:58,150
-ee month enduku ekkuva vachindi? ani adagochu.
+00:04:56,390 --> 00:04:58,110
+Current bill photo teesi,
 
 135
-00:04:58,150 --> 00:05:00,070
-Ammamma cheppina vanta ni voice lo record chesi,
+00:04:58,110 --> 00:05:00,150
+ee month enduku ekkuva vachindi? ani adagochu.
 
 136
-00:05:00,070 --> 00:05:01,857
-neat recipe ga marchukovachu.
+00:05:00,150 --> 00:05:02,070
+Ammamma cheppina vanta ni voice lo record chesi,
 
 137
-00:05:01,857 --> 00:05:04,070
-40 pages PDF ichi,
+00:05:02,070 --> 00:05:03,857
+neat recipe ga marchukovachu.
 
 138
-00:05:04,070 --> 00:05:05,920
-10 lines lo summary adagochu!
+00:05:03,857 --> 00:05:06,070
+40 pages PDF ichi,
 
 139
-00:05:07,400 --> 00:05:10,520
-Mari AI images ela create chestundi?
+00:05:06,070 --> 00:05:07,920
+10 lines lo summary adagochu!
 
 140
-00:05:10,520 --> 00:05:12,888
-Chala image tools vaade method peru,
+00:05:09,400 --> 00:05:12,520
+Mari AI images ela create chestundi?
 
 141
-00:05:12,888 --> 00:05:13,684
-diffusion.
+00:05:12,520 --> 00:05:14,888
+Chala image tools vaade method peru,
 
 142
-00:05:13,684 --> 00:05:18,040
-Training lo, manchi photos meeda konchem konchem ga noise kaluputharu.
+00:05:14,888 --> 00:05:15,684
+diffusion.
 
 143
-00:05:18,040 --> 00:05:21,160
-Aa noise ni ela remove cheyalo, AI nerchukuntundi.
+00:05:15,684 --> 00:05:20,040
+Training lo, manchi photos meeda konchem konchem ga noise kaluputharu.
 
 144
-00:05:21,160 --> 00:05:24,360
-Manam, Godavari lo padava, sunset, ani adigithe,
+00:05:20,040 --> 00:05:23,160
+Aa noise ni ela remove cheyalo, AI nerchukuntundi.
 
 145
-00:05:24,360 --> 00:05:26,773
-adi full noise tho start avuthundi.
+00:05:23,160 --> 00:05:26,360
+Manam, Godavari lo padava, sunset, ani adigithe,
 
 146
-00:05:26,773 --> 00:05:28,491
-Step by step noise teesesthu,
+00:05:26,360 --> 00:05:28,773
+adi full noise tho start avuthundi.
 
 147
-00:05:28,491 --> 00:05:31,691
-mana prompt ki match ayye image bayatiki testundi.
+00:05:28,773 --> 00:05:30,491
+Step by step noise teesesthu,
 
 148
-00:05:31,691 --> 00:05:33,718
-Pogamanchu karigi, nadi kanipinchinattu!
+00:05:30,491 --> 00:05:33,691
+mana prompt ki match ayye image bayatiki testundi.
 
 149
-00:05:33,718 --> 00:05:35,691
-Video kuda almost same.
+00:05:33,691 --> 00:05:35,718
+Pogamanchu karigi, nadi kanipinchinattu!
 
 150
-00:05:35,691 --> 00:05:38,331
-Kani okka image kaadu, vandala frames,
+00:05:35,718 --> 00:05:37,691
+Video kuda almost same.
 
 151
-00:05:38,331 --> 00:05:40,331
-anni okadanikokati match avvali.
+00:05:37,691 --> 00:05:40,331
+Kani okka image kaadu, vandala frames,
 
 152
-00:05:40,331 --> 00:05:41,701
-Anduke adi inka kashtam.
+00:05:40,331 --> 00:05:42,331
+anni okadanikokati match avvali.
 
 153
-00:05:43,245 --> 00:05:45,421
-Ippudu andarini bhayapette word, RAG!
+00:05:42,331 --> 00:05:43,701
+Anduke adi inka kashtam.
 
 154
-00:05:45,421 --> 00:05:47,983
-Retrieval Augmented Generation.
+00:05:45,245 --> 00:05:47,421
+Ippudu andarini bhayapette word, RAG!
 
 155
-00:05:47,983 --> 00:05:49,263
-Pere peddadi, matter chala simple.
+00:05:47,421 --> 00:05:49,983
+Retrieval Augmented Generation.
 
 156
-00:05:49,263 --> 00:05:52,772
-Mee washing machine lo, E4 error vachindi.
+00:05:49,983 --> 00:05:51,263
+Pere peddadi, matter chala simple.
 
 157
-00:05:52,772 --> 00:05:56,183
-Normal AI ki mee exact model gurinchi teliyakapovachu.
+00:05:51,263 --> 00:05:54,772
+Mee washing machine lo, E4 error vachindi.
 
 158
-00:05:56,183 --> 00:05:57,688
-Guess chesi chepthundi.
+00:05:54,772 --> 00:05:58,183
+Normal AI ki mee exact model gurinchi teliyakapovachu.
 
 159
-00:05:57,688 --> 00:05:59,174
-RAG lo three steps.
+00:05:58,183 --> 00:05:59,688
+Guess chesi chepthundi.
 
 160
-00:05:59,174 --> 00:06:00,278
-Step one, VETHUKU.
+00:05:59,688 --> 00:06:01,174
+RAG lo three steps.
 
 161
-00:06:00,278 --> 00:06:04,105
-Mee machine manual lo, E4 unna page teesthundi.
+00:06:01,174 --> 00:06:02,278
+Step one, VETHUKU.
 
 162
-00:06:04,105 --> 00:06:05,721
-Step two, KALUPU.
+00:06:02,278 --> 00:06:06,105
+Mee machine manual lo, E4 unna page teesthundi.
 
 163
-00:06:05,721 --> 00:06:08,729
-Aa page ni mee question tho kalipi, AI ki isthundi.
+00:06:06,105 --> 00:06:07,721
+Step two, KALUPU.
 
 164
-00:06:08,729 --> 00:06:09,881
-Step three, RAAYI.
+00:06:07,721 --> 00:06:10,729
+Aa page ni mee question tho kalipi, AI ki isthundi.
 
 165
-00:06:09,881 --> 00:06:12,002
-Aa page chusi answer chepthundi.
+00:06:10,729 --> 00:06:11,881
+Step three, RAAYI.
 
 166
-00:06:12,002 --> 00:06:15,890
-Water pipe block ayindi, page 42 chudandi!
+00:06:11,881 --> 00:06:14,002
+Aa page chusi answer chepthundi.
 
 167
-00:06:15,890 --> 00:06:17,543
-Companies valla own documents meeda
+00:06:14,002 --> 00:06:17,890
+Water pipe block ayindi, page 42 chudandi!
 
 168
-00:06:17,543 --> 00:06:20,161
-chatbot build chesedi, ekkuvaga ilage.
+00:06:17,890 --> 00:06:19,543
+Companies valla own documents meeda
 
 169
-00:06:21,964 --> 00:06:23,593
-Next, AI agent!
+00:06:19,543 --> 00:06:22,161
+chatbot build chesedi, ekkuvaga ilage.
 
 170
-00:06:23,593 --> 00:06:25,068
-Chatbot chepthundi.
+00:06:23,964 --> 00:06:25,593
+Next, AI agent!
 
 171
-00:06:25,068 --> 00:06:26,201
-Agent chestundi.
+00:06:25,593 --> 00:06:27,068
+Chatbot chepthundi.
 
 172
-00:06:26,201 --> 00:06:27,515
-Anthe difference!
+00:06:27,068 --> 00:06:28,201
+Agent chestundi.
 
 173
-00:06:27,515 --> 00:06:30,185
-Sunday, 20 members ki pulihora cheyali.
+00:06:28,201 --> 00:06:29,515
+Anthe difference!
 
 174
-00:06:30,185 --> 00:06:32,441
-Chatbot ni adigithe, items list isthundi.
+00:06:29,515 --> 00:06:32,185
+Sunday, 20 members ki pulihora cheyali.
 
 175
-00:06:32,441 --> 00:06:33,561
-Migatha pani meede.
+00:06:32,185 --> 00:06:34,441
+Chatbot ni adigithe, items list isthundi.
 
 176
-00:06:33,561 --> 00:06:36,281
-Agent ki ade chepthe, first plan vestundi.
+00:06:34,441 --> 00:06:35,561
+Migatha pani meede.
 
 177
-00:06:36,281 --> 00:06:38,921
-List raasthundi, moodu apps lo prices check chestundi,
+00:06:35,561 --> 00:06:38,281
+Agent ki ade chepthe, first plan vestundi.
 
 178
-00:06:38,921 --> 00:06:40,724
-cart kuda nimputhundi!
+00:06:38,281 --> 00:06:40,921
+List raasthundi, moodu apps lo prices check chestundi,
 
 179
-00:06:40,724 --> 00:06:43,284
-Chinthapandu stock leda? Aagipodu!
+00:06:40,921 --> 00:06:42,724
+cart kuda nimputhundi!
 
 180
-00:06:43,284 --> 00:06:44,804
-Vere brand vethukuthundi.
+00:06:42,724 --> 00:06:45,284
+Chinthapandu stock leda? Aagipodu!
 
 181
-00:06:44,804 --> 00:06:48,324
-Plan, action, check, malli plan.
+00:06:45,284 --> 00:06:46,804
+Vere brand vethukuthundi.
 
 182
-00:06:48,324 --> 00:06:49,444
-Ee loop e agent.
+00:06:46,804 --> 00:06:50,324
+Plan, action, check, malli plan.
 
 183
-00:06:49,444 --> 00:06:50,884
-Kani payment mundu,
+00:06:50,324 --> 00:06:51,444
+Ee loop e agent.
 
 184
-00:06:50,884 --> 00:06:52,791
-mee permission adigela pettukondi.
+00:06:51,444 --> 00:06:52,884
+Kani payment mundu,
 
 185
-00:06:52,791 --> 00:06:55,614
-Final button eppudu mana chethilone undali!
+00:06:52,884 --> 00:06:54,791
+mee permission adigela pettukondi.
 
 186
-00:06:57,264 --> 00:06:58,339
-Agent pani cheyalante,
+00:06:54,791 --> 00:06:57,614
+Final button eppudu mana chethilone undali!
 
 187
-00:06:58,339 --> 00:07:02,037
-calendar, files, apps, annitito connect avvali.
+00:06:59,264 --> 00:07:00,339
+Agent pani cheyalante,
 
 188
-00:07:02,037 --> 00:07:03,664
-Akkade vasthundi, MCP.
+00:07:00,339 --> 00:07:04,037
+calendar, files, apps, annitito connect avvali.
 
 189
-00:07:03,664 --> 00:07:05,917
-Model Context Protocol.
+00:07:04,037 --> 00:07:05,664
+Akkade vasthundi, MCP.
 
 190
-00:07:05,917 --> 00:07:07,557
-UPI raakamundu gurthunda?
+00:07:05,664 --> 00:07:07,917
+Model Context Protocol.
 
 191
-00:07:07,557 --> 00:07:09,237
-Okko wallet di okko daari.
+00:07:07,917 --> 00:07:09,557
+UPI raakamundu gurthunda?
 
 192
-00:07:09,237 --> 00:07:13,077
-UPI vachaka, ae app nunchaina, ae bank kaina,
+00:07:09,557 --> 00:07:11,237
+Okko wallet di okko daari.
 
 193
-00:07:13,077 --> 00:07:14,378
-oke system!
+00:07:11,237 --> 00:07:15,077
+UPI vachaka, ae app nunchaina, ae bank kaina,
 
 194
-00:07:14,378 --> 00:07:16,158
-MCP kuda AI ki alantide.
+00:07:15,077 --> 00:07:16,378
+oke system!
 
 195
-00:07:16,158 --> 00:07:18,691
-Daanni support chese AI apps, tools,
+00:07:16,378 --> 00:07:18,158
+MCP kuda AI ki alantide.
 
 196
-00:07:18,691 --> 00:07:20,878
-anni oke paddhathi lo connect avuthayi.
+00:07:18,158 --> 00:07:20,691
+Daanni support chese AI apps, tools,
 
 197
-00:07:20,878 --> 00:07:22,968
-Okkodaniki vere wiring akkarledu!
+00:07:20,691 --> 00:07:22,878
+anni oke paddhathi lo connect avuthayi.
 
 198
-00:07:24,512 --> 00:07:26,592
-Sare, ae paniki ae tool?
+00:07:22,878 --> 00:07:24,968
+Okkodaniki vere wiring akkarledu!
 
 199
-00:07:26,592 --> 00:07:28,632
-First pani chudandi, tarvata tool choose chesukondi.
+00:07:26,512 --> 00:07:28,592
+Sare, ae paniki ae tool?
 
 200
-00:07:28,632 --> 00:07:31,632
-Writing, thinking, doubts kosam,
+00:07:28,592 --> 00:07:30,632
+First pani chudandi, tarvata tool choose chesukondi.
 
 201
-00:07:31,632 --> 00:07:35,432
-ChatGPT, Claude, leda Gemini.
+00:07:30,632 --> 00:07:33,632
+Writing, thinking, doubts kosam,
 
 202
-00:07:35,432 --> 00:07:37,872
-Sources tho research ki, Perplexity.
+00:07:33,632 --> 00:07:37,432
+ChatGPT, Claude, leda Gemini.
 
 203
-00:07:37,872 --> 00:07:40,725
-Mee own notes, PDFs meeda chaduvukovadaniki,
+00:07:37,432 --> 00:07:39,872
+Sources tho research ki, Perplexity.
 
 204
-00:07:40,725 --> 00:07:41,981
-NotebookLM.
+00:07:39,872 --> 00:07:42,725
+Mee own notes, PDFs meeda chaduvukovadaniki,
 
 205
-00:07:41,981 --> 00:07:45,625
-Coding ki, Cursor, GitHub Copilot, Claude Code.
+00:07:42,725 --> 00:07:43,981
+NotebookLM.
 
 206
-00:07:45,625 --> 00:07:49,876
-Images, videos ki, Midjourney, Runway, Gemini.
+00:07:43,981 --> 00:07:47,625
+Coding ki, Cursor, GitHub Copilot, Claude Code.
 
 207
-00:07:49,876 --> 00:07:50,816
-Ee names maruthune untayi.
+00:07:47,625 --> 00:07:51,876
+Images, videos ki, Midjourney, Runway, Gemini.
 
 208
-00:07:50,816 --> 00:07:53,556
-Same question rendu tools lo adigi,
+00:07:51,876 --> 00:07:52,816
+Ee names maruthune untayi.
 
 209
-00:07:53,556 --> 00:07:55,566
-meeku edi nachithe adi vaadandi!
+00:07:52,816 --> 00:07:55,556
+Same question rendu tools lo adigi,
 
 210
-00:07:57,302 --> 00:07:58,936
-Last but important!
+00:07:55,556 --> 00:07:57,566
+meeku edi nachithe adi vaadandi!
 
 211
-00:07:58,936 --> 00:08:02,646
-Student ga AI ni smart ga vaade three ways.
+00:07:59,302 --> 00:08:00,936
+Last but important!
 
 212
-00:08:02,646 --> 00:08:04,846
-One, first meere try cheyandi,
+00:08:00,936 --> 00:08:04,646
+Student ga AI ni smart ga vaade three ways.
 
 213
-00:08:04,846 --> 00:08:07,486
-tarvata AI ni mistakes vethakamanandi.
+00:08:04,646 --> 00:08:06,846
+One, first meere try cheyandi,
 
 214
-00:08:07,486 --> 00:08:09,106
-Answer adagakandi, thappu ekkadundo adagandi!
+00:08:06,846 --> 00:08:09,486
+tarvata AI ni mistakes vethakamanandi.
 
 215
-00:08:09,106 --> 00:08:12,486
-Two, daanni viva examiner ga marchandi.
+00:08:09,486 --> 00:08:11,106
+Answer adagakandi, thappu ekkadundo adagandi!
 
 216
-00:08:12,486 --> 00:08:14,286
-Ee chapter meeda 10 questions,
+00:08:11,106 --> 00:08:14,486
+Two, daanni viva examiner ga marchandi.
 
 217
-00:08:14,286 --> 00:08:17,197
-one by one adugu, ani cheppandi.
+00:08:14,486 --> 00:08:16,286
+Ee chapter meeda 10 questions,
 
 218
-00:08:17,197 --> 00:08:18,678
-Three, meere teacher avvandi.
+00:08:16,286 --> 00:08:19,197
+one by one adugu, ani cheppandi.
 
 219
-00:08:18,678 --> 00:08:22,171
-Meeku arthamaindi mee own words lo AI ki cheppi,
+00:08:19,197 --> 00:08:20,678
+Three, meere teacher avvandi.
 
 220
-00:08:22,171 --> 00:08:23,358
-em miss ayyano adagandi.
+00:08:20,678 --> 00:08:24,171
+Meeku arthamaindi mee own words lo AI ki cheppi,
 
 221
-00:08:23,358 --> 00:08:24,518
-Ippudu two warnings!
+00:08:24,171 --> 00:08:25,358
+em miss ayyano adagandi.
 
 222
-00:08:24,518 --> 00:08:26,678
-Aadhaar, OTP, password,
+00:08:25,358 --> 00:08:26,518
+Ippudu two warnings!
 
 223
-00:08:26,678 --> 00:08:29,695
-ilantivi AI chat lo eppudu pettakandi.
+00:08:26,518 --> 00:08:28,678
+Aadhaar, OTP, password,
 
 224
-00:08:29,695 --> 00:08:31,698
-Second, meeru explain cheyaleni daanni,
+00:08:28,678 --> 00:08:31,695
+ilantivi AI chat lo eppudu pettakandi.
 
 225
-00:08:31,698 --> 00:08:33,358
-mee peru tho submit cheyakandi.
+00:08:31,695 --> 00:08:33,698
+Second, meeru explain cheyaleni daanni,
 
 226
-00:08:33,358 --> 00:08:36,767
-Viva lo question adigithe, AI mee pakkana undadu!
+00:08:33,698 --> 00:08:35,358
+mee peru tho submit cheyakandi.
 
 227
-00:08:38,277 --> 00:08:39,063
-Quick recap!
+00:08:35,358 --> 00:08:38,767
+Viva lo question adigithe, AI mee pakkana undadu!
 
 228
-00:08:39,063 --> 00:08:41,890
-LLM, next word guess chestundi.
+00:08:40,277 --> 00:08:41,063
+Quick recap!
 
 229
-00:08:41,890 --> 00:08:43,274
-Token, daani mukka.
+00:08:41,063 --> 00:08:43,890
+LLM, next word guess chestundi.
 
 230
-00:08:43,274 --> 00:08:45,904
-Context window, daani table.
+00:08:43,890 --> 00:08:45,274
+Token, daani mukka.
 
 231
-00:08:45,904 --> 00:08:48,837
-RAG ante, page teesi chusi cheppadam.
+00:08:45,274 --> 00:08:47,904
+Context window, daani table.
 
 232
-00:08:48,837 --> 00:08:51,184
-Agent ante, pani chesi pettadam.
+00:08:47,904 --> 00:08:50,837
+RAG ante, page teesi chusi cheppadam.
 
 233
-00:08:51,184 --> 00:08:53,879
-MCP ante, annitiki oke system.
+00:08:50,837 --> 00:08:53,184
+Agent ante, pani chesi pettadam.
 
 234
-00:08:53,879 --> 00:08:56,653
-Ippudu ee words ekkada vinna, meeku clear!
+00:08:53,184 --> 00:08:55,879
+MCP ante, annitiki oke system.
 
 235
-00:08:56,653 --> 00:08:58,426
-Indulo ae word inka doubt undo,
+00:08:55,879 --> 00:08:58,653
+Ippudu ee words ekkada vinna, meeku clear!
 
 236
-00:08:58,426 --> 00:08:59,359
-comment lo raayandi.
+00:08:58,653 --> 00:09:00,426
+Indulo ae word inka doubt undo,
 
 237
-00:08:59,359 --> 00:09:00,394
-Thank you!
+00:09:00,426 --> 00:09:01,359
+comment lo raayandi.
 
 238
-00:09:02,950 --> 00:09:05,250
+00:09:01,359 --> 00:09:02,394
+Thank you!
+
+239
+00:09:04,950 --> 00:09:07,250
 Subscribe chesi, maatho nerchukondi!
