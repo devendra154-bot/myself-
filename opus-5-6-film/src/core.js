@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 export { THREE };
-export const W = 1920, H = 1080, VH = 804, FPS = 24, DUR = 45;
+const V = new URLSearchParams(location.search).get('v') === '1'; // portrait mode for the Short
+export const W = V ? 1080 : 1920, H = V ? 1920 : 1080, VH = V ? 1920 : 804, FPS = 24, DUR = 45;
 export const ASPECT = W / VH;
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const lerp = (a, b, t) => a + (b - a) * t;

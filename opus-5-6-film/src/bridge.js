@@ -1,5 +1,5 @@
 // The slabs become towers: ink drafting -> solid bridge -> dawn to night in one shot -> into the beacon.
-import { THREE, RNG, clamp, lerp, ss, outExpo, inExpo, inOut, key, drift, cam, aim, NOISE, ASPECT } from './core.js';
+import { THREE, RNG, clamp, lerp, ss, outExpo, inExpo, inOut, key, drift, cam, aim, NOISE, ASPECT, W, VH } from './core.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 const SPAN = 230, HT = 66, DECK = 17, TX = 6.2, SAG = 44;
 const Bx = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
@@ -23,7 +23,7 @@ export function bridgeScene() {
   const geo = mergeGeometries(solid.map(g => { const n = g.index ? g.toNonIndexed() : g; return n; }));
   { const e = new THREE.EdgesGeometry(geo, 30); line.push(...e.attributes.position.array); }
   const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(line, 3));
-  const U = { t: { value: 0 }, draw: { value: 0 }, build: { value: 0 }, night: { value: 0 }, sun: { value: new THREE.Vector3() }, sunC: { value: new THREE.Color() }, amb: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, zen: { value: new THREE.Color() }, paper: { value: 1 }, fogk: { value: 1 }, refl: { value: null }, res: { value: new THREE.Vector2(1920, 804) }, clipY: { value: -1 }, tm: { value: new THREE.Matrix4() } };
+  const U = { t: { value: 0 }, draw: { value: 0 }, build: { value: 0 }, night: { value: 0 }, sun: { value: new THREE.Vector3() }, sunC: { value: new THREE.Color() }, amb: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, zen: { value: new THREE.Color() }, paper: { value: 1 }, fogk: { value: 1 }, refl: { value: null }, res: { value: new THREE.Vector2(W, VH) }, clipY: { value: -1 }, tm: { value: new THREE.Matrix4() } };
   const SKY = `${NOISE}
   vec3 skyc(vec3 d){float h=max(d.y,0.);float sd=max(dot(d,sun),0.);vec3 c=mix(hor,zen,pow(h,.45));c+=sunC*(pow(sd,900.)*14.+pow(sd,60.)*.35+pow(sd,7.)*.22);
     vec2 q=d.xz/(d.y+.12)*1.1+vec2(t*.10,t*.03);float cl=smoothstep(.46,.82,fbm(q))*smoothstep(.0,.16,d.y);c=mix(c,hor*.75+sunC*.35*(.35+pow(sd,4.)),cl*.62*(1.-night*.6));
@@ -64,7 +64,7 @@ export function bridgeScene() {
   const lamps = new THREE.Points(lgm, new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: `attribute float id;uniform float night;varying float b;varying vec3 c;void main(){vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;bool bc=id>${(nLamp - .5).toFixed(1)};float on=smoothstep(0.,.35,night-fract(id*.137)*.55);gl_PointSize=clamp((bc?2600.:1500.)/-m.z,3.,900.);b=on*(bc?1.6:.75);c=bc?vec3(1.,.27,.09):vec3(1.,.56,.24);}`, fragmentShader: `varying float b;varying vec3 c;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(c*b*(pow(max(1.-r,0.),6.)*9.+pow(max(1.-r,0.),2.)*.12),1.);}` }));
   lamps.frustumCulled = false;
   scene.add(sky, hills, city, bridge, lines, water, lamps);
-  const rt = new THREE.WebGLRenderTarget(960, 402, { type: THREE.HalfFloatType, samples: 0 }); U.refl.value = rt.texture; const mc = cam(36);
+  const rt = new THREE.WebGLRenderTarget(W / 2, VH / 2, { type: THREE.HalfFloatType, samples: 0 }); U.refl.value = rt.texture; const mc = cam(36);
   // time-of-day palette: paper, dawn, day, sunset, dusk, night
   const P = { tod: [0, .2, .42, .64, .8, 1],
     hor: [[1.30, 1.10, .84], [1.05, .56, .34], [.62, .72, .82], [1.25, .42, .14], [.42, .16, .20], [.040, .040, .075]],
@@ -75,7 +75,7 @@ export function bridgeScene() {
   return { scene, camera, update(t) {
     const u = t - 15; U.t.value = t * .9;
     U.draw.value = Math.pow(clamp(u / 2.9), 1.25) * 1.9 + .32; U.build.value = clamp((t - 17.85) / 1.45);
-    const tod = key([[17.5, 0], [18.7, .2], [19.7, .42], [20.7, .64], [21.35, .82], [22.1, 1]], t);
+    const tod = window.TOD ?? key([[17.5, 0], [18.7, .2], [19.7, .42], [20.7, .64], [21.35, .82], [22.1, 1]], t);
     U.hor.value.setRGB(...pal('hor', tod)); U.zen.value.setRGB(...pal('zen', tod)); U.sunC.value.setRGB(...pal('sc', tod)); U.amb.value.setRGB(...pal('am', tod));
     U.night.value = ss(.70, .98, tod); U.fogk.value = key([[17.6, 9], [18.6, 1.5], [20, .75], [22, .8]], t); U.paper.value = 0;
     const sa = lerp(.10, Math.PI - .02, clamp((tod - .16) / .56)), th = tod > .8 ? .6 : 0; // sun crosses behind the bridge, left to right

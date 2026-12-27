@@ -1,5 +1,5 @@
-import { THREE, W, H, VH, FPS, DUR, clamp, lerp, ss, outExpo, inExpo, canvas, NOISE } from './core.js';
-import { sparkScene } from './spark.js'; import { cityScene } from './city.js'; import { bridgeScene } from './bridge.js'; import { atomScene } from './atoms.js'; import { drumScene, STATS } from './drums.js';
+import { THREE, W, H, VH, FPS, DUR, clamp, lerp, ss, outExpo, inExpo, canvas, aim, NOISE } from './core.js';
+import { sparkScene } from './spark.js'; import { cityScene } from './city.js'; import { bridgeScene } from './bridge.js'; import { atomScene } from './atoms.js'; import { drumScene, STATS } from './drums.js'; import { SHOTS } from './shots.js';
 const HT = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
 export const SUBS = [ // subtitles, in the lower bar
   [1.2, 4.35, 'Every great thing starts as a spark.'], [5.95, 8.5, 'This one is Claude Opus 5.6.'], [9.9, 11.2, 'It writes the code.'], [11.3, 13.2, 'Then it checks its own work.'],
@@ -35,11 +35,11 @@ async function init() {
   const fin = mat({ a: { value: acc.texture }, b: { value: up[0].texture }, s: { value: st[0].texture }, o: { value: ovT }, f: { value: 0 }, ex: { value: 1 }, bl: { value: .1 }, sk: { value: .1 }, fl: { value: new THREE.Vector4() }, fade: { value: 1 }, ca: { value: .0012 }, warm: { value: 0 } },
     `uniform sampler2D a,b,s,o;uniform float f,ex,bl,sk,fade,ca,warm;uniform vec4 fl;${NOISE}
     vec3 aces(vec3 x){const mat3 m1=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777),m2=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);x=m1*x;x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.4329510)+.238081);return clamp(m2*x,0.,1.);}
-    void main(){float bar=138./1080.;vec2 u=vec2(v.x,(v.y-bar)/(1.-2.*bar));vec3 c=vec3(0.);
+    void main(){float bar=${((H - VH) / 2 / H).toFixed(6)};vec2 u=vec2(v.x,(v.y-bar)/(1.-2.*bar));vec3 c=vec3(0.);
       if(u.y>0.&&u.y<1.){vec2 q=u-.5;float r2=dot(q*vec2(1.,.6),q*vec2(1.,.6));vec2 d=q*r2*ca*14.;
         c=vec3(texture2D(a,u+d).r,texture2D(a,u).g,texture2D(a,u-d).b);vec3 B=texture2D(b,u).rgb;c=mix(c,B,bl);c+=texture2D(s,u).rgb*sk*vec3(1.,.62,.42);
         c*=ex*(1.-r2*1.15);c=mix(c,fl.rgb,fl.a);c=aces(c*1.25);c=pow(c,vec3(1./2.2));c=mix(c,c*c*(3.-2.*c),.22);
-        float g=h21(v*vec2(1920.,1080.)+fract(f*vec2(.754,.569))*913.)+h21(v*vec2(1920.,1080.)*1.0+fract(f*vec2(.38,.91))*517.)-1.;float lu=dot(c,vec3(.3,.6,.1));c+=g*.030*(1.-lu*.75)*smoothstep(-.02,.12,lu);c*=fade;}
+        float g=h21(v*vec2(${W}.,${H}.)+fract(f*vec2(.754,.569))*913.)+h21(v*vec2(${W}.,${H}.)*1.0+fract(f*vec2(.38,.91))*517.)-1.;float lu=dot(c,vec3(.3,.6,.1));c+=g*.030*(1.-lu*.75)*smoothstep(-.02,.12,lu);c*=fade;}
       vec4 t=texture2D(o,v);c=mix(c,t.rgb/max(t.a,.001),t.a);gl_FragColor=vec4(c,1.);}`);
   // --- edit: which scene(s) at time t, exposure, flashes
   const IV = [1.5, 1.2, .9], HOT = [6, 3.2, 1.6];
@@ -68,10 +68,12 @@ async function init() {
     ovT.needsUpdate = true;
   }
   const HAL = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
-  window.renderFrame = (f, nScale = 1) => {
-    const t0 = f / FPS, e = edit(t0); R.setRenderTarget(acc); R.setClearColor(0, 1); R.clear();
+  window.renderShot = (name, f, q = 1) => renderFrame(f, q, SHOTS[name].f);
+  window.SHOTS = SHOTS;
+  window.renderFrame = (f, nScale = 1, shot) => {
+    const o0 = shot ? shot(f / FPS) : {}, t0 = o0.t ?? f / FPS, e = { ...edit(t0), ...o0.e }; R.setRenderTarget(acc); R.setClearColor(0, 1); R.clear();
     for (const [name, wt] of nScale ? e.mix : []) { const s = S[name], n = Math.max(2, Math.round(e.n * nScale * (e.mix.length > 1 ? .6 : 1)));
-      for (let i = 0; i < n; i++) { const t = t0 + (i + .5) / n * (t0 >= 9 && t0 < 14.5 ? .3 : .5) / FPS; s.update(t, e.mode); const c = s.camera;
+      for (let i = 0; i < n; i++) { const t = t0 + (i + .5) / n * (t0 >= 9 && t0 < 14.5 ? .3 : .5) / FPS; const o = shot ? shot(f / FPS + t - t0) : {}; window.TOD = o.tod; s.update(shot ? o.t : t, e.mode); const c = s.camera; if (o.cam) { aim(c, ...o.cam); s.focus = Math.hypot(...o.cam[0].map((v, j) => v - o.cam[1][j])) * (name === 'drums' ? .87 : 1); } if (o.fov || o.fovk) c.fov = o.fov || Math.min(100, c.fov * o.fovk);
         const k = i + 1 + (f % 7) * n, r = Math.sqrt(HAL(k, 2)), th = HAL(k, 3) * 6.2832, jx = HAL(k, 5) - .5, jy = HAL(k, 7) - .5, ox = r * Math.cos(th) * s.ap, oy = r * Math.sin(th) * s.ap, P = c.projectionMatrix;
         c.updateProjectionMatrix(); c.translateX(ox); c.translateY(oy); c.updateMatrixWorld(); P.elements[8] += -P.elements[0] * ox / s.focus + jx * 2 / W; P.elements[9] += -P.elements[5] * oy / s.focus + jy * 2 / VH; c.projectionMatrixInverse.copy(P).invert();
         s.pre && s.pre(R); R.setRenderTarget(one); R.setClearColor(0, 1); R.clear(); R.render(s.scene, c);
@@ -79,7 +81,7 @@ async function init() {
     let src = acc; for (let i = 0; i < L; i++) { down.uniforms.a.value = src.texture; down.uniforms.p.value.set(1 / src.width, 1 / src.height); down.uniforms.first.value = i === 0 ? 1 : 0; pass(down, dn[i]); src = dn[i]; }
     let u = dn[L - 1]; for (let i = L - 2; i >= 0; i--) { upm.uniforms.a.value = u.texture; upm.uniforms.b.value = dn[i].texture; upm.uniforms.p.value.set(1 / u.width, 1 / u.height); pass(upm, up[i]); u = up[i]; }
     streak.uniforms.a.value = dn[1].texture; streak.uniforms.d.value = 1 / 240; streak.uniforms.th.value = 1.1; pass(streak, st[0]); streak.uniforms.th.value = 0; streak.uniforms.a.value = st[0].texture; streak.uniforms.d.value = 5 / 240; pass(streak, st[1]); streak.uniforms.a.value = st[1].texture; streak.uniforms.d.value = 1.5 / 240; pass(streak, st[0]);
-    overlay(t0); const U = fin.uniforms; U.f.value = f; U.ex.value = e.ex; U.bl.value = e.bl; U.sk.value = e.sk; U.fl.value.set(...e.fl); U.fade.value = e.fade; pass(fin, null); R.getContext().finish();
+    shot ? (X.clearRect(0, 0, W, H), ovT.needsUpdate = true) : overlay(t0); const U = fin.uniforms; U.f.value = f; U.ex.value = e.ex; U.bl.value = e.bl; U.sk.value = e.sk; U.fl.value.set(...e.fl); U.fade.value = e.fade; pass(fin, null); R.getContext().finish();
   };
   window.grab = (q = .96) => cv.toDataURL('image/jpeg', q); window.READY = true;
 }
