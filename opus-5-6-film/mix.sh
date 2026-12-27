@@ -1,5 +1,5 @@
 #!/bin/bash
-# bash mix.sh [ta|te|te_bunty]
+# bash mix.sh [ta|te|te_bunty|short]
 # Builds audio/mix.wav: score re-cut to the picture, narration, effects. Voice ducks the score.
 cd "$(dirname "$0")/audio"
 d(){ python3 -c "print(int(round($1*1000)))"; }
@@ -8,6 +8,8 @@ X=mp3; P=vo_; O=mix.wav
 if [ "$1" = ta ]; then X=wav; P=ta/vo_; O=mix_ta.wav; V="${V/price:38.0 /}"; V="${V/end:41.6/end:41.35} price:37.9 ask:42.75"; fi
 if [ "$1" = te ]; then X=wav; P=te/vo_; O=mix_te.wav; V="spark:1.2 title:6.0 code:10.0 bridge:15.8 atom:20.25 n1:27.15 n2:31.05 n3:34.05 price:37.9 same:39.5 end:41.35 ask:42.9"; fi
 if [ "$1" = te_bunty ]; then X=wav; P=te_bunty/vo_; O=mix_te_bunty.wav; V="spark:1.2 title:6.0 code:10.25 bridge:15.9 atom:20.35 n1:27.1 n2:31.03 n3:34.5 price:37.95 same:39.55 end:41.4 ask:42.95"; fi
+# the film inside the Short: same mix without the closing question, which the Short asks itself
+if [ "$1" = short ]; then X=wav; P=te_bunty/vo_; O=mix_short_film.wav; V="spark:1.2 title:6.0 code:10.25 bridge:15.9 atom:20.35 n1:27.1 n2:31.03 n3:34.5 price:37.95 same:39.55 end:41.4"; fi
 N=$(wc -w <<<"$V")
 # file:start:gain(dB):trim-in:trim-len
 S="sfx_riser:1.25:-9:0:3.75 sfx_impact:5:-5:0:4 sfx_whoosh:8.62:-4:0:1.4 sfx_whoosh:14.7:-13:0:1.4 sfx_riser:18.95:-14:0:3.9 sfx_whoosh:22.45:-3:0:1.4 sfx_impact:22.85:-13:0:4 sfx_riser:23.2:-13:0:3.8 sfx_impact:27:-6:0:4 sfx_drum:29.3:-9:0.85:1.15 sfx_impact:30.2:-10:0:3 sfx_whoosh:30.92:-7:0:1 sfx_drum:32.5:-9:0.85:1.15 sfx_impact:33.4:-10:0:3 sfx_whoosh:33.92:-7:0:1 sfx_drum:35.85:-9:0.85:1.15 sfx_impact:36.8:-8:0:3 sfx_ember:0.3:14:0:4 sfx_ember:37.6:14:0:3.4 sfx_impact:41:-3:0:4"

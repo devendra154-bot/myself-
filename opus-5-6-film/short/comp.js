@@ -1,11 +1,11 @@
 // "No video editor" Short: 1080x1920, 24 fps. Every picture here is the film's own output, code or sound.
-const W = 1080, H = 1920, FPS = 24, DUR = 49.5, cv = document.getElementById('c'), X = cv.getContext('2d');
+const W = 1080, H = 1920, FPS = 24, DUR = 86.4, cv = document.getElementById('c'), X = cv.getContext('2d');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const out = t => t >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t)), back = t => { t = clamp(t); return 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2); };
 const key = (k, t) => { if (t <= k[0][0]) return k[0][1]; for (let i = 0; i < k.length - 1; i++) if (t < k[i + 1][0]) return lerp(k[i][1], k[i + 1][1], ss(k[i][0], k[i + 1][0], t)); return k[k.length - 1][1]; };
 const CREAM = '#f4e8d6', INK = '#1d120c', CLAY = '#e0703f', PAPER = '#ece2d0', NIGHT = '#0b1519', DIM = 'rgba(244,232,214,.62)';
 // scene starts
-const T = { hook: 0, none: 3.5, prompt: 7.6, facts: 11, code: 14.8, demo: 19.2, draft: 25.8, sound: 30.5, frames: 34.6, result: 40.5, cta: 46.1 };
+const T = { hook: 0, none: 3.5, prompt: 7.6, facts: 11, code: 14.8, demo: 19.2, draft: 25.8, sound: 30.5, frames: 34.6, film: 40.5 };
 // captions: [line start in the edit, [[word, time in take], ...] per chunk]; words light up as they are spoken
 const CAPS = [
   [.15, [['Ee', .12], ['video', .28], ['ni', .8]], [['okka', 1.4], ['video', 1.8], ['editor', 2.14], ['kooda', 2.48], ['lekunda', 2.72], ['chesaam!', 3.1]]],
@@ -16,8 +16,17 @@ const CAPS = [
   [25.9, [['First', .1], ['draft', .44], ['ila', 1.06], ['vachindi.', 1.28]], [['Thappulu', 2.24], ['thane', 2.6], ['choosi,', 2.9]], [['thane', 3.44], ['fix', 3.74], ['chesindi.', 3.98]]],
   [30.6, [['Voice,', 1.18], ['music,', 1.64], ['sound', 2.12], ['effects,', 2.36]], [['anni', 2.9], ['ElevenLabs', 3.14], ['tho.', 3.74]]],
   [34.7, [['Prathi', 1.94], ['okkati', 2.26], ['code', 3.1], ['nunche', 3.32], ['vachindi!', 3.58]]],
-  [38.95, [['Result?', .1]], [['Meere', 1.0], ['choodandi!', 1.26]]]];
-const END = { hook: 3.5, prompt: 11, facts: 14.8, code: 19.2, demo: 25.8, draft: 30.5, sound: 34.6, frames: 38.9, result: 40.9 }, ENDS = Object.values(END);
+  [38.95, [['Result?', .1]], [['Meere', 1.0], ['choodandi!', 1.26]]],
+  // the film itself, starting at 40.5
+  [41.7, [['Prathi', 0], ['goppa', .32], ['vishayam', .64]], [['oka', 1.44], ['spark', 1.68], ['thone', 2.02], ['start', 2.28], ['avuthundi.', 2.54]]],
+  [46.5, [['Idhe', .04], ['Claude', .62], ['Opus', 1.18], ['5.6.', 1.62]]],
+  [50.75, [['Code', .02], ['adhe', .24], ['raasthundi.', .44]], [['Tharvatha,', 1.24], ['adhe', 2.06], ['check', 2.34], ['chesthundi.', 2.54]]],
+  [56.4, [['Three', 0], ['dimensions', .26], ['lo', .86], ['choosthundi.', 1.02]], [['Choosindi', 1.9], ['alaage', 2.72], ['build', 3.16], ['chesthundi.', 3.42]]],
+  [60.85, [['Oka', .02], ['full', .3], ['skyline', .62], ['nunchi', 1.14]], [['dhaani', 1.8], ['lopala', 2.1], ['unna', 2.44], ['atoms', 2.8], ['varaku.', 3.24]]],
+  [67.6, [['55', 1.62], ['nunchi', 2.34], ['65!', 3.1]]], [71.53, [['27', 1.16], ['nunchi', 1.78], ['63!', 2.32]]], [75, [['65', 1.36], ['nunchi', 1.92], ['91!', 2.2]]],
+  [78.45, [['Mari,', .04], ['price', .6], ['entha?', .88]]], [80.05, [['Adhe', .08], ['paatha', .34], ['price!', .62]]]];
+const STATS = [[27, 31, 30.2, 'General intelligence', 'AA Intelligence Index v5.1', '55', '65', CREAM], [31, 34, 33.4, 'Business workflows', 'AutomationBench 1.5', '27.0%', '63.0%', INK], [34, 37.5, 36.8, 'Visual reasoning', 'BenchCAD 2.1, with tools', '65.3%', '91.4%', CREAM]];
+const END = { hook: 3.5, prompt: 11, facts: 14.8, code: 19.2, demo: 25.8, draft: 30.5, sound: 34.6, frames: 38.9, result: 40.85, f1: 45.2, f2: 49, f3: 54.3, f4: 60.75, f5: 65, f6: 71.45, f7: 74.45, f8: 77.95, f9: 79.95, f10: 81.4 }, ENDS = Object.values(END);
 const img = {}; let wave, code = [];
 const load = async u => { const r = await fetch(u); if (!r.ok) throw Error(u); return createImageBitmap(await r.blob()); };
 const cache = new Map(); async function clip(n, f, len) { const k = `clips/${n}/${String(clamp(Math.round(f), 0, len - 1)).padStart(4, '0')}.jpg`; if (!cache.has(k)) { if (cache.size > 6) { const o = cache.keys().next().value; cache.get(o).close(); cache.delete(o); } cache.set(k, await load(k)); } return cache.get(k); }
@@ -28,9 +37,9 @@ function full(b, z = 1, dx = 0, dy = 0) { const w = W * z, h = H * z; X.drawImag
 function caption(t, dark, y = 1440) {
   CAPS.forEach(([t0, ...ch], ci) => ch.forEach((c, i) => {
     const a = t0 + c[0][1] - .06, b = i < ch.length - 1 ? t0 + ch[i + 1][0][1] - .06 : ENDS[ci]; if (t < a || t >= b) return;
-    let px = 84; font(px); const lay = () => { const L = [[]]; let w = 0; font(px); for (const q of c) { const m = X.measureText(q[0] + ' ').width; if (w + m > 850 && L.at(-1).length) { L.push([]); w = 0; } L.at(-1).push([q[0], q[1], m]); w += m; } return L; };
+    let px = 84; font(px); const lay = () => { const L = [[]]; let w = 0; font(px); for (const q of c) { const m = X.measureText(q[0] + ' ').width; if (w + m > 890 && L.at(-1).length) { L.push([]); w = 0; } L.at(-1).push([q[0], q[1], m]); w += m; } return L; };
     const L = lay(), e = back((t - a) / .22); X.save(); X.translate(W / 2 - 20, y); X.scale(lerp(.86, 1, e), lerp(.86, 1, e)); X.globalAlpha = ss(0, .1, t - a);
-    L.forEach((ln, li) => { let x = -ln.reduce((s, q) => s + q[2], 0) / 2 + 10; for (const [s, tw, m] of ln) { const on = t >= t0 + tw - .04, cur = on && !(c.some(q => q[1] > tw && t >= t0 + q[1] - .04)); tx(s, x, li * 98, px, cur ? (dark === 2 ? CREAM : CLAY) : dark ? INK : CREAM, { a: on ? 1 : .32, sh: dark ? 0 : 30 }); x += m; } }); X.restore(); }));
+    L.forEach((ln, li) => { let x = -ln.reduce((s, q) => s + q[2], 0) / 2 + 10; for (const [s, tw, m] of ln) { const on = t >= t0 + tw - .04, cur = on && !(c.some(q => q[1] > tw && t >= t0 + q[1] - .04)); tx(s, x, li * 98, px, cur ? (dark === 2 ? CREAM : dark === 3 ? INK : CLAY) : dark && dark !== 3 ? INK : CREAM, { a: on ? 1 : .32, sh: dark ? 0 : 30 }); x += m; } }); X.restore(); }));
 }
 function step(n, title, t, dark) { const e = out(t / .5); tx(`Step ${n}`, 100, 250 - (1 - e) * 30, 50, CLAY, { a: e }); tx(title, 98, 352 + (1 - e) * 40, 96, dark ? INK : CREAM, { a: e, ls: '-2px' }); }
 const KW = /^(export|const|let|for|of|if|return|function|new|import|from|else|class|vec2|vec3|vec4|float|uniform|varying|void)$/;
@@ -92,16 +101,23 @@ const S = {
     const n = Math.round(1080 * ss(.3, 1.9, t)); tx(n.toLocaleString('en-US') + ' frames', W / 2, 340, 148, CREAM, { al: 'center', ls: '-4px', sh: 40 });
     const k = ss(5.35, 5.9, t); X.fillStyle = `rgba(0,0,0,${k})`; X.fillRect(0, 0, W, H);
   },
-  async result(t) { const c = [[0, 'build', 52], [2.15, 'roll', 44], [3.95, 'dive', 40]]; let i = 2; while (t < c[i][0]) i--; const u = t - c[i][0]; full(await clip(c[i][1], u * FPS, c[i][2]), 1.08 - .08 * out(u / .6)); if (i === 1) tx('Visual reasoning', W / 2, 560, 84, CREAM, { al: 'center', a: ss(.1, .4, u) }), tx('65.3% to 91.4%', W / 2, 1400, 84, CLAY, { al: 'center', a: ss(.95, 1.2, u) }); },
-  async cta(t) { full(await clip('end', t * FPS, 90)); const a = out((t - .12) / .4), b = out((t - 1.3) / .4), f = 1 - ss(3.05, 3.38, t); X.globalAlpha = f; tx('Meeru em build', W / 2 - 10, 1080 + (1 - a) * 40, 120, CREAM, { al: 'center', a, ls: '-3px', sh: 40 }); tx('chesthaaru?', W / 2 - 10, 1206 + (1 - a) * 40, 120, CREAM, { al: 'center', a, ls: '-3px', sh: 40 }); tx('Comment lo cheppandi!', W / 2 - 10, 1356 + (1 - b) * 30, 72, CLAY, { al: 'center', a: b, sh: 30 }); tx('Independent fan film, not made by Anthropic.', W / 2 - 10, 1480, 34, DIM, { al: 'center', a: ss(.6, 1, t), w: 400 }); X.globalAlpha = 1; }
+  async film(t) {
+    full(await clip('film', t * FPS, 1116)); const pale = ss(9, 9.5, t) * ss(22.8, 22, t) + ss(22.9, 23.4, t) * ss(26.95, 26.5, t);
+    if (pale > 0) { const g = X.createLinearGradient(0, 1180, 0, H); g.addColorStop(0, 'rgba(12,8,6,0)'); g.addColorStop(.3, `rgba(12,8,6,${.62 * pale})`); g.addColorStop(1, `rgba(12,8,6,${.7 * pale})`); X.fillStyle = g; X.fillRect(0, 1180, W, H - 1180); }
+    tx('The full film', W / 2, 800, 120, CREAM, { al: 'center', ls: '-3px', a: ss(.15, .35, t) * ss(1.2, .95, t) });
+    for (const [a, b, l, lab, src, from, to, col] of STATS) if (t >= a && t < b) { const e = out((t - a - .08) / .5), d = out((t - l) / .35); tx(lab, 100, 246 + (1 - e) * 30, 88, col, { a: e, ls: '-2px' }); tx(src, 102, 304, 38, col, { a: e * .85, w: 400 }); if (t < l) tx(`Opus 5.5: ${from}`, 100, 390, 60, col, { a: ss(l - .85, l - .65, t), w: 400 }); else tx(`Opus 5.6: ${to}`, 100, 390 + (1 - d) * 24, 72, col, { a: d }); }
+    if (t > 39.45 && t < 41) { const a = ss(39.5, 39.8, t) * ss(40.98, 40.8, t); tx('$4 in. $20 out.', W / 2, 1010, 124, CREAM, { al: 'center', a, ls: '-3px', sh: 40 }); tx('Per million tokens, same as Opus 5.5', W / 2, 1080, 42, CREAM, { al: 'center', a: a * .85, w: 400, sh: 30 }); }
+    if (t > 41.9) { const u = t - 42.95, a = out(u / .4), b = out((u - 1.25) / .4); tx('Meeru em build', W / 2 - 10, 1010 + (1 - a) * 40, 120, CREAM, { al: 'center', a, ls: '-3px', sh: 40 }); tx('chesthaaru?', W / 2 - 10, 1136 + (1 - a) * 40, 120, CREAM, { al: 'center', a, ls: '-3px', sh: 40 }); tx('Comment lo cheppandi!', W / 2 - 10, 1286 + (1 - b) * 30, 72, CLAY, { al: 'center', a: b, sh: 30 });
+      const n = ss(41.9, 42.4, t); tx('Independent fan film, not made by Anthropic.', W / 2 - 10, 1430, 36, DIM, { al: 'center', a: n, w: 400 }); tx('Benchmarks and prices: Anthropic, December 21, 2026', W / 2 - 10, 1480, 36, DIM, { al: 'center', a: n, w: 400 }); }
+    X.fillStyle = `rgba(0,0,0,${ss(45.45, 45.85, t)})`; X.fillRect(0, 0, W, H);
+  },
 };
 const N = Object.keys(T);
 window.renderFrame = async f => {
   const t = f / FPS; let i = N.length - 1; while (t < T[N[i]]) i--; const n = N[i], u = t - T[n]; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.fillStyle = '#000'; X.fillRect(0, 0, W, H);
-  await S[n](u); if (!['none', 'cta'].includes(n)) caption(t, n === 'facts' ? 2 : n === 'prompt');
+  await S[n](u); if (n !== 'none') caption(t, n === 'facts' ? 2 : n === 'prompt' || (n === 'film' && (u >= 31 && u < 34 ? 1 : u >= 27 && u < 31 ? 3 : 0)), n === 'film' && u >= 27 && u < 31 ? 1510 : 1440);
   // cut transitions: next scene punches in from a clay wipe
-  if (i > 0 && !['result', 'cta', 'demo'].includes(n) && u < .3) { const k = out(u / .3); X.fillStyle = n === 'facts' ? INK : CLAY; X.fillRect(0, 0, W, H * (1 - k)); }
-  if (n === 'result' && u < .3) { X.fillStyle = `rgba(255,244,226,${.9 * Math.exp(-u * 14)})`; X.fillRect(0, 0, W, H); }
+  if (i > 0 && !['film', 'demo'].includes(n) && u < .3) { const k = out(u / .3); X.fillStyle = n === 'facts' ? INK : CLAY; X.fillRect(0, 0, W, H * (1 - k)); }
 };
 window.grab = () => cv.toDataURL('image/jpeg', .95);
 (async () => {
