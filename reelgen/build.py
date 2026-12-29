@@ -67,6 +67,9 @@ def main():
     global LANG
     LANG = day.get("lang") or "te"
     spec = {"theme": pick_theme(day), "badge": day.get("badge", f"DAY {n}/30"), "palette": day.get("palette"), "scenes": []}
+    if day.get("presenter"):
+        import base64
+        spec["presenter"] = "data:image/png;base64," + base64.b64encode(open(day["presenter"], "rb").read()).decode()
     wavs = []
     scenes = [dict(s) for s in day["scenes"]]
     # every reel ends with the follow ask for DevInventor
