@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="te"><head><meta charset="utf-8">
+<!-- 16:9 long-video template (1920x1080). Same SPEC contract as template.html:
+     window.SPEC = {badge, presenter, scenes:[{k, dur, voiceDur, cap, ...}]}; exposes window.TOTAL and render(t). -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+Telugu:wght@600;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0b0f1a;font-family:Inter,'Noto Sans Telugu',sans-serif;color:#f4f6fb}
+#bg{position:absolute;inset:0;background:
+ radial-gradient(900px 600px at 20% 10%,#1d2b5a55,transparent 70%),radial-gradient(800px 600px at 90% 90%,#0e7c6b44,transparent 70%),
+ linear-gradient(#ffffff08 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/60px 60px}
+#top{position:absolute;left:80px;right:80px;top:44px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:26px;color:#aab3c8}
+#top b{color:#c6f432}
+#badge{background:#c6f432;color:#0b0f1a;padding:8px 18px;border-radius:30px;font-size:22px}
+#bar{position:absolute;left:80px;right:80px;top:96px;height:6px;border-radius:6px;background:#ffffff14}
+#bar i{display:block;height:100%;border-radius:6px;background:#c6f432;width:0}
+#chap{position:absolute;left:80px;top:130px;font-size:24px;font-weight:700;color:#7dd3fc;letter-spacing:.08em;text-transform:uppercase}
+#stage{position:absolute;left:80px;top:190px;width:1080px;height:640px}
+#pres{position:absolute;right:40px;bottom:0;height:940px;z-index:3}
+#cap{position:absolute;left:80px;width:1080px;bottom:60px;text-align:left;z-index:5}
+#cap span{display:inline-block;font-size:44px;font-weight:800;margin:0 10px 8px 0;padding:4px 12px;border-radius:12px;background:#000a}
+#cap span.cur{background:#c6f432;color:#0b0f1a}
+.hook h1{font-size:96px;line-height:1.12;font-weight:800}
+.hl{background:#c6f432;color:#0b0f1a;padding:0 14px;border-radius:14px}
+.em{color:#c6f432}
+.ttl{font-size:58px;font-weight:800;margin-bottom:28px}
+.items{display:flex;flex-direction:column;gap:18px}
+.it{display:flex;align-items:center;gap:22px;background:#151b2e;border:2px solid #ffffff14;border-radius:22px;padding:20px 28px;font-size:40px;font-weight:700}
+.it .n{min-width:64px;height:64px;border-radius:16px;background:#c6f432;color:#0b0f1a;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800}
+.it.on{border-color:#c6f432;box-shadow:0 0 0 6px #c6f43222}
+.ex{display:flex;gap:30px;align-items:stretch}
+.box{flex:1;background:#151b2e;border:2px solid #ffffff14;border-radius:26px;padding:34px}
+.box small{display:block;font-size:22px;color:#aab3c8;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.box b{font-size:46px;line-height:1.2}
+.box.acc{border-color:#c6f432}
+.note{margin-top:26px;font-size:34px;color:#cbd5e1;border-left:6px solid #7dd3fc;padding-left:20px}
+.chapter{display:flex;flex-direction:column;justify-content:center;height:100%}
+.chapter .num{font-size:180px;font-weight:800;color:#c6f432;line-height:1}
+.chapter .nm{font-size:76px;font-weight:800;margin-top:10px}
+.win{background:#f8fafc;color:#0f172a;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px #0008}
+.win .tb{background:#e2e8f0;padding:16px 22px;display:flex;gap:10px;align-items:center;font-size:24px;color:#334155}
+.win .tb i{width:16px;height:16px;border-radius:50%;background:#f87171;display:inline-block}.win .tb i+i{background:#fbbf24}.win .tb i+i+i{background:#34d399}
+.win .url{margin-left:16px;background:#fff;border-radius:10px;padding:6px 16px;flex:1}
+.win .bd{padding:30px 36px;font-size:36px;line-height:1.5;min-height:360px}
+.win .bd p{opacity:0}
+.cta{text-align:left}.cta h1{font-size:84px;line-height:1.15;font-weight:800}
+.btn{display:inline-block;margin-top:36px;background:#c6f432;color:#0b0f1a;font-size:44px;font-weight:800;padding:20px 40px;border-radius:60px}
+.in{opacity:0;transform:translateY(30px)}
+</style></head><body>
+<div id="bg"></div>
+<div id="top"><span>@devinventor2010 · <b>AI TELUGU</b></span><span id="badge"></span></div>
+<div id="bar"><i id="barI"></i></div>
+<div id="chap"></div>
+<div id="stage"></div>
+<img id="pres" alt="">
+<div id="cap"></div>
+<script>
+const S = window.SPEC || { scenes: [] };
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>').replace(/\*(.+?)\*/g, '<span class="em">$1</span>');
+document.getElementById('badge').textContent = S.badge || '';
+const P = document.getElementById('pres'); if (S.presenter) P.src = S.presenter; else P.style.display = 'none';
+let t0 = 0; const SC = S.scenes.map((sc) => { const o = { sc, s: t0, e: t0 + sc.dur }; t0 += sc.dur; return o; });
+window.TOTAL = t0;
+let chapter = '';
+SC.forEach((o) => { if (o.sc.k === 'chapter') chapter = o.sc.title || ''; o.chap = o.sc.chap || chapter; });
+function html(sc) {
+  if (sc.k === 'hook') return `<div class="hook">${(sc.lines || []).map((l) => `<h1 class="in">${md(l)}</h1>`).join('')}</div>`;
+  if (sc.k === 'chapter') return `<div class="chapter"><div class="num in">${esc(sc.n || '')}</div><div class="nm in">${md(sc.title || '')}</div></div>`;
+  if (sc.k === 'list' || sc.k === 'steps') return `<div class="ttl in">${md(sc.title || '')}</div><div class="items">${(sc.items || []).map((it, j) => `<div class="it in"><span class="n">${esc(it.e || j + 1)}</span><span>${md(it.t)}</span></div>`).join('')}</div>`;
+  if (sc.k === 'explain') return `<div class="ttl in">${md(sc.title || '')}</div><div class="ex"><div class="box in"><small>${esc(sc.la || 'Problem')}</small><b>${md(sc.a || '')}</b></div><div class="box acc in"><small>${esc(sc.lb || 'Fix')}</small><b>${md(sc.b || '')}</b></div></div>${sc.ex ? `<div class="note in">${md(sc.ex)}</div>` : ''}`;
+  if (sc.k === 'demo') return `<div class="win in"><div class="tb"><i></i><i></i><i></i><span class="url">${esc(sc.url || '')}</span></div><div class="bd">${(sc.lines || []).map((l) => `<p>${md(l)}</p>`).join('')}</div></div>`;
+  if (sc.k === 'cta') return `<div class="cta">${(sc.lines || []).map((l) => `<h1 class="in">${md(l)}</h1>`).join('')}${sc.button ? `<div class="btn in">${esc(sc.button)}</div>` : ''}</div>`;
+  return `<div class="ttl in">${md(sc.title || sc.a || '')}</div>`;
+}
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+let curI = -1;
+window.render = function (t) {
+  const i = Math.max(0, SC.findIndex((o) => t >= o.s && t < o.e)); const o = SC[i === -1 ? SC.length - 1 : i]; const lt = t - o.s;
+  const st = document.getElementById('stage');
+  if (i !== curI) { st.innerHTML = html(o.sc); curI = i; document.getElementById('chap').textContent = o.chap || ''; }
+  const els = [...st.querySelectorAll('.in')]; const n = els.length || 1;
+  const step = Math.min(0.9, Math.max(0.25, ((o.sc.voiceDur || o.sc.dur) * 0.8) / n));
+  els.forEach((el, j) => { const p = ease((lt - 0.15 - j * step) / 0.35); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 30}px)`; });
+  const items = [...st.querySelectorAll('.it')]; items.forEach((el, j) => el.classList.toggle('on', lt >= 0.15 + (j + 1) * step && (j === items.length - 1 || lt < 0.15 + (j + 2) * step)));
+  const ps = [...st.querySelectorAll('.win p')]; ps.forEach((p, j) => { p.style.opacity = ease((lt - 0.6 - j * Math.max(0.5, (o.sc.voiceDur || o.sc.dur) * 0.8 / Math.max(1, ps.length))) / 0.3); });
+  // captions: 6-word chunks, current word highlighted, spread over the voice
+  const w = String(o.sc.cap || '').split(/\s+/).filter(Boolean); const vd = Math.max(0.5, o.sc.voiceDur || o.sc.dur);
+  const cw = Math.min(w.length - 1, Math.floor(Math.max(0, lt - 0.12) / vd * w.length)); const CH = 6, ch = Math.floor(Math.max(0, cw) / CH);
+  document.getElementById('cap').innerHTML = lt > vd + 0.3 ? '' : w.slice(ch * CH, ch * CH + CH).map((x, j) => `<span class="${ch * CH + j === cw ? 'cur' : ''}">${esc(x)}</span>`).join('');
+  document.getElementById('barI').style.width = (100 * t / window.TOTAL) + '%';
+  if (S.presenter) P.style.transform = `translateY(${Math.sin(t * 2.1) * 8}px) rotate(${Math.sin(t * 1.3) * 1}deg)`;
+};
+window.__ready = document.fonts.ready.then(() => render(0));
+</script></body></html>

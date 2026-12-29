@@ -4,12 +4,12 @@ const { spawn } = require('child_process');
 const fs = require('fs'), path = require('path');
 (async () => {
   const [specPath, out, preview] = process.argv.slice(2);
-  const spec = fs.readFileSync(specPath, 'utf8');
+  const spec = fs.readFileSync(specPath, 'utf8'), WIDE = !!JSON.parse(spec).wide;
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: WIDE ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', (e) => { console.error('PAGEERROR', e.message); process.exitCode = 2; });
   await page.addInitScript((s) => { window.SPEC = JSON.parse(s); }, spec);
-  await page.goto('file://' + path.resolve(__dirname, 'template.html'));
+  await page.goto('file://' + path.resolve(__dirname, WIDE ? 'long.html' : 'template.html'));
   await page.evaluate(() => window.__ready);
   await page.waitForTimeout(300);
   if (preview) {
@@ -18,7 +18,7 @@ const fs = require('fs'), path = require('path');
       await page.screenshot({ path: `${out}_${t}.jpg`, type: 'jpeg', quality: 80 });
     }
   } else {
-    const FPS = 30, total = await page.evaluate(() => window.TOTAL), N = Math.ceil(total * FPS);
+    const FPS = WIDE ? 24 : 30, total = await page.evaluate(() => window.TOTAL), N = Math.ceil(total * FPS);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
       '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', out]);
     for (let f = 0; f < N; f++) {

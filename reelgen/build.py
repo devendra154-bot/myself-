@@ -67,9 +67,11 @@ def main():
     global LANG
     LANG = day.get("lang") or "te"
     spec = {"theme": pick_theme(day), "badge": day.get("badge", f"DAY {n}/30"), "palette": day.get("palette"), "scenes": []}
+    if day.get("wide"):
+        spec["wide"] = True  # 16:9 long YouTube video (long.html)
     if day.get("presenter"):
         import base64
-        spec["presenter"] = "data:image/png;base64," + base64.b64encode(open(day["presenter"], "rb").read()).decode()
+        spec["presenter"] = "data:image/png;base64," + base64.b64encode(open(day["presenter"] if _o.path.isabs(day["presenter"]) else _o.path.join(_HERE, day["presenter"]), "rb").read()).decode()
     wavs = []
     scenes = [dict(s) for s in day["scenes"]]
     # every reel ends with the follow ask for DevInventor
@@ -96,7 +98,7 @@ def main():
     silent = f"{OUT}/day-{n:02d}.silent.mp4"
     subprocess.run(["node", f"{HERE}/render.js", spec_path, silent], check=True)
     # audio: voice per scene + music bed + whoosh at each cut
-    inp = ["-i", f"{HERE}/assets/music1.mp3"]
+    inp = ["-stream_loop", "-1", "-i", f"{HERE}/assets/music1.mp3"]  # loop the bed for long videos
     f = [f"[0:a]atrim=0:{total},volume=0.18,afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.5)}:d=1.5[m]"]
     lab, k, t = ["[m]"], 1, 0.0
     for (wav, d), s in zip(wavs, spec["scenes"]):
