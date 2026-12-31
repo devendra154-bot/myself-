@@ -158,7 +158,7 @@ function drawCode() {
   }
   const shape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   shape.setAttribute('d', path);
-  shape.setAttribute('fill', '#14130f');
+  shape.setAttribute('fill', '#14213a');
   $('qr').setAttribute('viewBox', `0 0 ${count + 8} ${count + 8}`);
   $('qr').setAttribute('shape-rendering', 'crispEdges');
   $('qr').replaceChildren(shape);
