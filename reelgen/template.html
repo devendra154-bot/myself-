@@ -104,6 +104,19 @@ body{font-family:"Inter","Anek Telugu",sans-serif;color:#fff;-webkit-font-smooth
 #series{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .shot{display:block;margin:34px auto 0;width:900px;max-height:480px;object-fit:contain;border-radius:28px;border:6px solid #ffffff2a;box-shadow:0 30px 80px #0009}
 .shot.ph{width:auto;height:470px;max-height:none;border-radius:46px;border:10px solid #222}
+.gstage{position:relative;width:940px;height:700px;margin:30px auto 0}
+.gtag{position:absolute;right:0;top:-6px;font:700 24px Inter;color:#fff8;background:#ffffff14;padding:6px 14px;border-radius:12px}
+.gph{position:absolute;left:10px;top:150px;width:250px;height:460px;border-radius:40px;background:#111;border:9px solid #2a2a2a;padding:30px 14px}
+.gscr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gt{height:92px;border-radius:16px;display:grid;place-items:center;font-size:48px}
+.glap{position:absolute;right:0;top:200px;width:560px}
+.glscr{height:330px;border-radius:22px 22px 0 0;background:#0c0c0c;border:10px solid #2a2a2a;padding:22px;position:relative}
+.glgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.glgrid .gt{height:110px}
+.gok{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:800 30px Inter;color:#c6f432}
+.glbase{height:22px;margin:0 -30px;border-radius:0 0 20px 20px;background:#3a3a3a}
+.gfly{position:absolute;inset:0;pointer-events:none}.gf{position:absolute;width:104px;height:92px;left:0;top:0}
+.ghand{position:absolute;left:0;top:0;font-size:150px;line-height:1;filter:drop-shadow(0 18px 30px #0008)}.ghand span{position:absolute;left:0;top:0}
+.gglow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(#c6f43266,#0000 70%);left:0;top:0;opacity:0}
 </style></head>
 <body><div id="stage">
 <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
@@ -215,6 +228,13 @@ SPEC.scenes.forEach((sc, i) => {
     if (sc.title) h += A(`<div class="mid">${fmt(sc.title)}</div>`, 'up', 0.05);
     h += A(`<img class="shot${sc.phone ? ' ph' : ''}" src="${sc.img}" alt="">`, 'rise', 0.35);
     if (sc.note) h += A(`<div class="exnote">${fmt(sc.note)}</div>`, 'pop', Math.max(1.2, d * 0.45));
+  } else if (sc.k === 'grab') {
+    if (sc.title) h += A(`<div class="mid">${fmt(sc.title)}</div>`, 'up', 0.05);
+    const ph = ['🏖️','🎂','🐶','🌄','🎓','🍕'], cols = ['#ff7a59','#ffc24b','#5bd1a5','#5b8cff','#c77dff','#ff5b8c'];
+    h += `<div class="gstage"><div class="gtag">demo · animation</div><div class="gph"><div class="gscr">${ph.map((e, j) => `<div class="gt" style="background:${cols[j]}">${e}</div>`).join('')}</div></div>
+      <div class="glap"><div class="glscr"><div class="glgrid">${ph.map((e, j) => `<div class="gt gd" style="background:${cols[j]}">${e}</div>`).join('')}</div><div class="gok">✓ 6 photos received</div></div><div class="glbase"></div></div>
+      <div class="gfly">${ph.map((e, j) => `<div class="gt gf" style="background:${cols[j]}">${e}</div>`).join('')}</div>
+      <div class="ghand"><span class="gopen">🖐️</span><span class="gfist">✊</span></div><div class="gglow"></div></div>`;
   } else if (sc.k === 'cta') {
     (sc.lines || []).forEach((ln, j) => { h += A(`<div class="mid" style="margin-top:${j ? 16 : 30}px">${fmt(ln)}</div>`, 'pop', 0.05 + j * 0.25); });
     if (sc.button) h += A(`<div class="ctab">${fmt(sc.button)}</div>`, 'slam', 0.7);
@@ -246,6 +266,30 @@ window.TOTAL = t0;
 })();
 
 const anims = []; scenes.forEach((s) => s.el.querySelectorAll('[data-a]').forEach((el) => anims.push({el, s, a: el.dataset.a, t: +el.dataset.t, d: 0.55})));
+const grabs = []; scenes.forEach((s) => { if (s.sc.k === 'grab') grabs.push({s, st: s.el.querySelector('.gstage')}); });
+function drawGrab(g, lt) {
+  const q = (c) => [...g.st.querySelectorAll(c)], hand = g.st.querySelector('.ghand'), op = g.st.querySelector('.gopen'), fi = g.st.querySelector('.gfist'), gl = g.st.querySelector('.gglow');
+  const src = [[24, 190], [140, 190], [24, 294], [140, 294], [24, 398], [140, 398]], dst = [[422, 232], [552, 232], [682, 232], [422, 356], [552, 356], [682, 356]];
+  const T1 = 0.9, T2 = 1.5, T3 = 2.7, T4 = 3.3;
+  const mv = E.out(P(lt, T2, T3 - T2)), hx = 40 + (560 - 40) * mv, hy = 250 - Math.sin(mv * Math.PI) * 200 + (120 - 250 + 250) * 0 - 60 * mv;
+  const closed = lt >= T1 + 0.25 && lt < T3, punch = 1 + 0.25 * Math.max(0, 1 - Math.abs(lt - (T1 + 0.25)) / 0.2) + 0.2 * Math.max(0, 1 - Math.abs(lt - T3) / 0.2);
+  const hover = lt < T1 ? Math.sin(lt * 7) * 10 : 0;
+  hand.style.opacity = cl(lt * 3); hand.style.transform = `translate(${hx}px,${hy + hover}px) scale(${punch})`;
+  op.style.opacity = closed ? 0 : 1; fi.style.opacity = closed ? 1 : 0;
+  gl.style.opacity = closed ? 0.9 : 0; gl.style.transform = `translate(${hx - 55}px,${hy - 55}px)`;
+  const taken = lt >= T1 + 0.25;
+  q('.gscr .gt').forEach((e) => { e.style.opacity = taken ? 0.15 : 1; });
+  q('.gf').forEach((e, j) => {
+    const a = P(lt, T1 + 0.25, 0.3), b = P(lt, T3 + j * 0.08, 0.5);
+    let x, y, sc, o;
+    if (lt < T1 + 0.25) { o = 0; x = src[j][0]; y = src[j][1]; sc = 1; }
+    else if (lt < T3) { const k = E.out(a); x = src[j][0] + (hx + 20 - src[j][0]) * k; y = src[j][1] + (hy + 30 - src[j][1]) * k; sc = 1 - 0.75 * k; o = 1 - 0.6 * k; }
+    else { const k = E.back(b); x = hx + 20 + (dst[j][0] - hx - 20) * k; y = hy + 30 + (dst[j][1] - hy - 30) * k; sc = 0.25 + 0.75 * k; o = b >= 1 ? 0 : 1; }
+    e.style.opacity = o; e.style.transform = `translate(${x}px,${y}px) scale(${sc})`;
+  });
+  q('.gd').forEach((e, j) => { e.style.opacity = P(lt, T3 + j * 0.08 + 0.5, 0.05) >= 1 ? 1 : 0; });
+  g.st.querySelector('.gok').style.opacity = cl((lt - T4) * 3);
+}
 const types = []; scenes.forEach((s) => s.el.querySelectorAll('.type').forEach((el) => types.push({el, s, text: el.dataset.text})));
 function style(a, p) {
   switch (a) {
@@ -303,6 +347,7 @@ window.render = function (t) {
   if (TH.mascot === 1) { const m = document.getElementById('mascot'); const talk = Math.abs(Math.sin(t * 14)) * (Math.sin(t * 3.1) > -0.6 ? 1 : 0.1); m.style.transform = `translateY(${Math.sin(t * 2.2) * 10}px) rotate(${Math.sin(t * 1.3) * 3}deg)`; document.getElementById('mouth').setAttribute('height', 4 + talk * 16); document.getElementById('mouth').setAttribute('y', 100 - talk * 4); document.getElementById('armR').setAttribute('transform', `rotate(${-25 - Math.abs(Math.sin(t * 2)) * 30} 150 159)`); const bl = (t % 3.3) < 0.12 ? 0.15 : 1; ['eyeL', 'eyeR'].forEach((e) => document.getElementById(e).setAttribute('transform', `translate(0 ${82 * (1 - bl)}) scale(1 ${bl})`)); }
   document.getElementById('flash').style.opacity = fl * (TR_MODE === 'slide' ? 0 : 0.5);
   anims.forEach((an) => { const p = P(t - an.s.s, an.t, an.d); const [o, tf] = style(an.a, p); an.el.style.opacity = o; an.el.style.transform = tf; });
+  grabs.forEach((g) => { if (t >= g.s.s && t <= g.s.e) drawGrab(g, t - g.s.s); });
   types.forEach((ty) => { const lt = t - ty.s.s; const n = Math.floor(cl((lt - 0.6) * 28, 0, ty.text.length)); ty.el.innerHTML = esc(ty.text.slice(0, n)) + (n < ty.text.length || Math.floor(lt * 2.5) % 2 ? '<span class="caret"></span>' : ''); });
 };
 window.__ready = (async () => {
