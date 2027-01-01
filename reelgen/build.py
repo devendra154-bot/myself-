@@ -79,6 +79,10 @@ def main():
         scenes[-1]["v"] = scenes[-1].get("v", "") + (" Aise AI content ke liye DevInventor ko follow karo!" if LANG == "hi" else " ఇలాంటి AI content కోసం DevInventor ని follow చేయండి!")
     for sc in scenes:
         sc = dict(sc)
+        if sc.get("img") and not str(sc["img"]).startswith("data:"):  # screenshot scene: embed the picture
+            import base64, mimetypes
+            ip = sc["img"] if _o.path.isabs(sc["img"]) else _o.path.join(_HERE, sc["img"])
+            sc["img"] = f"data:{mimetypes.guess_type(ip)[0] or 'image/png'};base64," + base64.b64encode(open(ip, "rb").read()).decode()
         wav = tts(sc["v"], sc.get("voice"))
         d = dur(wav)
         sc["voiceDur"] = d

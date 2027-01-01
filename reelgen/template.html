@@ -102,6 +102,8 @@ body{font-family:"Inter","Anek Telugu",sans-serif;color:#fff;-webkit-font-smooth
 .ti-gold .hl{background:none;-webkit-text-fill-color:var(--acc);padding:0;transform:none}
 .ti-glow .big,.ti-glow .mid{text-shadow:0 0 40px var(--acc)}
 #series{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.shot{display:block;margin:34px auto 0;width:900px;max-height:480px;object-fit:contain;border-radius:28px;border:6px solid #ffffff2a;box-shadow:0 30px 80px #0009}
+.shot.ph{width:auto;height:470px;max-height:none;border-radius:46px;border:10px solid #222}
 </style></head>
 <body><div id="stage">
 <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
@@ -209,6 +211,10 @@ SPEC.scenes.forEach((sc, i) => {
   } else if (sc.k === 'chat') {
     if (sc.title) h += A(`<div class="mid">${fmt(sc.title)}</div>`, 'up', 0.05);
     h += '<div class="chat">' + (sc.lines || []).map((l, j) => A(`<div class="who">${esc(l.who === 'b' ? (sc.nb || 'FRIEND') : (sc.na || 'DEV'))}</div>${fmt(l.t)}`, l.who === 'b' ? 'right' : 'left', 0.3 + j * Math.max(0.6, (d - 1) / (sc.lines.length || 1)), `class="bub ${l.who === 'b' ? 'b' : 'a'}"`)).join('') + '</div>';
+  } else if (sc.k === 'shot') {
+    if (sc.title) h += A(`<div class="mid">${fmt(sc.title)}</div>`, 'up', 0.05);
+    h += A(`<img class="shot${sc.phone ? ' ph' : ''}" src="${sc.img}" alt="">`, 'rise', 0.35);
+    if (sc.note) h += A(`<div class="exnote">${fmt(sc.note)}</div>`, 'pop', Math.max(1.2, d * 0.45));
   } else if (sc.k === 'cta') {
     (sc.lines || []).forEach((ln, j) => { h += A(`<div class="mid" style="margin-top:${j ? 16 : 30}px">${fmt(ln)}</div>`, 'pop', 0.05 + j * 0.25); });
     if (sc.button) h += A(`<div class="ctab">${fmt(sc.button)}</div>`, 'slam', 0.7);
