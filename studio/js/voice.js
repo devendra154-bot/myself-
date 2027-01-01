@@ -1,4 +1,4 @@
-import { all, loadAsset } from "./store.js";
+import { loadAsset, kvGet, kvPut } from "./store.js";
 export const LANGS = { en: "English", te: "Telugu", hi: "Hindi", ta: "Tamil", kn: "Kannada", ml: "Malayalam", mr: "Marathi", bn: "Bengali", gu: "Gujarati", es: "Spanish", fr: "French", de: "German", pt: "Portuguese", id: "Indonesian" };
 export const SAMPLES = {
   en: "Hello! I can read any script you give me.", te: "నమస్కారం! మీ స్క్రిప్ట్ ఏదైనా నేను చదువుతాను.", hi: "नमस्ते! मैं आपकी कोई भी स्क्रिप्ट पढ़ सकता हूँ।", ta: "வணக்கம்! உங்கள் கதையை நான் சொல்கிறேன்.",
@@ -49,15 +49,18 @@ export function synth(text, voice) {
   text = text.trim();
   const key = JSON.stringify([text, voice.id, voice.rate ?? 1, voice.pitch ?? 0]);
   if (!made.has(key)) made.set(key, (async () => {
-    let buf;
+    let buf, chars = null;
     const v = voiceById(voice.id);
     if (voice.id.startsWith("el:")) {
+      const saved = await kvGet("tts:" + key).catch(() => null); // never pay twice for the same line
+      if (saved) { const a = await actx().decodeAudioData(await saved.blob.arrayBuffer()); a.chars = saved.chars; return a; }
       if (!server?.elevenlabs) throw new Error("This scene uses a studio voice. Start the studio server, or pick a built-in voice.");
       const r = await fetch("api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, voice: voice.id.slice(3), speed: voice.rate ?? 1 }) });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "The voice service did not answer.");
-      buf = await r.arrayBuffer();
+      const j = await r.json(); chars = j.chars; buf = Uint8Array.from(atob(j.audio), (c) => c.charCodeAt(0)).buffer;
+      kvPut("tts:" + key, { blob: new Blob([buf]), chars }).catch(() => {});
     } else buf = await speakLocal({ text, voice: v.code, speed: 158 * (voice.rate ?? 1), pitch: Math.max(0, Math.min(99, v.pitch + (voice.pitch ?? 0))) });
-    return actx().decodeAudioData(buf);
+    const out = await actx().decodeAudioData(buf); out.chars = chars; return out;
   })().catch((e) => { made.delete(key); throw e; }));
   return made.get(key);
 }

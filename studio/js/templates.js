@@ -1,6 +1,7 @@
 import { uid } from "./store.js";
 import { defaultVoice, scriptLang } from "./voice.js";
 import { PRESENTERS } from "./puppet.js";
+import { REAL } from "./cast.js";
 
 export const LAYOUTS = {
   right: { name: "Right", x: 0.76, y: 1, scale: 0.82, shape: "cut" }, left: { name: "Left", x: 0.24, y: 1, scale: 0.82, shape: "cut" }, centre: { name: "Centre", x: 0.5, y: 1, scale: 0.86, shape: "cut" },
@@ -11,7 +12,7 @@ export function newScene(o = {}) {
   const { layout = "right", presenter = "p-lasya", ratio = "16:9", lang = "en", ...rest } = o;
   const l = { ...LAYOUTS[layout] }; delete l.name;
   if (ratio !== "16:9") { if (layout === "right" || layout === "left") Object.assign(l, { x: 0.5, scale: ratio === "9:16" ? 0.52 : 0.64 }); if (layout === "bubble" && ratio === "9:16") Object.assign(l, { scale: 0.2, x: 0.78, y: 0.97 }); if (ratio === "9:16" && layout === "centre") l.scale = 0.58; }
-  const tone = PRESENTERS.find((p) => p.id === presenter)?.tone || "f";
+  const tone = [...PRESENTERS, ...REAL].find((p) => p.id === presenter)?.tone || "f";
   return { id: uid(), script: "", avatar: { id: presenter, ...l }, voice: { id: defaultVoice(lang, tone), rate: 1, pitch: 0 }, bg: { type: "backdrop", kind: "studio" }, elements: [], transition: "none", minDur: 2, audio: null, ...rest };
 }
 export function newProject(o = {}) {

@@ -1,5 +1,8 @@
 import { loadAsset } from "./store.js";
 import { drawPuppet } from "./puppet.js";
+import { drawFace, smoothEnv } from "./face.js";
+import { castImage } from "./cast.js";
+import { drawIcon } from "./icons.js";
 import { synth, assetAudio, envelope, music, actx } from "./voice.js";
 
 export const RATIOS = { "16:9": [1920, 1080], "9:16": [1080, 1920], "1:1": [1080, 1080], "4:5": [1080, 1350] };
@@ -23,6 +26,12 @@ function timeWords(text, start, dur) {
   let t = start;
   return w.map((x, i) => { const d = (cost[i] / sum) * dur; const o = { text: x, start: t, end: t + d }; t += d; return o; });
 }
+// Studio voices report when each letter is spoken, so captions and lips can follow exactly.
+function charWords(ch, lead) {
+  const out = []; let w = null;
+  ch.forEach(([c, a, b]) => { if (/\s/.test(c)) { w = null; return; } if (!w) out.push((w = { text: "", start: a + lead, end: b + lead, ch: [] })); w.text += c; w.end = Math.max(w.end, b + lead); w.ch.push([c, a + lead, b + lead]); });
+  return out.length ? out : [];
+}
 export function captionGroups(words) {
   const out = []; let g = [];
   words.forEach((w) => { g.push(w); if (g.length >= 7 || /[.!?।]$/.test(w.text) || g.map((x) => x.text).join(" ").length > 38) { out.push(g); g = []; } });
@@ -39,17 +48,18 @@ export async function prepare(project, presenters, { vars, only, onStep } = {}) 
     const script = fillVars(s.script, vars);
     const pres = s.avatar.id && presenters.find((p) => p.id === s.avatar.id);
     const P = { scene: s, script, pres, media: {}, buf: null };
-    if (pres?.asset) P.media.avatar = await loadAsset(pres.asset);
+    if (pres?.kind === "real") P.media.avatar = await castImage(pres);
+    else if (pres?.asset) P.media.avatar = await loadAsset(pres.asset);
     if (s.bg.asset) P.media.bg = await loadAsset(s.bg.asset);
     for (const e of s.elements) if (e.asset) P.media[e.id] = await loadAsset(e.asset);
     if (s.audio) P.buf = await assetAudio(s.audio);
     else if (pres?.kind === "footage") P.buf = await assetAudio(pres.asset);
     else if (script.trim()) P.buf = await synth(script, s.voice);
-    P.env = P.buf ? envelope(P.buf) : null;
+    P.env = P.buf ? envelope(P.buf) : null; if (P.env && pres?.kind === "real") P.env = smoothEnv(P.env);
     const footage = pres?.kind === "footage" ? P.media.avatar?.duration || 0 : 0;
     P.dur = Math.max(s.minDur || 2, P.buf ? P.buf.duration + LEAD + TAIL : 0, footage);
     P.lead = footage ? 0 : LEAD;
-    P.words = P.buf && script.trim() ? timeWords(script, P.lead, P.buf.duration) : [];
+    P.words = P.buf && script.trim() ? (s.audio || !P.buf.chars ? timeWords(script, P.lead, P.buf.duration) : charWords(P.buf.chars, P.lead)) : [];
     P.caps = captionGroups(P.words);
     P.elements = s.elements.map((e) => (e.type === "text" ? { ...e, text: fillVars(e.text, vars) } : e));
     P.start = at; at += P.dur; scenes.push(P);
@@ -95,9 +105,11 @@ export function mouthAt(P, t) {
   const i = (t - P.lead) * 60;
   if (!P.env || i < 0 || i >= P.env.length) return { open: 0, wide: 0, talking: false };
   const v = P.env[i | 0] * 0.6 + (P.env[(i | 0) + 2] ?? 0) * 0.4, open = v < 0.07 ? 0 : Math.min(1, v * 1.1);
-  const w = P.words.find((x) => t >= x.start && t < x.end);
-  const ch = w ? w.text[Math.floor(((t - w.start) / (w.end - w.start)) * w.text.length)] : "";
-  return { open, wide: ROUND.test(ch) ? -1 : WIDE.test(ch) ? 0.8 : 0, talking: true };
+  const letter = (u) => { const w = P.words.find((x) => u >= x.start && u < x.end); return !w ? "" : w.ch ? w.ch.find((c) => u < c[2])?.[0] || "" : w.text[Math.floor(((u - w.start) / (w.end - w.start)) * w.text.length)]; };
+  let wide = 0; for (let k = -3; k <= 3; k++) { const ch = letter(t + k * 0.025); wide += (ROUND.test(ch) ? -1 : WIDE.test(ch) ? 0.8 : 0) / 7; }
+  // m, b and p need closed lips; only trusted when the letter timing is exact
+  let shut = 0; if (P.buf?.chars) for (let k = -2; k <= 2; k++) if (/[mbp]/i.test(letter(t + 0.02 + k * 0.02))) shut += 0.2;
+  return { open: open * (1 - shut * 0.9), wide, talking: true };
 }
 export function drawAvatar(c, pres, media, a, W, H, state) {
   const b = avatarBox(a, W, H);
@@ -107,9 +119,11 @@ export function drawAvatar(c, pres, media, a, W, H, state) {
     if (pres.kind === "photo") { c.strokeStyle = "#F2A71B"; c.globalAlpha = 0.35 + state.open * 0.5; c.lineWidth = r * (0.06 + state.open * 0.16); c.beginPath(); c.arc(cx, cy, r, 0, 7); c.stroke(); c.globalAlpha = 1; }
     c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fillStyle = a.fill || "#F9B548"; c.fill(); c.save(); c.clip();
     if (pres.kind === "drawn") drawPuppet(c, pres.look, cx, b.y + b.h * 1.04, b.h * 0.98, state);
+    else if (pres.kind === "real") { if (media) { const fh = b.h * 1.28, m = pres.face; drawFace(c, media.el, m, cx - (m.mouth[0] / media.w - 0.5) * fh * (media.w / media.h) * 0.8, b.y + fh * 1.02, fh, { ...state, phase: pres.phase }); } }
     else if (media) cover(c, media.el, media.w, media.h, b.x, b.y, b.w, b.h);
     c.restore(); c.lineWidth = r * 0.045; c.strokeStyle = "#fff"; c.beginPath(); c.arc(cx, cy, r * 0.98, 0, 7); c.stroke();
   } else if (pres.kind === "drawn") drawPuppet(c, pres.look, b.x + b.w / 2, b.y + b.h, b.h, state);
+  else if (pres.kind === "real") { if (media) drawFace(c, media.el, pres.face, b.x + b.w / 2, b.y + b.h, b.h, { ...state, phase: pres.phase }); }
   else if (media) {
     c.beginPath(); c.roundRect(b.x, b.y, b.w, b.h, b.w * 0.05); c.save(); c.clip(); cover(c, media.el, media.w, media.h, b.x, b.y, b.w, b.h); c.restore();
     if (pres.kind === "photo") { c.strokeStyle = "#F2A71B"; c.globalAlpha = state.open; c.lineWidth = b.w * 0.025; c.stroke(); }
@@ -122,7 +136,7 @@ function wrap(c, text, max) {
 export function elementBox(c, e, W, H, media) {
   const w = e.w * W;
   if (e.type === "text") { const fs = e.size * Math.min(W, H) / 100; c.font = `${e.weight || 700} ${fs}px ${FONT}`; const lines = wrap(c, e.text || " ", w); return { x: e.x * W, y: e.y * H, w, h: lines.length * fs * 1.16, lines, fs }; }
-  const h = e.type === "shape" ? e.h * H : w * (media ? media.h / media.w : 0.6);
+  const h = e.type === "shape" ? e.h * H : e.type === "icon" ? w : w * (media ? media.h / media.w : 0.6);
   return { x: e.x * W, y: e.y * H, w, h };
 }
 const ease = (x) => 1 - (1 - Math.max(0, Math.min(1, x))) ** 3;
@@ -140,6 +154,7 @@ function drawElement(c, e, W, H, t, media) {
     c.font = `${e.weight || 700} ${b.fs}px ${FONT}`; c.fillStyle = e.color; c.textAlign = "left";
     b.lines.forEach((l, i) => { const ch = [...l], s = ch.slice(0, left).join(""); left -= ch.length; const w = c.measureText(l).width; const x = b.x + (e.align === "center" ? (b.w - w) / 2 : e.align === "right" ? b.w - w : 0); if (s) c.fillText(s, x, b.y + b.fs * (0.88 + i * 1.16)); });
   } else if (e.type === "shape") { c.fillStyle = e.color; c.beginPath(); if (e.shape === "circle") c.ellipse(b.x + b.w / 2, b.y + b.h / 2, b.w / 2, b.h / 2, 0, 0, 7); else c.roundRect(b.x, b.y, b.w, b.h, Math.min(b.w, b.h) * (e.round ?? 0.08)); c.fill(); }
+  else if (e.type === "icon") drawIcon(c, e.icon, b.x, b.y, b.w, e.color);
   else if (media) c.drawImage(media.el, b.x, b.y, b.w, b.h);
   c.restore();
 }

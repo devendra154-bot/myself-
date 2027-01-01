@@ -3,6 +3,7 @@ import { put, get, addAsset, loadAsset, uid } from "./store.js";
 import { LANGS, voices, voiceById, MUSIC } from "./voice.js";
 import { RATIOS, BACKDROPS, prepare, drawAt, drawScene, Player, avatarBox, elementBox, findVars } from "./render.js";
 import { exportMp4, toSrt, parseCsv, save } from "./export.js";
+import { ICONS } from "./icons.js";
 import { LAYOUTS, newScene, text } from "./templates.js";
 
 const INKS = ["#26203F", "#FFFFFF", "#4A1020", "#C2203B", "#F2A71B", "#2F7A4F", "#2B4C9B"];
@@ -105,10 +106,11 @@ export async function editor(root, id, app) {
     }
     if (tab === "design") {
       const b = s.bg;
-      body.innerHTML = `<div class="tools"><button class="btn tiny" data-do="text">Add text</button><button class="btn tiny" data-do="image">Add picture or video</button><button class="btn tiny" data-do="shape">Add shape</button>${app.brand().logo ? '<button class="btn tiny" data-do="logo">Add logo</button>' : ""}</div>
-      ${e ? `<h3>Selected ${e.type === "text" ? "text" : e.type === "shape" ? "shape" : "picture"}</h3>
+      body.innerHTML = `<div class="tools"><button class="btn tiny" data-do="text">Add text</button><button class="btn tiny" data-do="image">Add picture or video</button><button class="btn tiny" data-do="shape">Add shape</button><button class="btn tiny" data-do="icon">Add icon</button>${app.brand().logo ? '<button class="btn tiny" data-do="logo">Add logo</button>' : ""}</div>
+      ${e ? `<h3>Selected ${e.type === "text" ? "text" : e.type === "shape" ? "shape" : e.type === "icon" ? "icon" : "picture"}</h3>
         ${e.type === "text" ? `<label class="field"><span>Text</span><textarea data-el="text" rows="3">${esc(e.text)}</textarea></label><label class="field"><span>Size</span><input type="range" min="2" max="24" step="0.25" data-eln="size" value="${e.size}"></label><div class="pair"><label><select data-el="align" aria-label="Alignment">${opts({ left: "Left", center: "Centre", right: "Right" }, e.align)}</select></label><label><select data-eln="weight" aria-label="Weight">${opts({ 400: "Regular", 600: "Medium", 800: "Heavy" }, e.weight)}</select></label></div><div class="field"><span>Text colour</span>${swatches("el.color", e.color, brandInks())}</div><label class="check"><input type="checkbox" data-elbox ${e.box ? "checked" : ""}>Solid panel behind the text</label>` : ""}
         ${e.type === "shape" ? `<div class="field"><span>Shape colour</span>${swatches("el.color", e.color, brandInks())}</div><label class="field"><span>Shape</span><select data-el="shape">${opts({ box: "Rectangle", circle: "Circle" }, e.shape)}</select></label>` : ""}
+        ${e.type === "icon" ? `<div class="field"><span>Icon colour</span>${swatches("el.color", e.color, brandInks())}</div><label class="field"><span>Icon</span><select data-el="icon">${opts(Object.fromEntries(ICONS.map((k) => [k, k[0].toUpperCase() + k.slice(1)])), e.icon)}</select></label>` : ""}
         <div class="pair"><label class="field"><span>Entrance</span><select data-el="anim">${opts({ none: "None", rise: "Rise", pop: "Pop", ...(e.type === "text" ? { type: "Typed" } : {}) }, e.anim)}</select></label><label class="field"><span>Appears at, s</span><input type="number" min="0" step="0.1" data-eln="at" value="${e.at || 0}"></label></div>
         <div class="tools"><button class="btn tiny" data-do="front">Bring to front</button><button class="btn tiny" data-do="eldup">Duplicate</button><button class="btn tiny" data-do="eldel">Delete</button></div>` : s.elements.length ? '<p class="small muted">Select something on the stage to change it. Drag to move, pull the blue handle to resize.</p>' : ""}
       <h3>Background</h3><div class="pick three">${Object.entries(BACKDROPS).map(([k, n]) => `<button data-bg="${k}" aria-pressed="${b.type === "backdrop" && b.kind === k}"><canvas width="160" height="90"></canvas><span>${n}</span></button>`).join("")}</div>
@@ -154,6 +156,7 @@ export async function editor(root, id, app) {
     async rec() { const b = await record({ video: false }); if (b) { const a = await addAsset(b, "audio", "Recording"); edit("", () => (S().audio = a.id)); panel(); } },
     async upaudio() { const f = await pickFile("audio/*"); if (f) { const a = await addAsset(f, "audio"); edit("", () => (S().audio = a.id)); panel(); } }, unaudio() { edit("", () => (S().audio = null)); panel(); },
     text() { addEl(text("New text", { x: 0.1, y: 0.4, w: 0.4, size: 8, at: 0 })); }, shape() { addEl({ id: uid(), type: "shape", shape: "box", x: 0.3, y: 0.35, w: 0.3, h: 0.25, color: "#F2A71B", anim: "none", at: 0 }); },
+    icon() { addEl({ id: uid(), type: "icon", icon: "star", x: 0.1, y: 0.4, w: 0.15, color: "#B81D37", anim: "pop", at: 0 }); },
     async image() { const a = await media(); if (a) addEl({ id: uid(), type: "image", asset: a.id, x: 0.1, y: 0.2, w: 0.4, anim: "none", at: 0 }); }, logo() { addEl(logoEl(app.brand())); },
     async bgfile() { const a = await media(); if (a) { edit("", () => (S().bg = { type: "asset", asset: a.id })); panel(); } }, async song() { const f = await pickFile("audio/*"); if (f) { const a = await addAsset(f, "audio"); edit("", () => Object.assign(p.music, { kind: "asset", asset: a.id })); panel(); } },
     front() { edit("", () => { const e = el(); S().elements = [...S().elements.filter((x) => x !== e), e]; }); }, eldup() { addEl({ ...JSON.parse(JSON.stringify(el())), id: uid(), x: el().x + 0.03, y: el().y + 0.04 }); }, eldel() { edit("", () => (S().elements = S().elements.filter((x) => x.id !== sel))); sel = null; select(); panel(); },
@@ -174,9 +177,14 @@ export async function editor(root, id, app) {
   const keys = (e) => { if (document.querySelector("dialog[open]")) return; const typing = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName); if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !typing) { e.preventDefault(); e.shiftKey ? does.redo() : does.undo(); } else if (!typing && e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); does.play(); } else if (!typing && sel && sel !== "avatar" && (e.key === "Delete" || e.key === "Backspace")) does.eldel(); else if (!typing && sel && e.key.startsWith("Arrow") && e.target.getAttribute("role") !== "tab") { e.preventDefault(); const o = sel === "avatar" ? S().avatar : el(); edit("nudge", () => { o.x += (e.key === "ArrowRight") * 0.01 - (e.key === "ArrowLeft") * 0.01; o.y += (e.key === "ArrowDown") * 0.01 - (e.key === "ArrowUp") * 0.01; }); } };
   addEventListener("keydown", keys);
 
-  /* ---- export ---- */
-  function exporter() {
-    player.stop(); playing(false); const vars = findVars(p), file = (s) => s.replace(/[\\/:*?"<>|]+/g, "").trim().slice(0, 70) || "video";
+  const exporter = () => { player.stop(); playing(false); exportDialog(p, app, { flush, done: () => still() }); };
+  size(); panel(); await build();
+  return () => { dead = true; player.stop(); removeEventListener("keydown", keys); root.onclick = null; clearTimeout(buildT); flush(); };
+}
+
+/* ---- export, shared by the editor and the agent ---- */
+export function exportDialog(p, app, { flush, done }) {
+    const vars = findVars(p), file = (s) => s.replace(/[\\/:*?"<>|]+/g, "").trim().slice(0, 70) || "video";
     const d = dialog(`<h2>Export video</h2><div id="set"><label class="field"><span>Quality</span><select id="q"><option value="1080">1080p, sharpest</option><option value="720" selected>720p, quicker</option></select></label>
       ${vars.length ? `<label class="field"><span>This video has blanks: ${vars.map((v) => esc(`{{${v}}}`)).join(", ")}. Paste one row per person to make a video for each.</span><textarea id="csv" rows="5" placeholder="${esc(vars.join(",") + "\nAsha" + ",Rao Motors".repeat(vars.length - 1))}"></textarea></label>` : ""}
       <p class="small muted">Keep this tab open while the video is made.</p></div><div id="run" hidden><p id="msg" role="status"></p><progress max="1" value="0"></progress></div><div id="res"></div><p class="err" id="er" role="alert"></p>
@@ -199,9 +207,6 @@ export async function editor(root, id, app) {
         }
         q("#run").hidden = true;
       } catch (e) { if (e.name !== "AbortError") { q("#er").textContent = e.message; q("#set").hidden = false; q("#run").hidden = true; q("#goo").hidden = false; } }
-      still();
+      done?.();
     };
-  }
-  size(); panel(); await build();
-  return () => { dead = true; player.stop(); removeEventListener("keydown", keys); root.onclick = null; clearTimeout(buildT); flush(); };
 }

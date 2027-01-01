@@ -2,7 +2,7 @@
 // Run: ELEVENLABS_API_KEY=... node studio/server/server.js   (no packages to install)
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path"), { Readable } = require("node:stream");
 const ROOT = path.resolve(__dirname, ".."), MAX = 500 * 1024 * 1024;
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".woff2": "font/woff2", ".md": "text/plain; charset=utf-8" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".woff2": "font/woff2", ".webp": "image/webp", ".json": "application/json", ".md": "text/plain; charset=utf-8" };
 const ID = /^[\w-]{1,64}$/;
 
 function createServer({ key = "", api = "https://api.elevenlabs.io", fetcher = fetch } = {}) {
@@ -32,8 +32,9 @@ function createServer({ key = "", api = "https://api.elevenlabs.io", fetcher = f
     if (p === "/api/tts" && post) {
       let q; try { q = JSON.parse(await body(req, 1e5)); } catch { return json(res, 400, { error: "Bad request." }); }
       const text = String(q.text || "").trim(); if (!text || text.length > 5000 || !ID.test(q.voice)) return json(res, 400, { error: "A scene can hold up to 5,000 characters." });
-      const r = await el(`/v1/text-to-speech/${q.voice}?output_format=mp3_44100_128`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, model_id: /[\u0C00-\u0DFF\u0980-\u09FF\u0A80-\u0AFF]/.test(text) ? "eleven_v3" : "eleven_multilingual_v2", voice_settings: { speed: Math.max(0.7, Math.min(1.2, Number(q.speed) || 1)) } }) });
-      return r.ok ? pipe(r, res) : json(res, 502, { error: await problem(r) });
+      const r = await el(`/v1/text-to-speech/${q.voice}/with-timestamps?output_format=mp3_44100_128`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, model_id: /[\u0C00-\u0DFF\u0980-\u09FF\u0A80-\u0AFF]/.test(text) ? "eleven_v3" : "eleven_multilingual_v2", voice_settings: { speed: Math.max(0.7, Math.min(1.2, Number(q.speed) || 1)) } }) });
+      if (!r.ok) return json(res, 502, { error: await problem(r) });
+      const d = await r.json(), a = d.alignment; return json(res, 200, { audio: d.audio_base64, chars: a ? a.characters.map((c, i) => [c, a.character_start_times_seconds[i], a.character_end_times_seconds[i]]) : null });
     }
     if (p === "/api/clone" && post) {
       const f = await form(req); if (f.get("consent") !== "yes") return json(res, 400, { error: "Confirm you have permission to use this voice." });
@@ -54,7 +55,8 @@ function createServer({ key = "", api = "https://api.elevenlabs.io", fetcher = f
       let rel; try { rel = decodeURIComponent(url.pathname); } catch { return json(res, 400, { error: "Bad address." }); }
       const file = path.resolve(ROOT, "." + (rel.endsWith("/") ? rel + "index.html" : rel));
       if (!file.startsWith(ROOT + path.sep) || file.startsWith(__dirname) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); return res.end("Not found"); }
-      res.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream" }); fs.createReadStream(file).pipe(res);
+      // Isolation lets the script writer use every processor core.
+      res.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream", "content-length": fs.statSync(file).size, "cross-origin-opener-policy": "same-origin", "cross-origin-embedder-policy": "require-corp", "cross-origin-resource-policy": "same-origin" }); fs.createReadStream(file).pipe(res);
     } catch (e) { if (!res.headersSent) json(res, e.code === 413 ? 413 : 502, { error: e.code === 413 ? e.message : "ElevenLabs could not be reached. Check your connection." }); else res.destroy(); }
   });
 }

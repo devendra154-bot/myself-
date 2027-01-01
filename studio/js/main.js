@@ -5,10 +5,14 @@ import { scriptLang, connect, refreshCloud, server, voices, LANGS, defaultVoice,
 import { prepare, drawScene, mouthAt, RATIOS, backdrop } from "./render.js";
 import { TEMPLATES, fromScript, newProject, newScene } from "./templates.js";
 import { editor } from "./editor.js";
+import { REAL, castImage } from "./cast.js";
+import { drawFace, smoothEnv } from "./face.js";
+import { agentPage, inbox } from "./agent-page.js";
+import { setCast } from "./agent.js";
 import { save } from "./export.js";
 
 const page = $("#page"); let mine = [], brand = {}, leave = null, turn = 0;
-const app = { presenters: () => [...mine, ...PRESENTERS], brand: () => brand, backup };
+const app = { presenters: () => [...mine, ...REAL, ...PRESENTERS], brand: () => brand, backup };
 const NAV = { "": "Home", presenters: "Presenters", voices: "Voices", templates: "Templates", translate: "Translate", brand: "Brand" };
 const ago = (t) => { const d = (Date.now() - t) / 1000; return d < 90 ? "just now" : d < 5400 ? `${Math.round(d / 60)} min ago` : d < 129600 ? `${Math.round(d / 3600)} h ago` : new Date(t).toLocaleDateString(); };
 const openProject = async (p) => { const b = brand; if (b.logo && b.auto) p.scenes.forEach((s) => s.elements.push({ id: uid(), type: "image", asset: b.logo, x: 0.84, y: 0.05, w: 0.11, anim: "none", at: 0 })); await put("projects", p); location.hash = `#/edit/${p.id}`; };
@@ -20,33 +24,35 @@ async function thumb(cv, p) {
 }
 async function home() {
   const list = (await all("projects")).sort((a, b) => b.updated - a.updated);
-  let who = app.presenters().find((p) => p.id === "p-lasya");
-  page.innerHTML = `<div class="stage"><div class="ask"><h1>Write it. They'll perform it.</h1><div class="box"><textarea id="say" aria-label="Your script" placeholder="Paste your script. Each paragraph becomes a scene."></textarea>
-    <div class="row"><select id="who" aria-label="Presenter">${opts(Object.fromEntries(PRESENTERS.map((p) => [p.id, p.name])), who.id)}</select><select id="lang" aria-label="Voice language">${opts(LANGS, "en")}</select><select id="shape" aria-label="Video shape">${opts({ "16:9": "Wide", "9:16": "Tall", "1:1": "Square" }, "16:9")}</select><button class="btn" id="hear">Hear it</button><button class="btn main push" id="make">Make video</button></div></div></div><canvas id="live" width="900" height="900" aria-label="Presenter preview" role="img"></canvas></div>
+  const CAST = [...REAL, ...PRESENTERS]; let who = REAL[0], face = null, mode = "describe"; const meet = () => { face = null; if (who.kind === "real") castImage(who).then((m) => (face = m.el)).catch((e) => toast(e.message)); }; meet();
+  page.innerHTML = `<div class="stage"><div class="ask"><h1>Say what you need. Watch it performed.</h1><div class="box"><div class="modes" role="radiogroup" aria-label="How to start"><button role="radio" data-mode="describe" aria-checked="true">Describe a video</button><button role="radio" data-mode="script" aria-checked="false">I have a script</button></div><textarea id="say" aria-label="Your video"></textarea>
+    <div class="row"><select id="who" aria-label="Presenter">${opts(Object.fromEntries(CAST.map((p) => [p.id, p.name])), who.id)}</select><select id="lang" aria-label="Voice language">${opts(LANGS, "en")}</select><select id="secs" aria-label="Length">${opts({ 20: "20 sec", 40: "40 sec", 60: "1 min", 90: "90 sec" }, "40")}</select><select id="shape" aria-label="Video shape">${opts({ "": "Any shape", "16:9": "Wide", "9:16": "Tall", "1:1": "Square" }, "")}</select><button class="btn" id="hear">Hear it</button><button class="btn main push" id="make"></button></div></div><p class="small writer" id="wr" hidden></p></div><canvas id="live" width="900" height="900" aria-label="Presenter preview" role="img"></canvas></div>
   <div class="wrap"><section><div class="head"><h2>Your videos</h2><div class="row"><button class="btn" id="blank">Start blank</button><button class="btn" id="imp">Open project file</button></div></div>
     ${list.length ? `<div class="cards">${list.map((p) => `<div class="card"><button class="pic" data-open="${p.id}" aria-label="Edit ${esc(p.name)}"><canvas></canvas></button><h3>${esc(p.name)}</h3><p class="small muted">${p.scenes.length} scene${p.scenes.length > 1 ? "s" : ""}, edited ${ago(p.updated)}</p><div class="row"><button class="btn tiny" data-copy="${p.id}">Duplicate</button><button class="btn tiny" data-del="${p.id}">Delete</button></div></div>`).join("")}</div>` : '<div class="empty"><h3>Nothing here yet</h3><p>Paste a script above, or begin with a template. Videos are saved in this browser.</p><a class="btn" href="#/templates">Browse templates</a></div>'}</section></div>`;
   $$(".card canvas", page).forEach((c, i) => thumb(c, list[i]));
   const cv = $("#live"), c = cv.getContext("2d"), t0 = performance.now(); let P = null, started = 0, src = null, raf;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const frame = () => { c.clearRect(0, 0, 900, 900); const t = still && !P ? 1 : (performance.now() - t0) / 1000; const m = P ? mouthAt(P, actx().currentTime - started) : {}; drawPuppet(c, who.look, 450, 900, 880, { t, ...m }); raf = requestAnimationFrame(frame); }; frame();
+  const frame = () => { c.clearRect(0, 0, 900, 900); const t = still && !P ? 1 : (performance.now() - t0) / 1000; const m = P ? mouthAt(P, actx().currentTime - started) : {}; if (who.kind === "real") { if (face) drawFace(c, face, who.face, 450, 900, 900, { t, ...m, phase: who.phase }); } else drawPuppet(c, who.look, 450, 900, 880, { t, ...m }); raf = requestAnimationFrame(frame); }; frame();
   const quiet = () => { if (src) { src.onended = null; src.stop(); src = P = null; $("#hear").textContent = "Hear it"; } };
-  $("#who").onchange = (e) => { quiet(); who = PRESENTERS.find((p) => p.id === e.target.value); };
+  $("#who").onchange = (e) => { quiet(); who = CAST.find((p) => p.id === e.target.value); meet(); };
+  const setMode = async (m) => { mode = m; $$("[data-mode]", page).forEach((b) => b.setAttribute("aria-checked", b.dataset.mode === m)); const d = m === "describe"; $("#say").placeholder = d ? "A 40-second explainer about our new water-level alarm for farmers, friendly tone. It rings your phone before the tank runs dry." : "Paste your script. Each paragraph becomes a scene."; $("#secs").hidden = !d; $("#lang").hidden = $("#hear").hidden = d; $("#make").textContent = d ? "Plan my video" : "Make video"; const w = await kvGet("writer"); if (!$("#wr")) return; $("#wr").hidden = !d || !w; $("#wr").innerHTML = w ? `Using the ${w === "smart" ? "smart" : "quick"} writer. <button id="sw">Change</button>` : ""; };
+  setMode(mode);
   $("#say").oninput = (e) => { const L = scriptLang(e.target.value, $("#lang").value); if (L) $("#lang").value = L; };
   $("#hear").onclick = async () => {
     if (src) return quiet(); const lang = $("#lang").value; const text = $("#say").value.trim() || (await import("./voice.js")).SAMPLES[lang];
-    try { const a = actx(); await a.resume(); const b = await synth(text.slice(0, 600), { id: defaultVoice(lang, who.tone) }); if (!cv.isConnected) return; P = { env: envelope(b), lead: 0, words: [] }; src = a.createBufferSource(); src.buffer = b; src.connect(a.destination); src.onended = () => { src = P = null; $("#hear").textContent = "Hear it"; }; started = a.currentTime; src.start(); $("#hear").textContent = "Stop"; } catch (e) { toast(e.message); }
+    try { const a = actx(); await a.resume(); const b = await synth(text.slice(0, 600), { id: defaultVoice(lang, who.tone) }); if (!cv.isConnected) return; P = { env: who.kind === "real" ? smoothEnv(envelope(b)) : envelope(b), lead: 0, words: [] }; src = a.createBufferSource(); src.buffer = b; src.connect(a.destination); src.onended = () => { src = P = null; $("#hear").textContent = "Hear it"; }; started = a.currentTime; src.start(); $("#hear").textContent = "Stop"; } catch (e) { toast(e.message); }
   };
-  $("#make").onclick = () => { const s = $("#say").value.trim(); if (!s) { $("#say").focus(); return toast("Write or paste a script first."); } openProject(fromScript(s, { ratio: $("#shape").value, presenter: who.id, lang: $("#lang").value })); };
+  $("#make").onclick = () => { const s = $("#say").value.trim(); if (!s) { $("#say").focus(); return toast(mode === "describe" ? "Describe the video first." : "Write or paste a script first."); } if (mode === "describe") { const id = uid(); inbox.set(id, { text: s, opt: { presenter: who.id, seconds: +$("#secs").value, ratio: $("#shape").value } }); location.hash = `#/agent/${id}`; return; } openProject(fromScript(s, { ratio: $("#shape").value || "16:9", presenter: who.id, lang: $("#lang").value })); };
   $("#blank").onclick = () => openProject(newProject({ scenes: [newScene({ bg: { type: "backdrop", kind: "lamp" } })] })); $("#imp").onclick = restore;
-  page.onclick = async (e) => { const d = e.target.closest("button")?.dataset || {}; if (d.open) location.hash = `#/edit/${d.open}`; if (d.copy) { const p = await get("projects", d.copy); await put("projects", { ...p, id: uid(), name: p.name + " copy", updated: Date.now() }); route(); } if (d.del) { const p = await get("projects", d.del); if (await confirmBox(`Delete “${p.name}”?`, "It will be removed from this browser for good.", "Delete video")) { await del("projects", d.del); route(); } } };
+  page.onclick = async (e) => { const d = e.target.closest("button")?.dataset || {}; if (d.mode) setMode(d.mode); if (e.target.id === "sw") { await kvPut("writer", null); setMode(mode); toast("You'll choose a writer when you plan the next video."); } if (d.open) location.hash = `#/${list.find((p) => p.id === d.open)?.agent ? "agent" : "edit"}/${d.open}`; if (d.copy) { const p = await get("projects", d.copy); await put("projects", { ...p, id: uid(), name: p.name + " copy", updated: Date.now() }); route(); } if (d.del) { const p = await get("projects", d.del); if (await confirmBox(`Delete “${p.name}”?`, "It will be removed from this browser for good.", "Delete video")) { await del("projects", d.del); route(); } } };
   return () => { quiet(); cancelAnimationFrame(raf); };
 }
 
 async function presenters() {
   page.innerHTML = `<div class="wrap"><div class="head"><div><h1>Presenters</h1><p>Use one of the cast, design your own, or put yourself on stage.</p></div><div class="row"><button class="btn main" id="new">Design a presenter</button><button class="btn" id="cam">Record yourself</button><button class="btn" id="up">Upload photo or video</button></div></div>
-    ${mine.length ? '<section><h2>Yours</h2><div class="cards cast" id="m"></div></section>' : ""}<section><h2>The cast</h2><div class="cards cast" id="b"></div></section></div>`;
+    ${mine.length ? '<section><h2>Yours</h2><div class="cards cast" id="m"></div></section>' : ""}<section><h2>Realistic cast</h2><p class="muted" style="margin:-8px 0 14px">These people don't exist. They were made for this studio, so anyone may use them.</p><div class="cards cast" id="r"></div></section><section><h2>Drawn cast</h2><div class="cards cast" id="b"></div></section></div>`;
   const card = (p) => `<div class="card"><button class="pic" data-use="${p.id}" aria-label="Make a video with ${esc(p.name)}"><canvas width="360" height="360"></canvas></button><h3>${esc(p.name)}</h3><p class="small muted">${esc(p.role || { photo: "Photo", footage: "Your footage", drawn: "Your design" }[p.kind])}</p><div class="row">${p.kind === "drawn" ? `<button class="btn tiny" data-edit="${p.id}">${p.builtin ? "Customise" : "Edit"}</button>` : ""}${p.builtin ? "" : `<button class="btn tiny" data-del="${p.id}">Delete</button>`}</div></div>`;
-  for (const [s, l] of [["#m", mine], ["#b", PRESENTERS]]) if ($(s)) { $(s).innerHTML = l.map(card).join(""); $$(s + " canvas").forEach((c, i) => portrait(c, l[i])); }
+  for (const [s, l] of [["#m", mine], ["#r", REAL], ["#b", PRESENTERS]]) if ($(s)) { $(s).innerHTML = l.map(card).join(""); $$(s + " canvas").forEach((c, i) => portrait(c, l[i])); }
   const own = async (blob, kind, name) => { const a = await addAsset(blob, kind, name); await loadAsset(a.id); const p = { id: uid(), name: name.replace(/\.\w+$/, "").slice(0, 40), kind: kind === "video" ? "footage" : "photo", asset: a.id }; await put("presenters", p); mine.unshift(p); route(); toast(kind === "video" ? "Added. In a video, this presenter speaks with the footage's own sound." : "Added. The frame glows with the voice; the photo itself is not altered."); };
   $("#new").onclick = () => designer({ ...PRESENTERS[2], name: "My presenter" });
   $("#cam").onclick = async () => { const b = await record({ video: true }); if (b) own(b, "video", "Me").catch((e) => toast(e.message)); };
@@ -140,7 +146,7 @@ const ROUTES = { "": home, presenters, voices: voicesPage, templates, translate,
 async function route() {
   const my = ++turn, [, name = "", arg] = location.hash.split("/"); leave?.(); leave = null; page.onclick = null; page.oninput = null;
   $("#nav").innerHTML = `<a class="brand" href="#/">Bommalata</a>${Object.entries(NAV).map(([k, v]) => `<a class="item" href="#/${k}"${k === name ? ' aria-current="page"' : ""}>${v}</a>`).join("")}<p class="status">${server?.elevenlabs ? "Studio voices are on." : "Free mode: everything runs in this browser."}</p>`;
-  const out = name === "edit" ? await editor(page, arg, app) : await (ROUTES[name] || home)(); if (my !== turn) out?.(); else { leave = out || null; if (name !== "edit") scrollTo(0, 0); }
+  const out = name === "edit" ? await editor(page, arg, app) : name === "agent" ? await agentPage(page, arg, app) : await (ROUTES[name] || home)(); if (my !== turn) out?.(); else { leave = out || null; if (name !== "edit") scrollTo(0, 0); }
 }
 addEventListener("hashchange", route);
-[mine, brand] = await Promise.all([all("presenters"), kvGet("brand")]); brand ||= {}; await connect(); route();
+[mine, brand] = await Promise.all([all("presenters"), kvGet("brand")]); brand ||= {}; setCast(app.presenters()); await connect(); route();

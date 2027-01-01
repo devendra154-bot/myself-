@@ -1,6 +1,8 @@
 import { drawPuppet } from "./puppet.js";
 import { backdrop, drawAvatar } from "./render.js";
 import { loadAsset } from "./store.js";
+import { castImage } from "./cast.js";
+import { drawFace } from "./face.js";
 import { actx, synth, SAMPLES } from "./voice.js";
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -20,6 +22,7 @@ export const pickFile = (accept, multiple = false) => new Promise((ok) => { cons
 export async function portrait(cv, p, bg = "lamp") {
   const c = cv.getContext("2d"), W = cv.width, H = cv.height;
   if (p.kind === "drawn") { backdrop(c, bg === "lamp" ? "sunrise" : bg, W, H); drawPuppet(c, p.look, W / 2, H * 1.06, H * 1.02, { t: 1 }); }
+  else if (p.kind === "real") { const m = await castImage(p).catch(() => null); backdrop(c, "studio", W, H); if (m) drawFace(c, m.el, p.face, W / 2, H * 1.02, H, { t: 0.4 }); }
   else { const m = await loadAsset(p.asset).catch(() => null); if (m) { if (m.kind === "video") { m.el.currentTime = 0.1; await new Promise((r) => { m.el.addEventListener("seeked", r, { once: true }); setTimeout(r, 800); }); } drawAvatar(c, { kind: "footage" }, m, { x: 0.5, y: 1, scale: H / H, shape: "cut" }, W, H, { open: 0 }); } }
 }
 let src, srcBtn;
