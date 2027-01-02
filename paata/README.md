@@ -37,3 +37,5 @@ Home shelves, Telugu and Tamil charts, search by song, film or singer, liked son
 Likes and playlists are saved in one browser only. Use "Download a backup" to move them.
 
 Font: Gabarito, SIL Open Font License (`fonts/OFL.txt`).
+
+**Prabhas songs** is a page of his film songs, grouped by film. The album list is `PRABHAS` in `js/telugu.js`; each daily update reads those albums again.

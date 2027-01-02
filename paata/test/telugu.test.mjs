@@ -39,3 +39,10 @@ test("film songs about gods stay out", async () => {
   const { devotional } = await import("../js/telugu.js"), s = (title, film) => devotional({ title, film, artist: "A" });
   assert.ok(s("Irumudi Kattu", "Irumudi") && s("Mallepoola Pallaki", "Irumudi") && s("Karuppa Kooda Va", "Karuppu")); assert.ok(!s("Yaalalo Yaalalo", "Irumudi") && !s("Nuvvena", "Anand"));
 });
+
+test("Prabhas songs are grouped by film", async () => {
+  const { prabhas, fromAlbum, PRABHAS } = await import("../js/telugu.js"), s = (title, film, genre = "Telugu", album) => ({ title, film, genre, album });
+  const g = prabhas([s("A", "Mirchi"), s("B", "Baahubali 2 - The Conclusion"), s("C", "Baahubali Ost - Volume 2"), s("D", "Darling", "Tamil"), s("E", "Kalki 2898 Ad"), s("F", "Other", "Telugu", 367939316)]);
+  assert.deepEqual(g.map((f) => f.film + f.songs.map((x) => x.title)), ["Kalki 2898 ADE", "Baahubali 2B", "MirchiA", "DarlingF"]); assert.equal(new Set(PRABHAS.map((f) => f[1])).size, PRABHAS.length);
+  const t = (trackName, trackTimeMillis = 2e5, collectionId = 1) => fromAlbum({ wrapperType: "track", previewUrl: "x", trackName, trackTimeMillis, collectionId }); assert.ok(t("Neeve") && !t("Neeve", 5e4) && !t("Billa - Theme Music") && !t("Fist Fight", 2e5, 1756881322) && t("Ta Takkara (Complex Song)", 2e5, 1756881322));
+});
