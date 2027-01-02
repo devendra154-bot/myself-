@@ -92,4 +92,9 @@ dialog { background: var(--lift); } .menu button:hover, .menu a:hover { backgrou
 /* Search box with its button */
 #find { display: flex; gap: 8px; align-items: center; max-width: 620px; margin: 12px 0; } #find input { flex: 1; min-width: 0; margin: 0; } #find .btn { border-radius: 99px; min-height: 50px; flex: none; }
 .film h2 small { font-size: 16px; font-weight: 400; color: var(--soft); margin-left: 6px; } .film .row { margin: 0 0 8px; } .tag { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 3px; background: var(--accent); color: var(--on); font-size: 12.5px; font-weight: 600; } .isfull { margin: 12px 0 0; text-align: center; color: var(--accent); font-weight: 600; } @media (max-width: 860px) { .open .isfull { order: 3; margin: 0; } }
+/* YouTube's player must stay visible and at least 200px tall */
+#tv { position: fixed; display: none; background: #000; border-radius: 8px; overflow: hidden; z-index: 6; right: 24px; top: 24px; width: 284px; height: 200px; } #tv iframe { display: block; border: 0; width: 100%; height: 100%; } .vid.has #tv { display: block; } .vid .cover { height: 200px; flex: none; } .vid .cover .art { display: none; }
+.nop #tv { top: auto; bottom: 102px; right: 14px; width: 356px; } @media (max-width: 1240px) { #tv { width: 248px; } }
+@media (max-width: 860px) { #tv, .nop #tv { top: auto; right: 8px; bottom: calc(136px + env(safe-area-inset-bottom)); width: 220px; z-index: 4; } .vid.lock #tv { z-index: 9; top: 74px; bottom: auto; left: 20px; right: 20px; width: auto; height: 212px; } .vid .open .cover { height: 212px; max-width: none; margin: 14px 0 10px; } }
 .nm:has(.tag) { display: flex; align-items: center; } .nm:has(.tag) strong { min-width: 0; } .nm .tag { flex: none; }
+.fullb { display: block; flex: none; margin: 12px auto 0; border-radius: 99px; min-height: 48px; padding: 0 28px; } @media (max-width: 860px) { .open .fullb { order: 3; margin: 0 auto; } }

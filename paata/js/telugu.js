@@ -21,6 +21,8 @@ export const cut = (s) => s.replace(/\s*[([](original|telugu|tamil|deluxe|from|o
 export const filmOf = (s) => (s.match(/from\s+["“']([^"”']+)["”']/i)?.[1] || cut(s).replace(/\s+ost$/i, "")).trim().slice(0, 60);
 // Letters and numbers only, so small spelling differences in names still match
 export const plain = (s) => cut(String(s || "")).replace(/[([](?!\s*(part|pt|chapter)\b).*?[)\]]/gi, "").toLowerCase().replace(/\bpt\b/g, "part").replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+// Finds a song's full version by language, title and the film's first word
+export const songKey = (s) => `${s.genre}|${plain(s.title)}|${plain(s.film).replace(/^the /, "").split(" ")[0]}`;
 export function clip(x, lang) {
   const from = `${x.trackName} ${x.collectionName || ""}`.match(/from\s+["“']([^"”']+)["”']/i)?.[1], film = (from || filmOf(x.collectionName || "")).slice(0, 60), title = cut(x.trackName) || x.trackName;
   return { id: "a-" + x.trackId, title, artist: x.artistName, film: film === title ? "" : film, art: (x.artworkUrl100 || "").replace("100x100bb", "600x600bb"), src: x.previewUrl, dur: 30, clip: true, genre: lang, date: x.releaseDate || "", link: (x.trackViewUrl || "").split("&uo")[0] };

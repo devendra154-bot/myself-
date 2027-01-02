@@ -10,7 +10,7 @@ It also works on GitHub Pages and can be added to a phone's home screen.
 
 ## Where the music comes from
 
-Everything is audio inside the app. It has no video, no YouTube, no English and no devotional songs. New film songs are 30-second clips.
+It has no English or devotional songs, and it plays audio only. New film songs are 30-second clips. Songs listed in `tools/youtube.mjs` also have a **Play full song** button: only when it is pressed, YouTube's own player opens with the label's audio upload ("Topic": a still cover, no video). That player must stay visible, may show ads, and phones usually pause it when another app opens. Each daily update drops uploads that stopped playing.
 
 - **Trending Telugu and Tamil songs** come from Apple's daily charts for India, with their own covers. Apple shares only 30-second clips freely, so that is what plays.
 - **Search** by film name shows each matching film with all of its songs. It covers this list, your own files, and every Telugu and Tamil song in Apple's catalogue (the words you type are sent to Apple).
