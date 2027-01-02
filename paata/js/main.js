@@ -51,7 +51,7 @@ const PAGES = {
       ${d.kinds.map((k) => sec("full/" + encodeURIComponent(k), kindName(k), A.pickMix(full(k), day + k).slice(0, 20))).join("")}`];
   },
   telugu: () => trendingPage("Telugu"), tamil: () => trendingPage("Tamil"),
-  async films() { const l = (await A.telugu()).films; return [head("Full film songs", `${songs(l.length)}, from the music labels' YouTube channels. YouTube may show ads.`, acts(l)) + rows(l)]; },
+  async films() { const l = (await A.telugu()).films; return [head("Full film songs", `${songs(l.length)}, audio with a still cover. They play from YouTube, which may show ads.`, acts(l)) + rows(l)]; },
   async full(k) { const d = await A.telugu(), l = d.full.filter((t) => !k || t.kind === k); return [head(k ? kindName(k) : "Full songs", `${songs(l.length)}, from start to end.`, acts(l)) + rows(l)]; },
   async search(q) {
     const form = findForm(q), d = await A.telugu();

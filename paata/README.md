@@ -10,7 +10,7 @@ It also works on GitHub Pages and can be added to a phone's home screen.
 
 ## Where the music comes from
 
-It has no English or devotional songs. Songs marked **Full** play from start to end in YouTube's own player, which stays on screen and may show ads; phones usually pause it when another app opens. `tools/youtube.mjs` finds them each day in the music labels' public feeds (no key), and keeps the ones found earlier. Every other new song is a 30-second clip.
+It has no English or devotional songs. Songs marked **Full** play from start to end in YouTube's own player, which stays on screen and may show ads; phones usually pause it when another app opens. They are the labels' audio uploads ("Topic"), with a still cover and no video. They are listed by hand in `tools/youtube.mjs`, and each daily update drops any that stopped playing. Every other new song is a 30-second clip.
 
 - **Trending Telugu and Tamil songs** come from Apple's daily charts for India, with their own covers. Apple shares only 30-second clips freely, so that is what plays.
 - **Search** by film name shows each matching film with all of its songs. It covers this list, your own files, and every Telugu and Tamil song in Apple's catalogue (the words you type are sent to Apple).
