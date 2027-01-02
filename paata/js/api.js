@@ -1,6 +1,6 @@
 // Music comes from Audius, an open network where artists publish full songs. No key or account is needed.
 import { load, save } from "./store.js";
-import { clip, isTelugu, unique, playable } from "./telugu.js";
+import { playable } from "./telugu.js";
 const BASE = "https://api.audius.co/v1", APP = "Paata";
 const pic = (a, n = "480x480") => { const u = a?.[n] || a?.["150x150"]; return typeof u === "string" && u.startsWith("https://") ? u : ""; };
 // Covers live on many servers; keep one spare address in case the first is down.
@@ -50,16 +50,11 @@ let te; export function telugu() {
   const day = dayKey(); if (te?.day === day && Date.now() - te.at < 36e5) return te.p;
   te = { day, at: Date.now(), p: (async () => {
     let d; try { const r = await fetch(`telugu.json?${day}`, { cache: "no-cache", signal: AbortSignal.timeout(15000) }); if (!r.ok) throw 0; d = await r.json(); save("telugu", d); } catch { d = load("telugu", null); }
-    const ok = (d?.songs || []).filter(playable), full = (d?.full || []).filter(playable); if (!ok.length && !full.length) { te = null; throw new Error("Telugu songs couldn't load. Check your connection."); }
-    const past = load("temixes", []).filter((m) => m.day !== day && m.full).slice(0, 3), old = past.flatMap((m) => [...m.ids, ...m.full]), mix = pickMix(ok, day, old), fullMix = pickEach(full, day, old);
-    save("temixes", [{ day, ids: mix.map((t) => t.id), full: fullMix.map((t) => t.id) }, ...past]);
-    return { all: [...ok, ...full], clips: ok, full, mix, fullMix, top: ok.filter((t) => t.rank).sort((a, b) => a.rank - b.rank), fresh: [...ok].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 200), at: d.at };
+    const all = (d?.full || []).filter(playable); if (!all.length) { te = null; throw new Error("Telugu songs couldn't load. Check your connection."); }
+    const past = load("temixes", []).filter((m) => m.day !== day).slice(0, 3), mix = pickEach(all, day, past.flatMap((m) => m.ids || []));
+    save("temixes", [{ day, ids: mix.map((t) => t.id) }, ...past]);
+    return { all, mix, kinds: [...new Set(all.map((t) => t.kind))], at: d.at };
   })() }; return te.p;
-}
-// Any Telugu film song in Apple's catalogue, as its 30-second clip
-export async function findTelugu(term) {
-  const r = await fetch("https://itunes.apple.com/search?" + new URLSearchParams({ term, country: "in", media: "music", entity: "song", limit: 100 }), { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error("search");
-  return unique((await r.json()).results.filter(isTelugu).map(clip)).filter(playable);
 }
 export async function today() {
   const day = dayKey(), c = load("today", null); if (c?.day === day && Date.now() - c.at < 36e5) return c;

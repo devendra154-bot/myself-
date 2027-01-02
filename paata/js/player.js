@@ -1,4 +1,5 @@
 import { streamUrl, trending, telugu } from "./api.js";
+import { gone } from "./telugu.js";
 import { files, load, save, played } from "./store.js";
 const audio = new Audio(); audio.preload = "auto";
 export const P = { queue: [], at: -1, shuffle: false, repeat: "off", radio: true, playing: false, waiting: false, audio, sleep: null };
@@ -9,7 +10,7 @@ let blob = "", fails = 0, ticket = 0, counted = "";
 async function open(play = true, from = 0) {
   const t = now(), my = ++ticket; if (!t) return; audio.pause(); counted = ""; P.waiting = play; keep();
   if (blob) { URL.revokeObjectURL(blob); blob = ""; }
-  let src; if (t.file) { const f = await files.get(t.id).catch(() => null); if (my !== ticket) return; if (!f) return broken("That file is no longer on this device."); src = blob = URL.createObjectURL(f.blob); } else if (t.src) src = t.src; else if (t.yt) return broken("That song came from YouTube, which Paata no longer uses."); else src = streamUrl(t.id);
+  let src; if (t.file) { const f = await files.get(t.id).catch(() => null); if (my !== ticket) return; if (!f) return broken("That file is no longer on this device."); src = blob = URL.createObjectURL(f.blob); } else if (t.src) src = t.src; else src = streamUrl(t.id);
   audio.src = src; if (from) audio.currentTime = from;
   if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist, album: "Paata", artwork: t.art ? [{ src: t.art, sizes: "480x480" }] : [] });
   if (play) audio.play().catch((e) => { if (e.name === "NotAllowedError") { P.waiting = false; say("deck"); } });
@@ -26,7 +27,7 @@ export async function next(ended) {
   if (ended && P.repeat === "one") { audio.currentTime = 0; counted = ""; return audio.play().catch(() => {}); }
   if (P.at + 1 < P.queue.length) { P.at++; return open(); }
   if (P.repeat === "all" && P.queue.length) { P.at = 0; return open(); }
-  if (P.radio && P.queue.length) { const t = now(), have = new Set(P.queue.map((x) => x.id)), my = ticket; let more = []; try { if (/^Telugu/.test(t.genre)) { const d = await telugu(); more = t.clip ? d.top : d.full; } else more = await trending(t.genre && !t.file ? { genre: t.genre } : {}); if (!/^Telugu/.test(t.genre) && more.filter((x) => !have.has(x.id)).length < 5) more = more.concat(await trending()); } catch {}
+  if (P.radio && P.queue.length) { const t = now(), have = new Set(P.queue.map((x) => x.id)), my = ticket; let more = []; try { if (/^Telugu/.test(t.genre)) { const d = await telugu(); more = [...d.mix, ...d.all.filter((x) => x.kind === t.kind)]; } else more = await trending(t.genre && !t.file ? { genre: t.genre } : {}); if (!/^Telugu/.test(t.genre) && more.filter((x) => !have.has(x.id)).length < 5) more = more.concat(await trending()); } catch {}
     if (my !== ticket) return; more = mix(more.filter((x, i, a) => !have.has(x.id) && a.findIndex((y) => y.id === x.id) === i)).slice(0, 20); if (more.length) { P.queue.push(...more); P.at++; say("say", "Playing songs like the last one."); return open(); } }
   say("deck");
 }
@@ -48,4 +49,4 @@ audio.onended = () => next(true);
 audio.onerror = () => { if (audio.src && now()) broken(); };
 let last = 0; audio.ontimeupdate = () => { const t = now(); if (!t) return; say("time"); if (audio.currentTime > 5 && counted !== t.id) { counted = t.id; played(t); } if (Math.abs(audio.currentTime - last) > 5) { last = audio.currentTime; save("pos", last); } };
 if ("mediaSession" in navigator) for (const [k, f] of Object.entries({ play: toggle, pause: toggle, nexttrack: () => next(), previoustrack: prev, seekto: (d) => seek(d.seekTime) })) try { navigator.mediaSession.setActionHandler(k, f); } catch {}
-const s = load("queue", null); if (s?.queue?.length && !s.queue.some((t) => t.yt)) { Object.assign(P, { queue: s.queue, at: Math.min(s.at, s.queue.length - 1), shuffle: s.shuffle, repeat: s.repeat || "off", radio: s.radio !== false }); audio.volume = s.vol ?? 1; }
+const s = load("queue", null); if (s?.queue?.length && !s.queue.some(gone)) { Object.assign(P, { queue: s.queue, at: Math.min(s.at, s.queue.length - 1), shuffle: s.shuffle, repeat: s.repeat || "off", radio: s.radio !== false }); audio.volume = s.vol ?? 1; }
