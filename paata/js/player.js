@@ -1,4 +1,4 @@
-import { streamUrl, trending, telugu } from "./api.js";
+import { streamUrl, telugu } from "./api.js";
 import { cover } from "./covers.js";
 import { gone } from "./telugu.js";
 import { files, load, save, played } from "./store.js";
@@ -33,7 +33,7 @@ export async function next(ended) {
   if (ended && P.repeat === "one") { audio.currentTime = 0; counted = ""; return audio.play().catch(() => {}); }
   if (P.at + 1 < P.queue.length) { P.at++; return open(); }
   if (P.repeat === "all" && P.queue.length) { P.at = 0; return open(); }
-  if (P.radio && P.queue.length) { const t = now(), have = new Set(P.queue.map((x) => x.id)), my = ticket; let more = []; try { if (/^Telugu/.test(t.genre)) { const d = await telugu(); more = [...d.mix, ...d.all.filter((x) => x.kind === t.kind)]; } else more = await trending(t.genre && !t.file ? { genre: t.genre } : {}); if (!/^Telugu/.test(t.genre) && more.filter((x) => !have.has(x.id)).length < 5) more = more.concat(await trending()); } catch {}
+  if (P.radio && P.queue.length) { const t = now(), have = new Set(P.queue.map((x) => x.id)), my = ticket; let more = []; try { const d = await telugu(), L = d.langs[t.genre] || d.langs.Telugu; more = t.kind ? d.full.filter((x) => x.kind === t.kind) : [...L.top, ...L.more]; } catch {}
     if (my !== ticket) return; more = mix(more.filter((x, i, a) => !have.has(x.id) && a.findIndex((y) => y.id === x.id) === i)).slice(0, 20); if (more.length) { P.queue.push(...more); P.at++; say("say", "Playing songs like the last one."); return open(); } }
   say("deck");
 }
