@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paata: free music, no ads</title>
+<meta name="description" content="Full songs shared by independent artists. No ads, no account, a new mix every day.">
+<meta name="theme-color" content="#0C0E18">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#page">Skip to songs</a>
+<header>
+  <a class="logo" href="#/">Paata</a>
+  <nav aria-label="Main"><a href="#/" data-nav="">Home</a><a href="#/search" data-nav="search">Search</a><a href="#/library" data-nav="library">Your library</a></nav>
+  <div id="lists"></div>
+  <p class="src">Songs are shared by their artists on <a href="https://audius.co" target="_blank" rel="noopener">Audius</a>.</p>
+</header>
+<main id="page" tabindex="-1"></main>
+<aside id="deck" aria-label="Player"></aside>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
