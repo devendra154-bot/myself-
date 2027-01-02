@@ -5,6 +5,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { playable, clip, isSong, unique } from "../js/telugu.js";
+import { youtube } from "./youtube.mjs";
 const APPLE = "https://itunes.apple.com", LANGS = { Telugu: 1265, Tamil: 1264 }, MAX = 800;
 const PEOPLE = { Telugu: ["S. Thaman telugu", "Devi Sri Prasad telugu", "Anirudh Ravichander telugu", "Sid Sriram telugu", "S.P. Balasubrahmanyam telugu", "Mani Sharma telugu"], Tamil: ["Anirudh Ravichander tamil", "A.R. Rahman tamil", "Yuvan Shankar Raja", "Harris Jayaraj", "G.V. Prakash Kumar", "Santhosh Narayanan"] };
 export const FULL = [
@@ -45,8 +46,8 @@ async function apple(lang) {
   return [...top, ...more.map((x) => clip(x, lang)).filter(playable)];
 }
 async function main() {
-  const out = new URL("../telugu.json", import.meta.url), prev = process.argv[2], old = { songs: [], full: [] };
-  for (const f of [async () => prev && get(prev), async () => JSON.parse(await readFile(out, "utf8"))]) try { const d = await f(); for (const k of ["songs", "full"]) { const l = (d?.[k] || []).filter(playable); if (l.length > old[k].length) { old[k] = l; if (k === "songs") old.at = d.at; } } } catch {}
+  const out = new URL("../telugu.json", import.meta.url), prev = process.argv[2], old = { songs: [], full: [], yt: {} };
+  for (const f of [async () => prev && get(prev), async () => JSON.parse(await readFile(out, "utf8"))]) try { const d = await f(); old.yt = { ...d?.yt, ...old.yt }; for (const k of ["songs", "full"]) { const l = (d?.[k] || []).filter(playable); if (l.length > old[k].length) { old[k] = l; if (k === "songs") old.at = d.at; } } } catch {}
   const songs = []; let at = new Date().toISOString();
   for (const lang of Object.keys(LANGS)) { const before = old.songs.filter((s) => s.genre === lang); try { songs.push(...topUp(await apple(lang), before)); } catch (e) { console.log(`${lang} chart not refreshed:`, e.message); songs.push(...before); at = old.at || at; process.exitCode = 1; } }
   const full = (await Promise.all(FULL.map(async (c) => {
@@ -55,6 +56,6 @@ async function main() {
     catch (e) { console.log(c.item, "kept from last time:", before.length, e.message); return before; }
   }))).flat();
   if (songs.length + full.length < 500) { console.log(`Only ${songs.length + full.length} songs, so the last list stays.`); process.exitCode = 1; return; }
-  await writeFile(out, JSON.stringify({ at, songs, full })); for (const l of Object.keys(LANGS)) console.log(l, songs.filter((s) => s.genre === l).length, "songs,", songs.filter((s) => s.genre === l && s.rank).length, "in the chart"); console.log(full.length, "full songs");
+  await writeFile(out, JSON.stringify({ at, songs, full, yt: await youtube(songs, old.yt) })); for (const l of Object.keys(LANGS)) console.log(l, songs.filter((s) => s.genre === l).length, "songs,", songs.filter((s) => s.genre === l && s.rank).length, "in the chart"); console.log(full.length, "full songs");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

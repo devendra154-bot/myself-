@@ -89,8 +89,11 @@ dialog { background: var(--lift); } .menu button:hover, .menu a:hover { backgrou
   .open .tt strong { font-size: 24px; font-weight: 700; } .open .tt a, .open .tt div > span { font-size: 16.5px; color: #FFFFFFC4; } .open .bar { grid-template-columns: 1fr 1fr; gap: 0; } .open .bar input { grid-column: 1 / 3; grid-row: 1; } .open .bar #t0 { grid-column: 1; grid-row: 2; text-align: left; } .open .bar #t1 { grid-column: 2; grid-row: 2; text-align: right; } .open .bar span { color: #FFFFFFB8; }
   .open #pos::-webkit-slider-runnable-track { background: linear-gradient(90deg, #fff var(--p), #FFFFFF45 var(--p)); } .open .pp { width: 68px; height: 68px; } .open .q { background: #0000003D; border-radius: 10px; border: 0; padding: 14px 16px; margin: 4px -8px 20px; }
 }
-/* Search box with its button, and the full-song button */
+/* Search box with its button */
 #find { display: flex; gap: 8px; align-items: center; max-width: 620px; margin: 12px 0; } #find input { flex: 1; min-width: 0; margin: 0; } #find .btn { border-radius: 99px; min-height: 50px; flex: none; }
-.full { display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; margin: 14px 0; text-decoration: none; background: var(--accent); border-color: var(--accent); color: var(--on); font-weight: 700; } .full:hover { background: #FFE680; } .full svg { width: 20px; } .full span { font-weight: 400; font-size: 14px; }
-@media (max-width: 860px) { .open .full { order: 3; margin: 0; min-height: 50px; border-radius: 99px; } }
 .film h2 small { font-size: 16px; font-weight: 400; color: var(--soft); margin-left: 6px; } .film .row { margin: 0 0 8px; } .tag { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 3px; background: var(--accent); color: var(--on); font-size: 12.5px; font-weight: 600; } .isfull { margin: 12px 0 0; text-align: center; color: var(--accent); font-weight: 600; } @media (max-width: 860px) { .open .isfull { order: 3; margin: 0; } }
+/* YouTube's player must stay visible and at least 200px tall */
+#tv { position: fixed; display: none; background: #000; border-radius: 8px; overflow: hidden; z-index: 6; right: 24px; top: 24px; width: 284px; height: 200px; } #tv iframe { display: block; border: 0; width: 100%; height: 100%; } .vid.has #tv { display: block; } .vid .cover { height: 200px; flex: none; } .vid .cover .art { display: none; }
+.nop #tv { top: auto; bottom: 102px; right: 14px; width: 356px; } @media (max-width: 1240px) { #tv { width: 248px; } }
+@media (max-width: 860px) { #tv, .nop #tv { top: auto; right: 8px; bottom: calc(136px + env(safe-area-inset-bottom)); width: 220px; z-index: 4; } .vid.lock #tv { z-index: 9; top: 74px; bottom: auto; left: 20px; right: 20px; width: auto; height: 212px; } .vid .open .cover { height: 212px; max-width: none; margin: 14px 0 10px; } }
+.nm:has(.tag) { display: flex; align-items: center; } .nm:has(.tag) strong { min-width: 0; } .nm .tag { flex: none; }
