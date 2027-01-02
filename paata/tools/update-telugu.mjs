@@ -4,7 +4,7 @@
 //   node paata/tools/update-telugu.mjs [address of the previous telugu.json]
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { playable, clip, isSong, unique } from "../js/telugu.js";
+import { playable, clip, isSong, unique, PRABHAS, fromAlbum, prabhas } from "../js/telugu.js";
 import { youtube } from "./youtube.mjs";
 const APPLE = "https://itunes.apple.com", LANGS = { Telugu: 1265, Tamil: 1264 }, MAX = 800;
 const PEOPLE = { Telugu: ["S. Thaman telugu", "Devi Sri Prasad telugu", "Anirudh Ravichander telugu", "Sid Sriram telugu", "S.P. Balasubrahmanyam telugu", "Mani Sharma telugu"], Tamil: ["Anirudh Ravichander tamil", "A.R. Rahman tamil", "Yuvan Shankar Raja", "Harris Jayaraj", "G.V. Prakash Kumar", "Santhosh Narayanan"] };
@@ -43,7 +43,8 @@ async function apple(lang) {
   const more = (await look(await ids("topalbums").catch(() => []), 20, "&entity=song&limit=200")).filter((x) => isSong(x, lang));
   const turn = Math.floor(Date.now() / 432e5); // two names each run, so Apple is not asked too much
   for (const n of [0, 1]) try { const term = PEOPLE[lang][(turn * 2 + n) % PEOPLE[lang].length]; more.push(...(await get(`${APPLE}/search?${new URLSearchParams({ term, country: "in", media: "music", entity: "song", limit: 200 })}`, 1)).results.filter((x) => isSong(x, lang))); } catch (e) { console.log("search skipped:", e.message); }
-  return [...top, ...more.map((x) => clip(x, lang)).filter(playable)];
+  const his = lang === "Telugu" ? (await look(PRABHAS.map((f) => f[1]), 12, "&entity=song&limit=200")).filter(fromAlbum).map((x) => ({ ...clip(x, lang), album: x.collectionId })).filter(playable) : [];
+  return [...top, ...his, ...more.map((x) => clip(x, lang)).filter(playable)];
 }
 async function main() {
   const out = new URL("../telugu.json", import.meta.url), prev = process.argv[2], old = { songs: [], full: [], yt: {}, tried: {} };
@@ -56,6 +57,6 @@ async function main() {
     catch (e) { console.log(c.item, "kept from last time:", before.length, e.message); return before; }
   }))).flat();
   if (songs.length + full.length < 500) { console.log(`Only ${songs.length + full.length} songs, so the last list stays.`); process.exitCode = 1; return; }
-  await writeFile(out, JSON.stringify({ at, songs, full, ...(await youtube(songs, old)) })); for (const l of Object.keys(LANGS)) console.log(l, songs.filter((s) => s.genre === l).length, "songs,", songs.filter((s) => s.genre === l && s.rank).length, "in the chart"); console.log(full.length, "full songs");
+  await writeFile(out, JSON.stringify({ at, songs, full, ...(await youtube(songs, old)) })); for (const l of Object.keys(LANGS)) console.log(l, songs.filter((s) => s.genre === l).length, "songs,", songs.filter((s) => s.genre === l && s.rank).length, "in the chart"); console.log(full.length, "full songs"); console.log(prabhas(songs).reduce((n, f) => n + f.songs.length, 0), "Prabhas songs");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

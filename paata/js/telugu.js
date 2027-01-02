@@ -29,3 +29,11 @@ export function clip(x, lang) {
 }
 export const isSong = (x, lang) => x.wrapperType === "track" && !!x.previewUrl && x.primaryGenreName === lang && new Date(x.releaseDate) <= Date.now();
 export const unique = (l) => { const k = new Set(); return l.filter((s) => { const n = (s.title + "|" + (s.film || s.artist)).toLowerCase(); return !k.has(n) && !k.has(s.id) && k.add(n) && k.add(s.id); }); };
+// Prabhas films, newest first: Apple's Telugu album and the start of the film's name as Apple writes it
+export const PRABHAS = [["Spirit", 6854801516, "spirit"], ["The Rajasaab", 1867771887, "the rajasaab"], ["Kalki 2898 AD", 1756881322, "kalki"], ["Salaar", 1724206007, "salaar cease fire"], ["Radhe Shyam", 1614202231, "radhe shyam"], ["Saaho", 1478088592, "saaho"],
+  ["Baahubali 2", 1836160744, "baahubali 2 the conclusion"], ["Baahubali", 1841899055, "baahubali the beginning"], ["Mirchi", 924428744, "mirchi"], ["Rebel", 924326931, "rebel"], ["Mr. Perfect", 925132484, "mr perfect"], ["Darling", 367939316, "darling"], ["Ek Niranjan", 925477223, "ek niranjan"], ["Billa", 1842004264, "billa"],
+  ["Bujjigadu", 927076365, "bujjigadu"], ["Munna", 944011661, "munna"], ["Yogi", 947236641, "yogi"], ["Pournami", 928896346, "pournami"], ["Chatrapathi", 928964488, "chatrapathi"], ["Chakram", 928962356, "chakram"], ["Adavi Ramudu", 1554988259, "adavi ramudu"], ["Varsham", 928890248, "varsham"], ["Raghavendra", 944019362, "raghavendra"], ["Eeswar", 928320883, "eeswar"]];
+// His songs in one list for each film
+export const prabhas = (songs) => PRABHAS.map(([film, album, start]) => ({ film, songs: songs.filter((s) => s.genre === "Telugu" && (s.album === album || plain(s.film) === start || (start === "kalki" && plain(s.film).startsWith("kalki 2898")))) })).filter((f) => f.songs.length);
+// Background music, trailers and short bits on those albums are not songs
+export const fromAlbum = (x) => x.wrapperType === "track" && !!x.previewUrl && x.trackTimeMillis >= 8e4 && !/trailer|final punch|theme music|flute|instrumental|bit song|remix/i.test(x.trackName) && (x.collectionId !== 1756881322 || /bhairava anthem|theme of kalki|takkara|hope of shambala|^shambala$|veera dheera/i.test(x.trackName));
