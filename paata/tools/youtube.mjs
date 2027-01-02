@@ -1,7 +1,7 @@
 // Chart songs whose full audio the music labels have put on YouTube. These are YouTube's "Topic" uploads, which show the
 // still album cover and no video. They play in YouTube's own player.
 // With a free YouTube Data API key in YOUTUBE_KEY, each run also searches for chart songs that have none yet.
-import { songKey, plain } from "../js/telugu.js";
+import { songKey, plain, version } from "../js/telugu.js";
 // Found by hand: language, song, film, upload
 export const KNOWN = [
   ["Telugu", "Rendu Hrudayalu", "SPIRIT", "M8sADD-bLAU"], ["Telugu", "Chuttamalle", "Devara", "nZiJTYiujUs"], ["Telugu", "Hukum", "Jailer", "-VTMDrY-e4Y"],
@@ -13,6 +13,33 @@ export const KNOWN = [
   ["Telugu", "Boom Boom", "Dude", "_0YWdTIu3Ds"], ["Telugu", "Arerey Manasa", "Falaknuma Das", "pb1NL71uFBs"], ["Telugu", "Okkasari Cheppaleva", "Nuvvu Naaku Nachchav", "oWwMnVbrXr0"], ["Telugu", "Aaya Sher", "The Paradise", "lbEtG0ZjyJA"],
   ["Tamil", "Kutti Story", "Master", "NtyrdMgSRKY"], ["Tamil", "Thaensudare", "Lover", "cMg5-ixKzsI"], ["Tamil", "Pavazha Malli", "Think Indie", "tOaizzQG8Cw"], ["Tamil", "Oorum Blood", "Dude", "KmQiD0g6lZE"],
   ["Tamil", "Alaakaa Loova", "OM", "sVgnd4w315g"], ["Tamil", "Alaakaa Loova", "O.M", "sVgnd4w315g"], ["Tamil", "Aanandha Yaazhai", "Thangameenkal", "ff9Q9Nsu-Tc"],
+  // Pawan Kalyan films, and more Prabhas films
+  ["Telugu", "Dekho Dekho Gabbar Singh", "Gabbar", "0a05NDoqpZE"], ["Telugu", "Pillaa", "Gabbar", "G_LCPwNLMs0"], ["Telugu", "Akasam Ammayaithe", "Gabbar", "UueLhK0I1l0"],
+  ["Telugu", "Aaradugula Bullet", "Attarrintiki", "TqUktaSrYaI"], ["Telugu", "Ninnu Chudagaane", "Attarrintiki", "QEgE1Lj1buM"], ["Telugu", "Bapu Gari Bommo", "Attarrintiki", "HpxH5R2jPd8"], ["Telugu", "Time to Party", "Attarrintiki", "VqCjk7VV-k8"],
+  ["Telugu", "Gallo Thelina", "Jalsa", "0ntQzGCfWf8"], ["Telugu", "My Heart", "Jalsa", "t0T_87ZMk8w"], ["Telugu", "My Heart (Remix)", "Jalsa", "U3IMQHPVuhY"], ["Telugu", "Jalsa Jalsa (Remix)", "Jalsa", "uv15mrFgo6k"], ["Telugu", "Jenniper Lopez", "Jalsa", "rEFE9467bKU"],
+  ["Telugu", "Premante", "Kushi", "509piS5oUpE"], ["Telugu", "Ye Mera Jaha", "Kushi", "foSBpcfuG_4"],
+  ["Telugu", "Vayari Bhama", "Thammudu", "8U5TuPD4P6M"], ["Telugu", "Made in Andhra", "Thammudu", "xTOZRAr_pCo"], ["Telugu", "Edolavundi", "Thammudu", "FuAclHhGW6o"],
+  ["Telugu", "Vevela Mainala Ganam", "Badri", "8THrhCFegls"],
+  ["Telugu", "Narajugakura", "Johnny", "i_NfbLG3t5I"], ["Telugu", "Ee Chota Nuvvunna", "Johnny", "gz5iNEMdz2k"],
+  ["Telugu", "Chitti Nadumune", "Gudumba", "s11Iiw7u3uA"], ["Telugu", "Chiguraku Chatu", "Gudumba", "DnUlCTjR1ZM"], ["Telugu", "Emantaro", "Gudumba", "0o3sLhOpaD8"], ["Telugu", "Le Le Lele", "Gudumba", "UWpEDA9oJYk"],
+  ["Telugu", "Inte Inthinte", "Balu", "kIF9w9QIEcM"], ["Telugu", "Kannu Kottina", "Balu", "o2oTTVrh4z4"], ["Telugu", "Neelo Jarige", "Balu", "PBM4nK91eFo"], ["Telugu", "Athimettani", "Balu", "1vjrL2NwcCI"],
+  ["Telugu", "Maro Masthi Maro", "Bangaram", "1q-FoDHd3Ys"],
+  ["Telugu", "Nee Valle", "Annavaram", "Lineq0AZJBU"],
+  ["Telugu", "Maaralente", "Komaram", "_B2xv7T-EO8"], ["Telugu", "Maham Maye", "Komaram", "0hEy-BucXxU"], ["Telugu", "Dochey", "Komaram", "u1kk4EHpeVw"], ["Telugu", "Power Star", "Komaram", "T7kCT7KYBPk"],
+  ["Telugu", "Vayyarala", "Teenmaar", "bcaHcvuQy5w"], ["Telugu", "Barbi Bommaki", "Teenmaar", "2q7GmFncTnE"], ["Telugu", "Aale Bale", "Teenmaar", "_qDoIWIYf8k"], ["Telugu", "Gelupu Thalupule", "Teenmaar", "IcLjJ1oeAUI"],
+  ["Telugu", "Ela Ela Naalo", "Panjaa", "Ae_p426KATc"], ["Telugu", "Paparayudu", "Panjaa", "YU8rDCBZeIM"],
+  ["Telugu", "Extraordinary", "Cameraman", "IR_7uEwsIDg"],
+  ["Telugu", "Khakhee Chokka", "Sardaar", "ERL0_HoIf6M"],
+  ["Telugu", "Mira Mira Meesam", "Katamarayudu", "Vnw-943pVn8"], ["Telugu", "Laage Laage", "Katamarayudu", "QA59CfdNTCI"],
+  ["Telugu", "Gaali Vaaluga", "Agnyaathavaasi", "d9ul2C4f3CU"], ["Telugu", "Baitikochi Chuste", "Agnyaathavaasi", "1tHsJBQ4fHo"], ["Telugu", "Dhaga Dhagamaney", "Agnyaathavaasi", "UULfxt4G-Zw"], ["Telugu", "AB Yevaro Nee Baby", "Agnyaathavaasi", "n3aPGt7G2E8"],
+  ["Telugu", "La La Bheemla", "Bheemla", "34jxFvWEtt0"], ["Telugu", "Bheemla Nayak Title Song", "Bheemla", "vwDZelprT_E"], ["Telugu", "Adavi Gusagusalu", "Bheemla", "94fLrLx2Y2o"], ["Telugu", "Adavi Thalli Maata", "Bheemla", "L064upLlkSs"],
+  ["Telugu", "Firestorm", "They", "Nh8ugPyL1FE"], ["Telugu", "Hungry Cheetah", "They", "t6Yvo3Mg3Qo"], ["Telugu", "Trance of Omi", "They", "7O-q7dPrtCo"], ["Telugu", "Guns and Roses", "They", "lN4w71AiO_o"], ["Telugu", "Washi Yo Washi", "They", "aZJ4TNRE8Kw"],
+  ["Telugu", "Dekhlenge Saala", "Ustaad", "cVHTsUwlNY0"],
+  ["Telugu", "Nachave Nizam Pori", "Varsham", "hjaNsXnCfOA"], ["Telugu", "Kopama Napina", "Varsham", "BUllhI3VYgw"],
+  ["Telugu", "Aggipulla Lanti", "Mr", "4OaY62jxxjo"], ["Telugu", "Light Theesko", "Mr", "xyke5kfRAqY"],
+  ["Telugu", "Sudue Sude", "Bujjigadu", "DGUBlyfmHXc"], ["Telugu", "Chitti Aayirey", "Bujjigadu", "aSmZYCKC1eI"],
+  ["Telugu", "Vasthava", "Munna", "jw9dA5TKnsA"],
+  ["Telugu", "Gundelo Valava", "Eeswar", "9M_JB8NLPN4"],
   // Prabhas films and more chart songs. Lengths match Apple's, except three Baahubali 2 songs that are 3 to 10 seconds shorter
   ["Telugu", "Vinaraa", "Salaar", "B8KBRMdmY8k"], ["Telugu", "Sooreede", "Salaar", "ORztTS91aHo"],
   ["Telugu", "Bhairava Anthem", "Kalki", "niUxZK12enc"], ["Telugu", "Theme Of Kalki", "Kalki", "Ru7wpojsZUc"], ["Telugu", "Ta Takkara", "Kalki", "_bM3sOv2_Bk"],
@@ -80,7 +107,7 @@ const text = (x) => String(x || "").replace(/&quot;/g, '"').replace(/&#0?39;/g, 
 export function pick(song, items) {
   const title = flat(song.title), film = flat(song.film), people = song.artist.split(/,|&/).map(flat).filter((x) => x.length > 4);
   return items.find(({ id, snippet: n }) => {
-    const name = text(n.title), all = `${name} ${text(n.description)} ${n.channelTitle}`; if (!id?.videoId || !audioOnly(200, { author_name: n.channelTitle }) || OTHER[song.genre].test(all)) return false;
+    const name = text(n.title), all = `${name} ${text(n.description)} ${n.channelTitle}`; if (!id?.videoId || !audioOnly(200, { author_name: n.channelTitle }) || OTHER[song.genre].test(all) || version(name) !== version(song.title)) return false;
     const its = flat(name.replace(/[([]\s*from\b.*$/i, "").replace(/\s*-\s*(telugu|tamil)\s*$/i, "")), a = flat(all.replace(/[()[\]]/g, " "));
     return its === title && ((film.length > 2 && a.includes(film)) || people.some((x) => a.includes(x)));
   })?.id.videoId;

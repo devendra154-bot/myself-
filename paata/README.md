@@ -38,4 +38,4 @@ Likes and playlists are saved in one browser only. Use "Download a backup" to mo
 
 Font: Gabarito, SIL Open Font License (`fonts/OFL.txt`).
 
-**Prabhas songs** is a page of his film songs, grouped by film. The album list is `PRABHAS` in `js/telugu.js`; each daily update reads those albums again.
+**Prabhas songs** and **PSPK songs** list each hero's film songs by film. The album lists are `PRABHAS` and `PSPK` in `js/telugu.js`; each daily update reads those albums again.

@@ -1,6 +1,6 @@
 // Music comes from Audius, an open network where artists publish full songs. No key or account is needed.
 import { load, save } from "./store.js";
-import { playable, clip, isSong, unique, plain, filmOf, songKey, prabhas } from "./telugu.js";
+import { playable, clip, isSong, unique, plain, filmOf, songKey, STARS, byFilm } from "./telugu.js";
 const BASE = "https://api.audius.co/v1", APP = "Paata";
 const pic = (a, n = "480x480") => { const u = a?.[n] || a?.["150x150"]; return typeof u === "string" && u.startsWith("https://") ? u : ""; };
 // Covers live on many servers; keep one spare address in case the first is down.
@@ -71,6 +71,6 @@ export function telugu() {
     const past = load("temixes", []).filter((m) => m.day !== day).slice(0, 3), old = past.flatMap((m) => m.ids || []), langs = {};
     for (const lang of ["Telugu", "Tamil"]) { const l = clips.filter((t) => t.genre === lang), more = l.filter((t) => !t.rank); langs[lang] = { top: l.filter((t) => t.rank).sort((a, b) => a.rank - b.rank), more, mix: pickMix(more, day + lang, old) }; }
     save("temixes", [{ day, ids: Object.values(langs).flatMap((l) => l.mix.map((t) => t.id)) }, ...past]);
-    return { all, langs, full, films: unique(clips.filter(ytFor)), prabhas: prabhas(unique(clips)).map((f) => ({ ...f, songs: [...f.songs].sort((a, b) => !!ytFor(b) - !!ytFor(a)) })), kinds: [...new Set(full.map((t) => t.kind))], at: d.at };
+    return { all, langs, full, films: unique(clips.filter(ytFor)), stars: STARS.map(([id, name, list]) => ({ id, name, films: byFilm(list, unique(clips)).map((f) => ({ ...f, songs: [...f.songs].sort((a, b) => !!ytFor(b) - !!ytFor(a)) })) })).filter((s) => s.films.length), kinds: [...new Set(full.map((t) => t.kind))], at: d.at };
   })() }; return te.p;
 }

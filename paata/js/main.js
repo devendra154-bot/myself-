@@ -41,22 +41,25 @@ async function trendingPage(lang) {
   const d = await A.telugu(), { top, more } = d.langs[lang], rest = more.slice(0, 300);
   return [head(`Trending ${lang}`, `Updated ${esc(new Date(d.at).toLocaleDateString("en-IN", { day: "numeric", month: "long" }))}. ${CLIP}`, acts([...top, ...rest])) + rows(top, { rank: 1 }) + `<h2>More ${lang} songs</h2>${rows(rest)}`];
 }
+// One hero's songs, film by film
+async function starPage(id) {
+  const star = (await A.telugu()).stars.find((s) => s.id === id), fs = star?.films || []; if (!star) throw new Error("These songs will be here after the next daily update.");
+  const all = fs.flatMap((f) => f.songs), full = (l) => l.filter(A.ytFor), some = full(all);
+  return [head(star.name, `${songs(all.length)} from ${fs.length} films, ${some.length} with a full version. Press Play to hear those first, open the player and press Play full song once. The other songs are 30-second clips.`, acts([...some, ...all.filter((t) => !A.ytFor(t))])) + `<div data-run>${fs.map((f) => `<section class="film"><h2>${esc(f.film)} <small>${songs(f.songs.length)}, ${full(f.songs).length} in full</small></h2>${rows(f.songs)}</section>`).join("")}</div>`];
+}
 const PAGES = {
   async ""() {
     const d = await A.telugu(), L = d.langs, h = new Date().getHours(), recent = S.lib.history.filter((t) => t.src || t.file).slice(0, 14), day = A.dayKey(), full = (k) => d.full.filter((t) => t.kind === k), sec = (to, t, l) => (l.length ? `<h2><a href="#/${to}">${esc(t)}</a></h2>${strip(l)}` : "");
-    const his = d.prabhas.flatMap((f) => f.songs).sort((a, b) => !!A.ytFor(b) - !!A.ytFor(a));
-    const quick = [...(d.films.length ? [["films", "Songs with full version", d.films[0]]] : []), ...(his.length ? [["prabhas", "Prabhas songs", his[0]]] : []), ["telugu", "Trending Telugu", L.Telugu.top[0]], ["tamil", "Trending Tamil", L.Tamil.top[0]], ...d.kinds.map((k) => ["full/" + encodeURIComponent(k), kindName(k), full(k)[0]]), ["liked", "Liked songs", S.lib.likes[0]], ["files", "Songs on this device"], ...S.lib.lists.slice(0, 4).map((l) => [`mine/${l.id}`, l.name, l.tracks[0]])];
+    const stars = d.stars.map((s) => [s.id, s.name, s.films.flatMap((f) => f.songs).sort((a, b) => !!A.ytFor(b) - !!A.ytFor(a))]);
+    const quick = [...(d.films.length ? [["films", "Songs with full version", d.films[0]]] : []), ...stars.map(([id, name, l]) => [id, name, l[0]]), ["telugu", "Trending Telugu", L.Telugu.top[0]], ["tamil", "Trending Tamil", L.Tamil.top[0]], ...d.kinds.map((k) => ["full/" + encodeURIComponent(k), kindName(k), full(k)[0]]), ["liked", "Liked songs", S.lib.likes[0]], ["files", "Songs on this device"], ...S.lib.lists.slice(0, 4).map((l) => [`mine/${l.id}`, l.name, l.tracks[0]])];
     return [`<h1>Good ${h < 12 ? "morning" : h < 17 ? "afternoon" : "evening"}</h1>${findForm()}<div class="quick">${quick.map(([u, t, x]) => `<a href="#/${esc(u)}">${art(x || { id: u })}<strong>${esc(t)}</strong></a>`).join("")}</div>
-      ${sec("films", "Songs with full version", d.films.slice(0, 30))}${sec("prabhas", "Prabhas songs", his.slice(0, 30))}${sec("telugu", "Trending Telugu", L.Telugu.top.slice(0, 30))}${sec("tamil", "Trending Tamil", L.Tamil.top.slice(0, 30))}${recent.length ? sec("history", "Played recently", recent) : ""}
+      ${sec("films", "Songs with full version", d.films.slice(0, 30))}${stars.map(([id, name, l]) => sec(id, name, l.slice(0, 30))).join("")}${sec("telugu", "Trending Telugu", L.Telugu.top.slice(0, 30))}${sec("tamil", "Trending Tamil", L.Tamil.top.slice(0, 30))}${recent.length ? sec("history", "Played recently", recent) : ""}
       ${sec("telugu", `Telugu picks for ${dateOf({ day })}`, L.Telugu.mix)}${sec("tamil", `Tamil picks for ${dateOf({ day })}`, L.Tamil.mix)}<p class="note">${CLIP} Songs below also play from start to end.</p>
       ${d.kinds.map((k) => sec("full/" + encodeURIComponent(k), kindName(k), A.pickMix(full(k), day + k).slice(0, 20))).join("")}`];
   },
   telugu: () => trendingPage("Telugu"), tamil: () => trendingPage("Tamil"),
   async films() { const l = (await A.telugu()).films; return [head("Songs with full version", `${songs(l.length)}. Play one, open the player and press Play full song. The next songs then play in full too. YouTube opens with a still cover, and may show ads.`, acts(l)) + rows(l)]; },
-  async prabhas() {
-    const fs = (await A.telugu()).prabhas, all = fs.flatMap((f) => f.songs), full = (l) => l.filter(A.ytFor), some = full(all);
-    return [head("Prabhas songs", `${songs(all.length)} from ${fs.length} films, ${some.length} with a full version. Press Play to hear those first, open the player and press Play full song once. The other songs are 30-second clips.`, acts([...some, ...all.filter((t) => !A.ytFor(t))])) + `<div data-run>${fs.map((f) => `<section class="film"><h2>${esc(f.film)} <small>${songs(f.songs.length)}, ${full(f.songs).length} in full</small></h2>${rows(f.songs)}</section>`).join("")}</div>`];
-  },
+  prabhas: () => starPage("prabhas"), pspk: () => starPage("pspk"),
   async full(k) { const d = await A.telugu(), l = d.full.filter((t) => !k || t.kind === k); return [head(k ? kindName(k) : "Full songs", `${songs(l.length)}, from start to end.`, acts(l)) + rows(l)]; },
   async search(q) {
     const form = findForm(q), d = await A.telugu();
@@ -88,7 +91,7 @@ const PAGES = {
 let ARTIST, PL, turn = 0;
 async function route(soft) {
   const [name = "", ...rest] = location.hash.replace(/^#\/?/, "").split("/"), my = ++turn, pg = $("#page"); let arg = rest.join("/"); try { arg = decodeURIComponent(arg); } catch {}
-  $$("[data-nav]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.nav === (["liked", "files", "history", "mine"].includes(name) ? "library"  : ["telugu", "tamil", "full", "films", "prabhas"].includes(name) ? "" : name)));
+  $$("[data-nav]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.nav === (["liked", "files", "history", "mine"].includes(name) ? "library"  : ["telugu", "tamil", "full", "films", "prabhas", "pspk"].includes(name) ? "" : name)));
   const wait = setTimeout(() => my === turn && !soft && (pg.innerHTML = '<div class="wait" role="status">Loading songs</div>'), 150); if (!soft) { reg = {}; n = 0; }
   try { const [html, then] = await (PAGES[name] || PAGES[""])(arg); if (my !== turn) return; pg.innerHTML = html; if (!soft) scrollTo(0, 0); then?.(); } catch (e) { if (my === turn) pg.innerHTML = `<h1>Couldn't load this</h1><p class="note">${esc(e.message)}</p><button class="btn main" data-act="again">Try again</button>`; } finally { clearTimeout(wait); }
 }
