@@ -24,7 +24,7 @@ let reg = {}, n = 0; const SONG = new Map();
 const put = (l) => { l.forEach((t) => SONG.set(t.id, t)); reg[++n] = l; return n; };
 function rows(l, { rank, mine } = {}) {
   const k = put(l);
-  return `<ol class="rows${rank ? " rank" : ""}" data-k="${k}">${l.map((t, i) => `<li data-id="${esc(t.id)}" class="${now()?.id === t.id ? "on" : ""}"><button class="go" data-play="${i}" aria-label="Play ${esc(t.title)} by ${esc(t.artist)}">${rank ? `<b>${i + 1}</b>` : ""}${art(t)}<span class="nm"><strong>${esc(t.title)}</strong>${isFull(t) ? '<span class="tag">Full</span>' : ""}</span></button>${t.artistId ? `<a class="by" href="#/artist/${esc(t.artistId)}">${esc(t.artist)}</a>` : `<span class="by">${esc(by(t))}</span>`}<span class="len">${t.dur && !(A.ytFor(t) && !S.fullFor(t)) ? mmss((S.fullFor(t) || t).dur) : ""}</span><button class="ic like" data-like="${esc(t.id)}" aria-pressed="${S.liked(t.id)}" aria-label="Like ${esc(t.title)}">${ico.heart}</button><button class="ic" data-more="${esc(t.id)}" ${mine ? `data-in="${mine}"` : ""} aria-label="More for ${esc(t.title)}">${ico.more}</button></li>`).join("")}</ol>`;
+  return `<ol class="rows${rank ? " rank" : ""}" data-k="${k}">${l.map((t, i) => `<li data-id="${esc(t.id)}" class="${now()?.id === t.id ? "on" : ""}"><button class="go" data-play="${i}" aria-label="Play ${esc(t.title)} by ${esc(t.artist)}">${rank ? `<b>${i + 1}</b>` : ""}${art(t)}<span class="nm"><strong>${esc(t.title)}</strong>${S.fullFor(t) ? '<span class="tag">Full</span>' : ""}</span></button>${t.artistId ? `<a class="by" href="#/artist/${esc(t.artistId)}">${esc(t.artist)}</a>` : `<span class="by">${esc(by(t))}</span>`}<span class="len">${t.dur ? mmss((S.fullFor(t) || t).dur) : ""}</span><button class="ic like" data-like="${esc(t.id)}" aria-pressed="${S.liked(t.id)}" aria-label="Like ${esc(t.title)}">${ico.heart}</button><button class="ic" data-more="${esc(t.id)}" ${mine ? `data-in="${mine}"` : ""} aria-label="More for ${esc(t.title)}">${ico.more}</button></li>`).join("")}</ol>`;
 }
 const strip = (l) => { const k = put(l); return `<div class="strip" data-k="${k}">${l.map((t, i) => `<button class="tile" data-play="${i}" data-id="${esc(t.id)}">${art(t, "big")}<em>${ico.play}</em><strong>${esc(t.title)}</strong><span>${esc(by(t))}</span></button>`).join("")}</div>`; };
 const cards = (l, kind) => `<div class="strip">${l.map((x) => `<a class="tile ${kind}" href="#/${kind}/${esc(x.id)}">${art(x, "big")}<strong>${esc(x.name)}</strong><span>${kind === "artist" ? `${many(x.fans)} followers` : x.by ? "by " + esc(x.by) : songs(x.tracks.length)}</span></a>`).join("")}</div>`;
@@ -34,7 +34,7 @@ const head = (t, sub, more = "") => `<div class="head"><h1>${esc(t)}</h1>${sub ?
 /* ---- pages ---- */
 const findForm = (q = "") => `<form id="find" role="search"><input type="search" id="q" value="${esc(q)}" placeholder="Film, song or singer" aria-label="Search" autocomplete="off" enterkeyhint="search"><button class="btn main">Search</button></form>`;
 const PEOPLE = ["Anirudh Ravichander", "A.R. Rahman", "Devi Sri Prasad", "S. Thaman", "Yuvan Shankar Raja", "Harris Jayaraj", "Sid Sriram", "S.P. Balasubrahmanyam", "Shreya Ghoshal", "Mani Sharma"];
-const CLIP = "Songs marked Full play from start to end. The others are 30-second clips.", isFull = (t) => S.fullFor(t) || A.ytFor(t);
+const CLIP = "These are 30-second clips.";
 const kindName = (k) => (/^Tamil/.test(k) ? `${k} songs` : k === "Classic film" ? "Old Telugu film songs" : `Telugu ${k.toLowerCase()} songs`);
 const dateOf = (d) => new Date(d.day + "T12:00").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
 async function trendingPage(lang) {
@@ -44,14 +44,13 @@ async function trendingPage(lang) {
 const PAGES = {
   async ""() {
     const d = await A.telugu(), L = d.langs, h = new Date().getHours(), recent = S.lib.history.filter((t) => t.src || t.file).slice(0, 14), day = A.dayKey(), full = (k) => d.full.filter((t) => t.kind === k), sec = (to, t, l) => (l.length ? `<h2><a href="#/${to}">${esc(t)}</a></h2>${strip(l)}` : "");
-    const quick = [...(d.films.length ? [["films", "Full film songs", d.films[0]]] : []), ["telugu", "Trending Telugu", L.Telugu.top[0]], ["tamil", "Trending Tamil", L.Tamil.top[0]], ...d.kinds.map((k) => ["full/" + encodeURIComponent(k), kindName(k), full(k)[0]]), ["liked", "Liked songs", S.lib.likes[0]], ["files", "Songs on this device"], ...S.lib.lists.slice(0, 4).map((l) => [`mine/${l.id}`, l.name, l.tracks[0]])];
+    const quick = [["telugu", "Trending Telugu", L.Telugu.top[0]], ["tamil", "Trending Tamil", L.Tamil.top[0]], ...d.kinds.map((k) => ["full/" + encodeURIComponent(k), kindName(k), full(k)[0]]), ["liked", "Liked songs", S.lib.likes[0]], ["files", "Songs on this device"], ...S.lib.lists.slice(0, 4).map((l) => [`mine/${l.id}`, l.name, l.tracks[0]])];
     return [`<h1>Good ${h < 12 ? "morning" : h < 17 ? "afternoon" : "evening"}</h1>${findForm()}<div class="quick">${quick.map(([u, t, x]) => `<a href="#/${esc(u)}">${art(x || { id: u })}<strong>${esc(t)}</strong></a>`).join("")}</div>
-      ${sec("films", "Full film songs", d.films.slice(0, 30))}${sec("telugu", "Trending Telugu", L.Telugu.top.slice(0, 30))}${sec("tamil", "Trending Tamil", L.Tamil.top.slice(0, 30))}${recent.length ? sec("history", "Played recently", recent) : ""}
+      ${sec("telugu", "Trending Telugu", L.Telugu.top.slice(0, 30))}${sec("tamil", "Trending Tamil", L.Tamil.top.slice(0, 30))}${recent.length ? sec("history", "Played recently", recent) : ""}
       ${sec("telugu", `Telugu picks for ${dateOf({ day })}`, L.Telugu.mix)}${sec("tamil", `Tamil picks for ${dateOf({ day })}`, L.Tamil.mix)}<p class="note">${CLIP} Songs below also play from start to end.</p>
       ${d.kinds.map((k) => sec("full/" + encodeURIComponent(k), kindName(k), A.pickMix(full(k), day + k).slice(0, 20))).join("")}`];
   },
   telugu: () => trendingPage("Telugu"), tamil: () => trendingPage("Tamil"),
-  async films() { const l = (await A.telugu()).films; return [head("Full film songs", `${songs(l.length)}, audio with a still cover. They play from YouTube, which may show ads.`, acts(l)) + rows(l)]; },
   async full(k) { const d = await A.telugu(), l = d.full.filter((t) => !k || t.kind === k); return [head(k ? kindName(k) : "Full songs", `${songs(l.length)}, from start to end.`, acts(l)) + rows(l)]; },
   async search(q) {
     const form = findForm(q), d = await A.telugu();
@@ -83,7 +82,7 @@ const PAGES = {
 let ARTIST, PL, turn = 0;
 async function route(soft) {
   const [name = "", ...rest] = location.hash.replace(/^#\/?/, "").split("/"), my = ++turn, pg = $("#page"); let arg = rest.join("/"); try { arg = decodeURIComponent(arg); } catch {}
-  $$("[data-nav]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.nav === (["liked", "files", "history", "mine"].includes(name) ? "library"  : ["telugu", "tamil", "full", "films"].includes(name) ? "" : name)));
+  $$("[data-nav]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.nav === (["liked", "files", "history", "mine"].includes(name) ? "library"  : ["telugu", "tamil", "full"].includes(name) ? "" : name)));
   const wait = setTimeout(() => my === turn && !soft && (pg.innerHTML = '<div class="wait" role="status">Loading songs</div>'), 150); if (!soft) { reg = {}; n = 0; }
   try { const [html, then] = await (PAGES[name] || PAGES[""])(arg); if (my !== turn) return; pg.innerHTML = html; if (!soft) scrollTo(0, 0); then?.(); } catch (e) { if (my === turn) pg.innerHTML = `<h1>Couldn't load this</h1><p class="note">${esc(e.message)}</p><button class="btn main" data-act="again">Try again</button>`; } finally { clearTimeout(wait); }
 }
@@ -100,12 +99,12 @@ function deck() {
   <div class="mid"><div class="bar"><input type="range" id="pos" min="0" max="1000" value="0" aria-label="Position in song"><span id="t0">0:00</span><span id="t1">${mmss(t.dur)}</span></div>
   <div class="keys"><button class="ic" data-d="shuffle" aria-pressed="${P.shuffle}" aria-label="Shuffle">${ico.shuffle}</button><button class="ic" data-d="prev" aria-label="Previous">${ico.prev}</button><button class="pp" data-d="toggle" aria-label="${P.playing ? "Pause" : "Play"}">${P.playing ? ico.pause : ico.play}</button><button class="ic" data-d="next" aria-label="Next">${ico.next}</button><button class="ic${P.repeat === "one" ? " one" : ""}" data-d="repeat" aria-pressed="${P.repeat !== "off"}" aria-label="Repeat: ${P.repeat}">${ico.repeat}</button></div></div>
   <div class="ext"><button class="lnk pn" data-d="panel" aria-pressed="${!document.body.classList.contains("nop")}">Queue</button><label>Volume <input type="range" id="vol" min="0" max="100" value="${Math.round(P.audio.volume * 100)}"></label><button class="lnk" data-d="sleep">${P.sleep ? "Stops at " + new Date(P.sleep).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "Sleep timer"}</button></div>
-  <div class="now"><div class="cover${P.playing ? " run" : ""}">${art(t, "big")}</div>${t.clip ? `<p class="isfull">${S.fullFor(t) ? "Full song, from your files" : A.ytFor(t) ? "Full song, playing from YouTube" : "30-second clip"}</p>` : ""}
+  <div class="now"><div class="cover${P.playing ? " run" : ""}">${art(t, "big")}</div>${t.clip ? `<p class="isfull">${S.fullFor(t) ? "Full song, from your files" : "30-second clip"}</p>` : ""}
 <div class="q"><div class="qh"><h2>Next up</h2><label><input type="checkbox" id="rad" ${P.radio ? "checked" : ""}> Keep playing similar songs</label></div><ol id="up">${up.map((x, i) => { const j = P.at + 1 + i; return `<li><button data-jump="${j}"><strong>${esc(x.title)}</strong><span>${esc(x.artist)}</span></button><button class="ic" data-mv="${j}" aria-label="Move ${esc(x.title)} up" ${i ? "" : "disabled"}>${ico.up}</button><button class="ic" data-rm="${j}" aria-label="Remove ${esc(x.title)}">${ico.x}</button></li>`; }).join("") || "<li class=\"none\">Nothing queued.</li>"}</ol></div></div>`;
   $("#up").scrollTop = scr; if (f) $(`[data-d="${f}"]`, d)?.focus(); time(); document.title = P.playing ? `${t.title}, ${t.artist}` : "Paata: Telugu and Tamil songs"; $$("[data-id]").forEach((e) => e.classList.toggle("on", e.dataset.id === t.id));
 }
 let drag = false;
-function time() { const t = now(); if (!t || !$("#pos")) return; const D = isFinite(P.audio.duration) && P.audio.duration ? P.audio.duration : A.ytFor(t) && !S.fullFor(t) ? 0 : t.dur || 1, cur = P.audio.src ? P.audio.currentTime : S.load("pos", 0), p = D ? Math.min(1, cur / D) : 0; if (!drag) { $("#pos").value = p * 1000; $("#pos").style.setProperty("--p", p * 100 + "%"); $("#pos").setAttribute("aria-valuetext", mmss(cur)); $("#t0").textContent = mmss(cur); $("#t1").textContent = D ? mmss(D) : ""; } $("#deck").style.setProperty("--p", p * 100 + "%"); }
+function time() { const t = now(); if (!t || !$("#pos")) return; const D = isFinite(P.audio.duration) && P.audio.duration ? P.audio.duration : t.dur || 1, cur = P.audio.src ? P.audio.currentTime : S.load("pos", 0), p = D ? Math.min(1, cur / D) : 0; if (!drag) { $("#pos").value = p * 1000; $("#pos").style.setProperty("--p", p * 100 + "%"); $("#pos").setAttribute("aria-valuetext", mmss(cur)); $("#t0").textContent = mmss(cur); $("#t1").textContent = D ? mmss(D) : ""; } $("#deck").style.setProperty("--p", p * 100 + "%"); }
 
 /* ---- dialogs ---- */
 const dlg = $("#dlg"); let back; const show = (h) => { if (!dlg.open) back = document.activeElement; dlg.innerHTML = h + '<button class="ic shut" data-x aria-label="Close">' + ico.x + "</button>"; if (!dlg.open) dlg.showModal(); }; dlg.onclose = () => back?.isConnected && back.focus();
@@ -152,5 +151,4 @@ addEventListener("hashchange", () => route());
 // A new day brings a new mix, even if the page was left open.
 let day = A.dayKey(); const roll = () => { if (A.dayKey() !== day) { day = A.dayKey(); if (/^#?\/?$/.test(location.hash)) route(true); } }; setInterval(roll, 6e4); document.addEventListener("visibilitychange", () => !document.hidden && roll());
 side(); deck(); route();
-A.telugu().then((d) => { if (d.films.length) Q.warm().catch(() => {}); }).catch(() => {});
 S.ownReady.then((l) => { const c = l.filter((f) => f.pic); c.forEach((f) => setOwn(f.id, f.pic)); if (l.length) { deck(); route(true); } }).catch(() => {});
