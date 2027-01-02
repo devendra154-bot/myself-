@@ -41,8 +41,15 @@ test("film songs about gods stay out", async () => {
 });
 
 test("Prabhas songs are grouped by film", async () => {
-  const { prabhas, fromAlbum, PRABHAS } = await import("../js/telugu.js"), s = (title, film, genre = "Telugu", album) => ({ title, film, genre, album });
-  const g = prabhas([s("A", "Mirchi"), s("B", "Baahubali 2 - The Conclusion"), s("C", "Baahubali Ost - Volume 2"), s("D", "Darling", "Tamil"), s("E", "Kalki 2898 Ad"), s("F", "Other", "Telugu", 367939316)]);
-  assert.deepEqual(g.map((f) => f.film + f.songs.map((x) => x.title)), ["Kalki 2898 ADE", "Baahubali 2B", "MirchiA", "DarlingF"]); assert.equal(new Set(PRABHAS.map((f) => f[1])).size, PRABHAS.length);
+  const { byFilm, fromAlbum, PRABHAS, PSPK, STARS } = await import("../js/telugu.js"), s = (title, film, genre = "Telugu", album) => ({ title, film, genre, album });
+  const g = byFilm(PRABHAS, [s("A", "Mirchi"), s("B", "Baahubali 2 - The Conclusion"), s("C", "Baahubali Ost - Volume 2"), s("D", "Darling", "Tamil"), s("E", "Kalki 2898 Ad"), s("F", "Other", "Telugu", 367939316)]);
+  assert.deepEqual(g.map((f) => f.film + f.songs.map((x) => x.title)), ["Kalki 2898 ADE", "Baahubali 2B", "MirchiA", "DarlingF"]); const ids = STARS.flatMap((x) => x[2].flatMap((f) => f[1])); assert.equal(new Set(ids).size, ids.length);
+  const k = byFilm(PSPK, [s("A", "Kushi"), s("B", "Kushi", "Telugu", 1555052881), s("C", "Hari Hara Veera Mallu"), s("D", "Sardaar Gabbar Singh"), s("E", "Gopala Gopala")]); assert.deepEqual(k.map((f) => f.film + f.songs.map((x) => x.title)), ["Hari Hara Veera MalluC", "Sardaar Gabbar SinghD", "KushiB"]);
   const t = (trackName, trackTimeMillis = 2e5, collectionId = 1) => fromAlbum({ wrapperType: "track", previewUrl: "x", trackName, trackTimeMillis, collectionId }); assert.ok(t("Neeve") && !t("Neeve", 5e4) && !t("Billa - Theme Music") && !t("Fist Fight", 2e5, 1756881322) && t("Ta Takkara (Complex Song)", 2e5, 1756881322));
+});
+
+test("a remix never plays the first version", async () => {
+  const { songKey, playable } = await import("../js/telugu.js"), k = (title) => songKey({ genre: "Telugu", title, film: "Jalsa" });
+  assert.equal(new Set(["My Heart", "My Heart (Remix)", "My Heart (Version 2)"].map(k)).size, 3); assert.equal(k("My Heart (feat. X)"), k("My Heart"));
+  for (const title of ["Jaishambo", "Sri Ganga"]) assert.ok(!playable({ id: "1", title, film: "X", artist: "Y", genre: "Telugu", clip: true, src: "https://audio-ssl.itunes.apple.com/a.m4a" }), title);
 });

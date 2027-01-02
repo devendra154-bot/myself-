@@ -14,6 +14,8 @@ export const warm = () => (ytReady ||= new Promise((ok, no) => {
 }));
 function state(n) { if (!vid) return; clearInterval(tick); if (n === 1) { P.playing = true; P.waiting = false; fails = 0; yt.setVolume(vol * 100); note("playing"); tick = setInterval(onTime, 400); say("deck"); } else if (n === 2) { P.playing = false; note("paused"); say("deck"); } else if (n === 0) next(true); }
 export const onYouTube = () => !!vid;
+// Phones pause YouTube's player while another app is open. Coming back to Paata carries on from the same second
+let left = ""; document.addEventListener("visibilitychange", () => { if (document.hidden) { left = vid && P.playing ? vid : ""; return; } if (left && left === vid && !P.playing) yt?.playVideo?.(); left = ""; });
 export function playFull() { const t = now(); if (!t) return; want = true; open(); }
 export function closeFull() { want = false; open(); }
 function clipInstead() { ytBad(vid); say("say", "YouTube won't play this one, so here is the clip."); open(); }
