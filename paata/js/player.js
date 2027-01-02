@@ -14,8 +14,15 @@ export const warm = () => (ytReady ||= new Promise((ok, no) => {
 }));
 function state(n) { if (!vid) return; clearInterval(tick); if (n === 1) { P.playing = true; P.waiting = false; fails = 0; yt.setVolume(vol * 100); note("playing"); tick = setInterval(onTime, 400); say("deck"); } else if (n === 2) { P.playing = false; note("paused"); say("deck"); } else if (n === 0) next(true); }
 export const onYouTube = () => !!vid;
-// Phones pause YouTube's player while another app is open. Coming back to Paata carries on from the same second
-let left = ""; document.addEventListener("visibilitychange", () => { if (document.hidden) { left = vid && P.playing ? vid : ""; return; } if (left && left === vid && !P.playing) yt?.playVideo?.(); left = ""; });
+// Phones pause YouTube's player while another app is open. So Paata plays the clips as its own audio there, which keeps the
+// phone's music popup, and coming back carries on with the full song from the same second.
+const PHONE = /Android|iPhone|iPad/i.test(navigator.userAgent);
+let away = null, left = "", start = 0; // away: where the full song was left, whether it was paused in the popup, and whether another song was picked there
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { left = vid && P.playing ? vid : ""; if (PHONE && vid && (P.playing || P.waiting)) { away = { at: P.at, vid: loaded === vid ? vid : "", time: P.playing ? tube.currentTime : start }; open(); } return; }
+  const a = away; if (!a) { if (left && left === vid && !P.playing) yt?.playVideo?.(); return; } away = null; if (a.moved) return open(!a.stop); P.at = a.at; if (!a.vid) return open(!a.stop, a.time);
+  ticket++; audio.pause(); audio.removeAttribute("src"); vid = loaded = a.vid; P.playing = false; P.waiting = !a.stop; lockScreen(now()); keep(); if (!a.stop) yt.playVideo();
+});
 export function playFull() { const t = now(); if (!t) return; want = true; open(); }
 export function closeFull() { want = false; open(); }
 function clipInstead() { ytBad(vid); say("say", "YouTube won't play this one, so here is the clip."); open(); }
@@ -27,10 +34,10 @@ let blob = "", fails = 0, ticket = 0, counted = "";
 async function open(play = true, from = 0) {
   const t = now(), my = ++ticket; if (!t) return; audio.pause(); counted = ""; P.waiting = play; keep();
   if (blob) { URL.revokeObjectURL(blob); blob = ""; }
-  clearInterval(tick); if (loaded) yt?.stopVideo?.(); vid = loaded = ""; P.playing = false;
+  clearInterval(tick); if (loaded || away) yt?.[away ? "pauseVideo" : "stopVideo"]?.(); start = from; vid = loaded = ""; P.playing = false;
   let src; if (t.clip) { await ownReady; if (!ytFor(t)) await telugu().catch(() => {}); } if (my !== ticket) return; const mine = fullFor(t), copy = mine && (await files.get(mine.id).catch(() => null)); if (my !== ticket) return;
   if (copy) src = blob = URL.createObjectURL(copy.blob); else if (t.file) { const f = await files.get(t.id).catch(() => null); if (my !== ticket) return; if (!f) return broken("That file is no longer on this device."); src = blob = URL.createObjectURL(f.blob); } else if (t.src) src = t.src; else src = streamUrl(t.id);
-  const known = copy ? "" : ytFor(t), full = want ? known : ""; if (known) warm().catch(() => {}); document.body.classList.toggle("vid", !!full);
+  const known = copy ? "" : ytFor(t), full = want && !away ? known : ""; if (known) warm().catch(() => {}); if (!away) document.body.classList.toggle("vid", !!full);
   if (full) { audio.removeAttribute("src"); vid = full; lockScreen(t); say("deck"); try { await warm(); } catch { if (my === ticket) clipInstead(); return; } if (my !== ticket) return; loaded = full; return yt[play ? "loadVideoById" : "cueVideoById"]({ videoId: full, startSeconds: from }); }
   audio.src = src; if (from) audio.currentTime = from;
   lockScreen(t);
@@ -67,7 +74,7 @@ export function shuffle() { P.shuffle = !P.shuffle; if (P.shuffle) P.queue = [..
 export function repeat() { P.repeat = { off: "all", all: "one", one: "off" }[P.repeat]; keep(); }
 export function radio() { P.radio = !P.radio; keep(); }
 export function volume(v) { tube.volume = audio.volume = Math.max(0, Math.min(1, v)); keep(); }
-let nap; export function sleep(min) { clearTimeout(nap); P.sleep = min ? Date.now() + min * 6e4 : null; if (min) nap = setTimeout(() => { P.audio.pause(); P.sleep = null; say("deck"); }, min * 6e4); say("deck"); }
+let nap; export function sleep(min) { clearTimeout(nap); P.sleep = min ? Date.now() + min * 6e4 : null; if (min) nap = setTimeout(() => { if (away) away.stop = true; P.audio.pause(); P.sleep = null; say("deck"); }, min * 6e4); say("deck"); }
 audio.onplaying = () => { note("playing"); place(); P.playing = true; P.waiting = false; fails = 0; say("deck"); };
 audio.onpause = () => { if (vid) return; if (!audio.ended) note("paused"); P.playing = false; say("deck"); };
 audio.onwaiting = () => { P.waiting = true; say("deck"); };
@@ -79,6 +86,7 @@ function onTime() { const audio = P.audio, t = now(); if (!t) return; say("time"
 const MS = navigator.mediaSession; function note(state) { if (MS) MS.playbackState = state; }
 function place() { const audio = P.audio; try { MS?.setPositionState?.({ duration: audio.duration, position: Math.min(audio.currentTime, audio.duration), playbackRate: 1 }); } catch {} }
 audio.onseeked = audio.ondurationchange = place;
-const play = () => { if (P.audio.src) P.audio.play().catch(() => {}); else toggle(); };
-if (MS) for (const [k, f] of Object.entries({ play, pause: () => P.audio.pause(), stop: () => P.audio.pause(), nexttrack: () => next(), previoustrack: prev, seekto: (d) => seek(d.seekTime) })) try { MS.setActionHandler(k, f); } catch {}
+const halt = () => { if (away) away.stop = true; P.audio.pause(); };
+const play = () => { if (away) away.stop = false; if (P.audio.src) P.audio.play().catch(() => {}); else toggle(); };
+if (MS) for (const [k, f] of Object.entries({ play, pause: halt, stop: halt, nexttrack: () => { if (away) away.moved = true; next(); }, previoustrack: () => { if (away) away.moved = P.audio.currentTime <= 4 && P.at > 0 || away.moved; prev(); }, seekto: (d) => seek(d.seekTime) })) try { MS.setActionHandler(k, f); } catch {}
 const s = load("queue", null); if (s?.queue?.length && !s.queue.some(gone)) { Object.assign(P, { queue: s.queue, at: Math.min(s.at, s.queue.length - 1), shuffle: s.shuffle, repeat: s.repeat || "off", radio: s.radio !== false }); vol = audio.volume = s.vol ?? 1; }
