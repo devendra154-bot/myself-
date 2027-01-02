@@ -1,6 +1,6 @@
 // Music comes from Audius, an open network where artists publish full songs. No key or account is needed.
 import { load, save } from "./store.js";
-import { playable } from "./telugu.js";
+import { playable, clip, isSong, unique } from "./telugu.js";
 const BASE = "https://api.audius.co/v1", APP = "Paata";
 const pic = (a, n = "480x480") => { const u = a?.[n] || a?.["150x150"]; return typeof u === "string" && u.startsWith("https://") ? u : ""; };
 // Covers live on many servers; keep one spare address in case the first is down.
@@ -19,7 +19,11 @@ async function ask(path, q = {}) {
 }
 const tracks = async (path, q) => ((await ask(path, q)) || []).filter(usable).map(track);
 export const streamUrl = (id) => `${BASE}/tracks/${encodeURIComponent(id)}/stream?app_name=${APP}`;
-export const getTrack = async (id) => { if (/^[ai]-/.test(id)) { const s = (await telugu()).all.find((x) => x.id === id); if (!s) throw new Error("That song isn't in the list any more."); return s; } const t = await ask(`/tracks/${encodeURIComponent(id)}`); if (!usable(t)) throw new Error("That song isn't available any more."); return track(t); };
+// Apple's whole catalogue, kept to Telugu and Tamil
+const LANGS = ["Telugu", "Tamil"], found = new Map();
+const apple = async (path, q) => { const r = await fetch(`https://itunes.apple.com/${path}?${new URLSearchParams({ country: "in", ...q })}`, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status === 403 ? "Too many searches just now. Wait a minute and try again." : "More songs couldn't load. Try again in a moment."); return unique((await r.json()).results.flatMap((x) => LANGS.filter((l) => isSong(x, l)).map((l) => clip(x, l))).filter(playable)); };
+export async function searchAll(q) { const k = q.toLowerCase(); if (!found.has(k)) found.set(k, await apple("search", { term: q, media: "music", entity: "song", limit: 200 })); return found.get(k); }
+export const getTrack = async (id) => { if (/^[ai]-/.test(id)) { const s = (await telugu()).all.find((x) => x.id === id) || (id[0] === "a" && (await apple("lookup", { id: id.slice(2) }).catch(() => []))[0]); if (!s) throw new Error("That song isn't in the list any more."); return s; } const t = await ask(`/tracks/${encodeURIComponent(id)}`); if (!usable(t)) throw new Error("That song isn't available any more."); return track(t); };
 export const getArtist = async (id) => artist(await ask(`/users/${encodeURIComponent(id)}`));
 export const artistTracks = (id) => tracks(`/users/${encodeURIComponent(id)}/tracks`, { sort: "plays", limit: 60 });
 export const getList = async (id) => { const p = await ask(`/playlists/${encodeURIComponent(id)}`); return list(Array.isArray(p) ? p[0] : p); };
