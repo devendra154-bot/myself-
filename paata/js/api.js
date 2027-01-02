@@ -1,6 +1,6 @@
 // Music comes from Audius, an open network where artists publish full songs. No key or account is needed.
 import { load, save } from "./store.js";
-import { playable, clip, isSong, unique, plain, filmOf, songKey } from "./telugu.js";
+import { playable, clip, isSong, unique, plain, filmOf } from "./telugu.js";
 const BASE = "https://api.audius.co/v1", APP = "Paata";
 const pic = (a, n = "480x480") => { const u = a?.[n] || a?.["150x150"]; return typeof u === "string" && u.startsWith("https://") ? u : ""; };
 // Covers live on many servers; keep one spare address in case the first is down.
@@ -59,18 +59,14 @@ export function pickMix(pool, day, recent = []) {
   return pick.slice(0, 30);
 }
 // Telugu and Tamil songs, listed in telugu.json, which the website rebuilds every day.
-let te, yt = load("telugu", null)?.yt || {}; const blocked = new Set();
-// The YouTube video that has the full song, if one is known
-export const ytFor = (t) => { const v = t?.clip && yt[songKey(t)]; return /^[\w-]{11}$/.test(v || "") && !blocked.has(v) ? v : ""; };
-export const ytBad = (v) => blocked.add(v);
-export function telugu() {
+let te; export function telugu() {
   const day = dayKey(); if (te?.day === day && Date.now() - te.at < 36e5) return te.p;
   te = { day, at: Date.now(), p: (async () => {
     let d; try { const r = await fetch(`telugu.json?${day}`, { cache: "no-cache", signal: AbortSignal.timeout(15000) }); if (!r.ok) throw 0; d = await r.json(); save("telugu", d); } catch { d = load("telugu", null); }
-    yt = d?.yt || {}; const clips = (d?.songs || []).filter(playable), full = (d?.full || []).filter(playable), all = [...clips, ...full]; if (!all.length) { te = null; throw new Error("Songs couldn't load. Check your connection."); }
+    const clips = (d?.songs || []).filter(playable), full = (d?.full || []).filter(playable), all = [...clips, ...full]; if (!all.length) { te = null; throw new Error("Songs couldn't load. Check your connection."); }
     const past = load("temixes", []).filter((m) => m.day !== day).slice(0, 3), old = past.flatMap((m) => m.ids || []), langs = {};
     for (const lang of ["Telugu", "Tamil"]) { const l = clips.filter((t) => t.genre === lang), more = l.filter((t) => !t.rank); langs[lang] = { top: l.filter((t) => t.rank).sort((a, b) => a.rank - b.rank), more, mix: pickMix(more, day + lang, old) }; }
     save("temixes", [{ day, ids: Object.values(langs).flatMap((l) => l.mix.map((t) => t.id)) }, ...past]);
-    return { all, langs, full, films: unique(clips.filter(ytFor)), kinds: [...new Set(full.map((t) => t.kind))], at: d.at };
+    return { all, langs, full, kinds: [...new Set(full.map((t) => t.kind))], at: d.at };
   })() }; return te.p;
 }
