@@ -5,9 +5,13 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { playable, clip, isSong, unique } from "../js/telugu.js";
+import { youtube } from "./youtube.mjs";
 const APPLE = "https://itunes.apple.com", LANGS = { Telugu: 1265, Tamil: 1264 }, MAX = 800;
 const PEOPLE = { Telugu: ["S. Thaman telugu", "Devi Sri Prasad telugu", "Anirudh Ravichander telugu", "Sid Sriram telugu", "S.P. Balasubrahmanyam telugu", "Mani Sharma telugu"], Tamil: ["Anirudh Ravichander tamil", "A.R. Rahman tamil", "Yuvan Shankar Raja", "Harris Jayaraj", "G.V. Prakash Kumar", "Santhosh Narayanan"] };
 export const FULL = [
+  { item: "muthalsuvadu", by: "The PRIME8s", kind: "Tamil indie", genre: "Tamil full", licence: "CC BY 3.0", art: "muthalsuvadu_cover.jpg" },
+  { item: "uyirinvali", by: "The PRIME8s", kind: "Tamil indie", genre: "Tamil full", licence: "CC BY 3.0", art: "uyirinvali_1_front.jpg" },
+  { item: "solanbe", by: "The PRIME8s", kind: "Tamil indie", genre: "Tamil full", licence: "CC BY 3.0", art: "solanbe_1_front.jpg" },
   { item: "pnm-workers-songs", by: "Praja Natya Mandali", kind: "Folk", licence: "CC BY-NC-SA 4.0" },
   { item: "Telugu_songs_1932-1939", by: "1930s films", kind: "Classic film", licence: "Public domain", old: true },
   { item: "1939pasupatastram", by: "1930s films", kind: "Classic film", licence: "Public domain", old: true },
@@ -22,12 +26,12 @@ const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c
 const nice = (s) => { s = s.replace(/_/g, " ").replace(/\s+/g, " ").trim(); return /[a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s.toLowerCase().replace(/(^|\s)([a-z])/g, (m) => m.toUpperCase()); };
 const secs = (v) => (String(v || "").includes(":") ? String(v).split(":").reduce((a, x) => a * 60 + +x, 0) : Math.round(+v || 0));
 export function fullSongs(c, files) {
-  return files.filter((f) => /\.mp3$/i.test(f.name) && !/intro(duction)?\b|english|demo\b|title music|dialogue/i.test(f.name) && secs(f.length) >= (c.min || 60) && secs(f.length) <= 720).map((f) => {
+  return files.filter((f) => /\.mp3$/i.test(f.name) && !/intro(duction)?\b|english|demo\b|title music|dialogue|outro|f4v/i.test(f.name) && secs(f.length) >= (c.min || 60) && secs(f.length) <= 720).map((f) => {
     const base = f.name.split("/").pop().replace(/\.mp3$/i, ""); let title, artist = c.by, film = "", date = "";
     if (c.old) { const p = base.split("-").map((x) => x.trim()); date = p[0]; film = p[1] || ""; artist = /^x+$/i.test(p[2] || "x") ? c.by : p[2].replace(/,\s*/g, ", "); title = p[3] || p[2] || base; }
-    else { const t = f.title && !/^(\d+|new)$/i.test(f.title) ? f.title : base; title = (/\s/.test(t) ? t : t.replace(/([a-z])([A-Z])/g, "$1 $2")).replace(/^.*-\s*\d+[\s.-]+/, "").replace(/^\d+[\s.-]*/, ""); if (c.kind === "Folk" && f.artist) artist = `${f.artist}, ${c.by}`; }
-    return { id: `i-${hash(c.item + "/" + f.name)}`, title: nice(title || base), artist, film, art: "", src: `https://archive.org/download/${c.item}/${f.name.split("/").map(encodeURIComponent).join("/")}`, dur: secs(f.length), genre: "Telugu full", kind: c.kind, date, link: `https://archive.org/details/${c.item}`, licence: c.licence };
-  }).filter(playable);
+    else { const t = f.title && !/^(\d+|new)$/i.test(f.title) ? f.title : base; title = (/\s/.test(t) ? t : t.replace(/([a-z])([A-Z])/g, "$1 $2")).replace(/^.*-\s*\d+[\s.-]+/, "").replace(/^\d+[\s.-]*/, ""); if (/^(Folk|Tamil indie)$/.test(c.kind) && f.artist) artist = `${f.artist}, ${c.by}`; }
+    return { id: `i-${hash(c.item + "/" + f.name)}`, title: nice(title || base), artist, film, art: c.art ? `https://archive.org/download/${c.item}/${c.art}` : "", src: `https://archive.org/download/${c.item}/${f.name.split("/").map(encodeURIComponent).join("/")}`, dur: secs(f.length), genre: c.genre || "Telugu full", kind: c.kind, date, link: `https://archive.org/details/${c.item}`, licence: c.licence };
+  }).filter((s, i, l) => playable(s) && l.findIndex((x) => x.title === s.title) === i);
 }
 // Earlier songs stay after the new ones, so the list grows and a bad day cannot shrink it
 export const topUp = (now, before) => unique([...now, ...before.map(({ rank, ...s }) => s)]).slice(0, MAX);
@@ -52,6 +56,6 @@ async function main() {
     catch (e) { console.log(c.item, "kept from last time:", before.length, e.message); return before; }
   }))).flat();
   if (songs.length + full.length < 500) { console.log(`Only ${songs.length + full.length} songs, so the last list stays.`); process.exitCode = 1; return; }
-  await writeFile(out, JSON.stringify({ at, songs, full })); for (const l of Object.keys(LANGS)) console.log(l, songs.filter((s) => s.genre === l).length, "songs,", songs.filter((s) => s.genre === l && s.rank).length, "in the chart"); console.log(full.length, "full songs");
+  await writeFile(out, JSON.stringify({ at, songs, full, yt: await youtube() })); for (const l of Object.keys(LANGS)) console.log(l, songs.filter((s) => s.genre === l).length, "songs,", songs.filter((s) => s.genre === l && s.rank).length, "in the chart"); console.log(full.length, "full songs");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

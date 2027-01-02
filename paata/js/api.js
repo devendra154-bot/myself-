@@ -1,6 +1,6 @@
 // Music comes from Audius, an open network where artists publish full songs. No key or account is needed.
 import { load, save } from "./store.js";
-import { playable, clip, isSong, unique } from "./telugu.js";
+import { playable, clip, isSong, unique, plain, filmOf, songKey } from "./telugu.js";
 const BASE = "https://api.audius.co/v1", APP = "Paata";
 const pic = (a, n = "480x480") => { const u = a?.[n] || a?.["150x150"]; return typeof u === "string" && u.startsWith("https://") ? u : ""; };
 // Covers live on many servers; keep one spare address in case the first is down.
@@ -21,8 +21,26 @@ const tracks = async (path, q) => ((await ask(path, q)) || []).filter(usable).ma
 export const streamUrl = (id) => `${BASE}/tracks/${encodeURIComponent(id)}/stream?app_name=${APP}`;
 // Apple's whole catalogue, kept to Telugu and Tamil
 const LANGS = ["Telugu", "Tamil"], found = new Map();
-const apple = async (path, q) => { const r = await fetch(`https://itunes.apple.com/${path}?${new URLSearchParams({ country: "in", ...q })}`, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status === 403 ? "Too many searches just now. Wait a minute and try again." : "More songs couldn't load. Try again in a moment."); return unique((await r.json()).results.flatMap((x) => LANGS.filter((l) => isSong(x, l)).map((l) => clip(x, l))).filter(playable)); };
+const raw = async (path, q) => { const r = await fetch(`https://itunes.apple.com/${path}?${new URLSearchParams({ country: "in", ...q })}`, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status === 403 ? "Too many searches just now. Wait a minute and try again." : "More songs couldn't load. Try again in a moment."); return (await r.json()).results; };
+const apple = async (path, q) => unique((await raw(path, q)).flatMap((x) => LANGS.filter((l) => isSong(x, l)).map((l) => clip(x, l))).filter(playable));
 export async function searchAll(q) { const k = q.toLowerCase(); if (!found.has(k)) found.set(k, await apple("search", { term: q, media: "music", entity: "song", limit: 200 })); return found.get(k); }
+// Films whose name matches, each with all of its songs, Telugu before Tamil
+const films = new Map();
+export async function searchFilms(q) {
+  const key = plain(q), words = key.split(" ").filter((w) => w && !/^(songs?|movie|film|cinema|telugu|tamil)$/.test(w)); if (!words.length) return []; if (films.has(key)) return films.get(key);
+  const groups = new Map();
+  for (const a of await raw("search", { term: words.join(" "), media: "music", entity: "album", limit: 100 })) {
+    const film = filmOf(a.collectionName || ""), name = plain(film); if (!LANGS.includes(a.primaryGenreName) || !words.every((w) => name.includes(w))) continue;
+    const id = a.primaryGenreName + name, g = groups.get(id) || { film, name, lang: a.primaryGenreName, albums: [] }; g.albums.push(a); groups.set(id, g);
+  }
+  // Songs come before background music
+  const score = (a) => /background|score|\bbgm\b|\bost\b|karaoke|dialogue/i.test(a.collectionName), big = (g) => Math.max(...g.albums.map((a) => (score(a) ? 0 : a.trackCount))), exact = (g) => g.name === words.join(" ");
+  const pick = [...groups.values()].sort((a, b) => exact(b) - exact(a) || (big(a) === 0) - (big(b) === 0) || LANGS.indexOf(a.lang) - LANGS.indexOf(b.lang) || big(b) - big(a)).slice(0, 10);
+  pick.forEach((g) => (g.albums = g.albums.sort((a, b) => score(a) - score(b) || b.trackCount - a.trackCount).slice(0, 12)));
+  const ids = pick.flatMap((g) => g.albums.map((a) => a.collectionId)), got = []; for (let i = 0; i < ids.length && i < 80; i += 40) got.push(...(await raw("lookup", { id: ids.slice(i, i + 40).join(","), entity: "song", limit: 200 })));
+  const out = pick.map((g) => { const seen = new Set(); return { film: g.film, lang: g.lang, songs: g.albums.flatMap((a) => got.filter((x) => x.wrapperType === "track" && x.collectionId === a.collectionId && x.previewUrl && new Date(x.releaseDate) <= Date.now()).sort((x, y) => x.discNumber - y.discNumber || x.trackNumber - y.trackNumber)).map((x) => ({ ...clip(x, g.lang), film: g.film })).filter((s) => playable(s) && !seen.has(plain(s.title)) && seen.add(plain(s.title))) }; }).filter((g) => g.songs.length);
+  films.set(key, out); return out;
+}
 export const getTrack = async (id) => { if (/^[ai]-/.test(id)) { const s = (await telugu()).all.find((x) => x.id === id) || (id[0] === "a" && (await apple("lookup", { id: id.slice(2) }).catch(() => []))[0]); if (!s) throw new Error("That song isn't in the list any more."); return s; } const t = await ask(`/tracks/${encodeURIComponent(id)}`); if (!usable(t)) throw new Error("That song isn't available any more."); return track(t); };
 export const getArtist = async (id) => artist(await ask(`/users/${encodeURIComponent(id)}`));
 export const artistTracks = (id) => tracks(`/users/${encodeURIComponent(id)}/tracks`, { sort: "plays", limit: 60 });
@@ -39,14 +57,18 @@ export function pickMix(pool, day, recent = []) {
   return pick.slice(0, 30);
 }
 // Telugu and Tamil songs, listed in telugu.json, which the website rebuilds every day.
-let te; export function telugu() {
+let te, yt = load("telugu", null)?.yt || {}; const blocked = new Set();
+// The YouTube video that has the full song, if one is known
+export const ytFor = (t) => { const v = t?.clip && yt[songKey(t)]; return /^[\w-]{11}$/.test(v || "") && !blocked.has(v) ? v : ""; };
+export const ytBad = (v) => blocked.add(v);
+export function telugu() {
   const day = dayKey(); if (te?.day === day && Date.now() - te.at < 36e5) return te.p;
   te = { day, at: Date.now(), p: (async () => {
     let d; try { const r = await fetch(`telugu.json?${day}`, { cache: "no-cache", signal: AbortSignal.timeout(15000) }); if (!r.ok) throw 0; d = await r.json(); save("telugu", d); } catch { d = load("telugu", null); }
-    const clips = (d?.songs || []).filter(playable), full = (d?.full || []).filter(playable), all = [...clips, ...full]; if (!all.length) { te = null; throw new Error("Songs couldn't load. Check your connection."); }
+    yt = d?.yt || {}; const clips = (d?.songs || []).filter(playable), full = (d?.full || []).filter(playable), all = [...clips, ...full]; if (!all.length) { te = null; throw new Error("Songs couldn't load. Check your connection."); }
     const past = load("temixes", []).filter((m) => m.day !== day).slice(0, 3), old = past.flatMap((m) => m.ids || []), langs = {};
     for (const lang of ["Telugu", "Tamil"]) { const l = clips.filter((t) => t.genre === lang), more = l.filter((t) => !t.rank); langs[lang] = { top: l.filter((t) => t.rank).sort((a, b) => a.rank - b.rank), more, mix: pickMix(more, day + lang, old) }; }
     save("temixes", [{ day, ids: Object.values(langs).flatMap((l) => l.mix.map((t) => t.id)) }, ...past]);
-    return { all, langs, full, kinds: [...new Set(full.map((t) => t.kind))], at: d.at };
+    return { all, langs, full, films: unique(clips.filter(ytFor)), kinds: [...new Set(full.map((t) => t.kind))], at: d.at };
   })() }; return te.p;
 }

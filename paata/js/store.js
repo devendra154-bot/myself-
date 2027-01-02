@@ -1,4 +1,4 @@
-import { gone } from "./telugu.js";
+import { gone, plain } from "./telugu.js";
 // Everything the listener saves stays in this browser.
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem("paata:" + k)) ?? d; } catch { return d; } };
 export const save = (k, v) => { try { localStorage.setItem("paata:" + k, JSON.stringify(v)); return true; } catch { return false; } };
@@ -30,3 +30,12 @@ export function restore(text) {
 let dbp; const db = () => (dbp ||= new Promise((ok, no) => { const r = indexedDB.open("paata", 1); r.onupgradeneeded = () => r.result.createObjectStore("files", { keyPath: "id" }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }));
 const tx = async (mode, f) => { const d = await db(); return new Promise((ok, no) => { const t = d.transaction("files", mode), r = f(t.objectStore("files")); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); };
 export const files = { all: () => tx("readonly", (s) => s.getAll()), get: (id) => tx("readonly", (s) => s.get(id)), put: (f) => tx("readwrite", (s) => s.put(f)), drop: (id) => tx("readwrite", (s) => s.delete(id)) };
+
+// The person's own full copies of songs that are otherwise clips
+let own = []; export let ownReady; export const loadOwn = () => (ownReady = files.all().then((l) => { own = l.map(({ blob, pic, ...t }) => t); return l; }).catch(() => []));
+const names = (s) => plain(String(s || "").replace(/[,&]/g, " ")).split(" ").filter((w) => w.length > 2);
+export function fullFor(t) {
+  if (!t?.clip) return; const linked = own.find((o) => o.song === t.id); if (linked) return linked;
+  const title = plain(t.title); return own.find((o) => { if (o.song || plain(o.title.replace(/^\d+[\s.\-_]+/, "")) !== title) return false; const about = [...names(o.film), ...(o.artist === "On this device" ? [] : names(o.artist))], its = new Set([...names(t.film), ...names(t.artist)]); return !about.length || about.some((w) => its.has(w)); });
+}
+loadOwn();

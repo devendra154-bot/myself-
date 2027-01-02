@@ -10,12 +10,13 @@ It also works on GitHub Pages and can be added to a phone's home screen.
 
 ## Where the music comes from
 
-Everything is audio inside the app. It has no video, no YouTube and no English songs.
+It has no English or devotional songs. Songs marked **Full** play from start to end in YouTube's own player, which stays on screen and may show ads; phones usually pause it when another app opens. They are the labels' audio uploads ("Topic"), with a still cover and no video. They are listed by hand in `tools/youtube.mjs`, and each daily update drops any that stopped playing. Every other new song is a 30-second clip.
 
-- **Trending Telugu and Tamil songs** come from Apple's daily charts for India, with their own covers. Apple shares only 30-second clips freely, so that is what plays. **Play full song** opens a search for that song in Spotify, where it plays in full and keeps playing behind other apps.
-- **Search** covers this list, your own files, and every Telugu and Tamil song in Apple's catalogue (the words you type are sent to Apple).
+- **Trending Telugu and Tamil songs** come from Apple's daily charts for India, with their own covers. Apple shares only 30-second clips freely, so that is what plays.
+- **Search** by film name shows each matching film with all of its songs. It covers this list, your own files, and every Telugu and Tamil song in Apple's catalogue (the words you type are sent to Apple).
 - **Old film and folk songs** in Telugu play from start to end from the [Internet Archive](https://archive.org): 1930s films, and folk songs shared under an open licence for non-commercial use.
-- **Songs on this device** are files you own. They stay in the browser and need no internet.
+- **Full Tamil indie songs** are by The PRIME8s, shared under CC BY 3.0 on the Internet Archive.
+- **Songs on this device** are files you own. When one matches a clip (same title, and the same film or singer), that song plays in full inside Paata. They stay in the browser and need no internet.
 
 Songs that have no cover show a real painting or old photograph that suits the kind of song, from the Cleveland Museum of Art's free collection (see `pics/CREDITS.md`). Your own music files show the cover stored inside them. 
 
