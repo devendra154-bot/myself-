@@ -13,7 +13,7 @@ export const KNOWN = [
   ["Telugu", "Boom Boom", "Dude", "_0YWdTIu3Ds"], ["Telugu", "Arerey Manasa", "Falaknuma Das", "pb1NL71uFBs"], ["Telugu", "Okkasari Cheppaleva", "Nuvvu Naaku Nachchav", "oWwMnVbrXr0"], ["Telugu", "Aaya Sher", "The Paradise", "lbEtG0ZjyJA"],
   ["Tamil", "Kutti Story", "Master", "NtyrdMgSRKY"], ["Tamil", "Thaensudare", "Lover", "cMg5-ixKzsI"], ["Tamil", "Pavazha Malli", "Think Indie", "tOaizzQG8Cw"], ["Tamil", "Oorum Blood", "Dude", "KmQiD0g6lZE"],
   ["Tamil", "Alaakaa Loova", "OM", "sVgnd4w315g"], ["Tamil", "Alaakaa Loova", "O.M", "sVgnd4w315g"], ["Tamil", "Aanandha Yaazhai", "Thangameenkal", "ff9Q9Nsu-Tc"],
-  // Prabhas films and more chart songs. The length of each matches the same song at Apple
+  // Prabhas films and more chart songs. Lengths match Apple's, except three Baahubali 2 songs that are 3 to 10 seconds shorter
   ["Telugu", "Vinaraa", "Salaar", "B8KBRMdmY8k"], ["Telugu", "Sooreede", "Salaar", "ORztTS91aHo"],
   ["Telugu", "Bhairava Anthem", "Kalki", "niUxZK12enc"], ["Telugu", "Theme Of Kalki", "Kalki", "Ru7wpojsZUc"], ["Telugu", "Ta Takkara", "Kalki", "_bM3sOv2_Bk"],
   ["Telugu", "Sahana Sahana", "Rajasaab", "PG44uSD4w6E"],
