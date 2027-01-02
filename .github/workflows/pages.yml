@@ -3,6 +3,9 @@ name: Deploy website to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule: # new Telugu songs every day, at 00:13 and 12:13 in India
+    - cron: "43 18 * * *"
+    - cron: "43 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -22,6 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Refresh the Telugu song list
+        continue-on-error: true # if YouTube does not answer, the site keeps its last list
+        run: node paata/tools/update-telugu.mjs "https://devendra154-bot.github.io/myself-/paata/telugu.json"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
