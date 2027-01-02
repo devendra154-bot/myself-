@@ -16,6 +16,8 @@ Everything is audio inside the app. It has no video and does not use YouTube.
 - **Other songs** are full songs from [Audius](https://audius.co), where artists upload their own music.
 - **Songs on this device** are files you own. They stay in the browser and need no internet.
 
+Songs that have no cover get one drawn by `js/covers.js`, to suit the kind of song. It also shows on the phone's lock screen.
+
 New film songs are not here, because full versions need a licence from the music labels. Add files you own under "Songs on this device" to play those.
 
 ## Daily update

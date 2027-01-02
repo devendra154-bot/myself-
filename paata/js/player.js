@@ -1,4 +1,5 @@
 import { streamUrl, trending, telugu } from "./api.js";
+import { coverPng } from "./covers.js";
 import { gone } from "./telugu.js";
 import { files, load, save, played } from "./store.js";
 const audio = new Audio(); audio.preload = "auto";
@@ -12,8 +13,13 @@ async function open(play = true, from = 0) {
   if (blob) { URL.revokeObjectURL(blob); blob = ""; }
   let src; if (t.file) { const f = await files.get(t.id).catch(() => null); if (my !== ticket) return; if (!f) return broken("That file is no longer on this device."); src = blob = URL.createObjectURL(f.blob); } else if (t.src) src = t.src; else src = streamUrl(t.id);
   audio.src = src; if (from) audio.currentTime = from;
-  if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist, album: "Paata", artwork: t.art ? [{ src: t.art, sizes: "480x480" }] : [] });
+  lockScreen(t);
   if (play) audio.play().catch((e) => { if (e.name === "NotAllowedError") { P.waiting = false; say("deck"); } });
+}
+// Title and picture on the phone's lock screen
+async function lockScreen(t) {
+  if (!("mediaSession" in navigator)) return; const set = (src) => now()?.id === t.id && (navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.film ? `${t.film}, ${t.artist}` : t.artist, album: "Paata", artwork: src ? [{ src, sizes: "512x512" }] : [] }));
+  set(t.art); if (!t.art) try { set(await coverPng(t)); } catch {}
 }
 function broken(msg) { P.waiting = false; if (++fails > 2 || P.queue.length < 2) { fails = 0; say("say", msg || "These songs won't play right now. Check your connection."); return say("deck"); } say("say", msg || `"${now().title}" wouldn't play, so it was skipped.`); next(); }
 const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
