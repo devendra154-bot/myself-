@@ -1,24 +1,17 @@
-// Builds paata/telugu.json: full Telugu songs, audio only, no key needed.
-// They come from Internet Archive collections that are old or that their makers shared under an open licence.
+// Builds paata/telugu.json, no key needed:
+//   trending Telugu and Tamil songs from Apple's daily charts (30-second clips, which is all Apple shares freely), and
+//   full old film songs and folk songs from Internet Archive collections that are old or openly licensed.
 //   node paata/tools/update-telugu.mjs [address of the previous telugu.json]
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { playable } from "../js/telugu.js";
+import { playable, clip, isSong, unique } from "../js/telugu.js";
+const APPLE = "https://itunes.apple.com", LANGS = { Telugu: 1265, Tamil: 1264 }, MAX = 800;
+const PEOPLE = { Telugu: ["S. Thaman telugu", "Devi Sri Prasad telugu", "Anirudh Ravichander telugu", "Sid Sriram telugu", "S.P. Balasubrahmanyam telugu", "Mani Sharma telugu"], Tamil: ["Anirudh Ravichander tamil", "A.R. Rahman tamil", "Yuvan Shankar Raja", "Harris Jayaraj", "G.V. Prakash Kumar", "Santhosh Narayanan"] };
 export const FULL = [
-  { item: "uesiap", by: "UESI-AP", kind: "Christian", licence: "CC BY-NC-ND 3.0" },
-  { item: "jamendo-186004", by: "Lakshmi Valli Devi Bijibilla", kind: "Devotional", licence: "CC BY-NC-ND 3.0" },
   { item: "pnm-workers-songs", by: "Praja Natya Mandali", kind: "Folk", licence: "CC BY-NC-SA 4.0" },
-  { item: "bhagavansreekrishna", by: "Lord Krishna songs", kind: "Devotional", licence: "CC0" },
   { item: "Telugu_songs_1932-1939", by: "1930s films", kind: "Classic film", licence: "Public domain", old: true },
   { item: "1939pasupatastram", by: "1930s films", kind: "Classic film", licence: "Public domain", old: true },
   { item: "PrajanatyaMandali-subplan", by: "Praja Natya Mandali", kind: "Folk", licence: "CC BY-NC-SA 4.0" },
-  { item: "vemanayogi", by: "Vemana poems", kind: "Devotional", licence: "CC0" },
-  { item: "annamayya-adhyatma-sankeertanalu-vol.15-madakasira-krishnaprabhavathi-avadhani", by: "Madakasira Krishnaprabhavathi", kind: "Annamayya", licence: "CC0", min: 120 },
-  { item: "annamayya-adhyatma-sankeertanalu-vol.2315-vidwan-sukhavasi-mallikarjunarao", by: "Sukhavasi Mallikarjunarao", kind: "Annamayya", licence: "CC0", min: 120 },
-  { item: "annamayya-adhyatma-sankeertanalu-vol.12315-dr.-veluvolu-nagarajyalakshmi", by: "Dr. Veluvolu Nagarajyalakshmi", kind: "Annamayya", licence: "CC0", min: 120 },
-  { item: "annamayya-adhyatma-sankeertanalu-vol.15-puvvada-tikkana-somayaji", by: "Puvvada Tikkana Somayaji", kind: "Annamayya", licence: "CC0", min: 120 },
-  { item: "annamayya-adhyatma-sankeertanalu-vol.15-noori-kodanda-ram", by: "Noori Kodanda Ram", kind: "Annamayya", licence: "CC0", min: 120 },
-  { item: "annamayya-adhyatma-sankeertanalu-vol.15-pro.-p.-haripadmarani", by: "Prof. P. Haripadmarani", kind: "Annamayya", licence: "CC0", min: 120 },
 ];
 const get = async (u, tries = 2) => {
   const r = await fetch(u, { signal: AbortSignal.timeout(25000) }).catch((e) => ({ status: e.name })); if (r.ok) return r.json();
@@ -36,15 +29,29 @@ export function fullSongs(c, files) {
     return { id: `i-${hash(c.item + "/" + f.name)}`, title: nice(title || base), artist, film, art: "", src: `https://archive.org/download/${c.item}/${f.name.split("/").map(encodeURIComponent).join("/")}`, dur: secs(f.length), genre: "Telugu full", kind: c.kind, date, link: `https://archive.org/details/${c.item}`, licence: c.licence };
   }).filter(playable);
 }
+// Earlier songs stay after the new ones, so the list grows and a bad day cannot shrink it
+export const topUp = (now, before) => unique([...now, ...before.map(({ rank, ...s }) => s)]).slice(0, MAX);
+async function apple(lang) {
+  const ids = async (k) => (await get(`${APPLE}/in/rss/${k}/limit=100/genre=${LANGS[lang]}/json`)).feed.entry.map((e) => e.id.attributes["im:id"]);
+  const look = async (l, n, more = "") => { const out = []; for (let i = 0; i < l.length; i += n) try { out.push(...(await get(`${APPLE}/lookup?id=${l.slice(i, i + n).join(",")}&country=in${more}`)).results); } catch (e) { console.log("lookup skipped:", e.message); } return out; };
+  const chart = await ids("topsongs"), rank = new Map(chart.map((id, i) => [id, i])), top = unique((await look(chart, 50)).filter((x) => x.previewUrl).sort((a, b) => rank.get(String(a.trackId)) - rank.get(String(b.trackId))).map((x) => clip(x, lang)).filter(playable)).map((s, i) => ({ ...s, rank: i + 1 }));
+  if (top.length < 20) throw new Error("the chart came back too short");
+  const more = (await look(await ids("topalbums").catch(() => []), 20, "&entity=song&limit=200")).filter((x) => isSong(x, lang));
+  const turn = Math.floor(Date.now() / 432e5); // two names each run, so Apple is not asked too much
+  for (const n of [0, 1]) try { const term = PEOPLE[lang][(turn * 2 + n) % PEOPLE[lang].length]; more.push(...(await get(`${APPLE}/search?${new URLSearchParams({ term, country: "in", media: "music", entity: "song", limit: 200 })}`, 1)).results.filter((x) => isSong(x, lang))); } catch (e) { console.log("search skipped:", e.message); }
+  return [...top, ...more.map((x) => clip(x, lang)).filter(playable)];
+}
 async function main() {
-  const out = new URL("../telugu.json", import.meta.url), prev = process.argv[2]; let old = [];
-  for (const f of [async () => prev && get(prev), async () => JSON.parse(await readFile(out, "utf8"))]) try { const l = ((await f())?.full || []).filter(playable); if (l.length > old.length) old = l; } catch {}
+  const out = new URL("../telugu.json", import.meta.url), prev = process.argv[2], old = { songs: [], full: [] };
+  for (const f of [async () => prev && get(prev), async () => JSON.parse(await readFile(out, "utf8"))]) try { const d = await f(); for (const k of ["songs", "full"]) { const l = (d?.[k] || []).filter(playable); if (l.length > old[k].length) { old[k] = l; if (k === "songs") old.at = d.at; } } } catch {}
+  const songs = []; let at = new Date().toISOString();
+  for (const lang of Object.keys(LANGS)) { const before = old.songs.filter((s) => s.genre === lang); try { songs.push(...topUp(await apple(lang), before)); } catch (e) { console.log(`${lang} chart not refreshed:`, e.message); songs.push(...before); at = old.at || at; process.exitCode = 1; } }
   const full = (await Promise.all(FULL.map(async (c) => {
-    const before = old.filter((s) => s.link.endsWith("/" + c.item));
+    const before = old.full.filter((s) => s.link.endsWith("/" + c.item));
     try { const l = fullSongs(c, (await get(`https://archive.org/metadata/${c.item}`)).files || []); if (!l.length) throw new Error("came back empty"); console.log(c.item, l.length); return l; }
     catch (e) { console.log(c.item, "kept from last time:", before.length, e.message); return before; }
   }))).flat();
-  if (full.length < 500) { console.log(`Only ${full.length} songs, so the last list stays.`); process.exitCode = 1; if (old.length > full.length) await writeFile(out, JSON.stringify({ at: new Date().toISOString(), full: old })); return; }
-  await writeFile(out, JSON.stringify({ at: new Date().toISOString(), full })); console.log(`${full.length} full songs`);
+  if (songs.length + full.length < 500) { console.log(`Only ${songs.length + full.length} songs, so the last list stays.`); process.exitCode = 1; return; }
+  await writeFile(out, JSON.stringify({ at, songs, full })); for (const l of Object.keys(LANGS)) console.log(l, songs.filter((s) => s.genre === l).length, "songs,", songs.filter((s) => s.genre === l && s.rank).length, "in the chart"); console.log(full.length, "full songs");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

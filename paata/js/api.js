@@ -19,11 +19,6 @@ async function ask(path, q = {}) {
 }
 const tracks = async (path, q) => ((await ask(path, q)) || []).filter(usable).map(track);
 export const streamUrl = (id) => `${BASE}/tracks/${encodeURIComponent(id)}/stream?app_name=${APP}`;
-export const trending = (q = {}) => tracks("/tracks/trending", { time: "week", limit: 100, ...q });
-export const findTracks = (query) => tracks("/tracks/search", { query, limit: 40 });
-export const findArtists = async (query) => ((await ask("/users/search", { query, limit: 12 })) || []).filter((u) => u.track_count > 0).map(artist);
-export const findLists = async (query) => ((await ask("/playlists/search", { query, limit: 12 })) || []).filter((p) => !p.is_private).map(list);
-export const topLists = async () => ((await ask("/playlists/trending", { time: "week", limit: 12 })) || []).map(list);
 export const getTrack = async (id) => { if (/^[ai]-/.test(id)) { const s = (await telugu()).all.find((x) => x.id === id); if (!s) throw new Error("That song isn't in the list any more."); return s; } const t = await ask(`/tracks/${encodeURIComponent(id)}`); if (!usable(t)) throw new Error("That song isn't available any more."); return track(t); };
 export const getArtist = async (id) => artist(await ask(`/users/${encodeURIComponent(id)}`));
 export const artistTracks = (id) => tracks(`/users/${encodeURIComponent(id)}/tracks`, { sort: "plays", limit: 60 });
@@ -39,31 +34,15 @@ export function pickMix(pool, day, recent = []) {
   const who = (t) => t.artistId || t.id, pick = [...all.filter((t) => !old.has(t.id)), ...all.filter((t) => old.has(t.id))].filter((t) => !one.has(who(t)) && one.add(who(t)));
   return pick.slice(0, 30);
 }
-// 30 songs with an even share of each kind, so one big collection does not fill the day
-export function pickEach(pool, day, recent) {
-  const by = [...new Set(pool.map((t) => t.kind))].map((k) => pickMix(pool.filter((t) => t.kind === k), day, recent)), out = [];
-  for (let i = 0; i < 30; i++) for (const l of by) if (l[i]) out.push(l[i]);
-  return out.slice(0, 30);
-}
-// Telugu songs, listed in telugu.json, which the website rebuilds every day.
+// Telugu and Tamil songs, listed in telugu.json, which the website rebuilds every day.
 let te; export function telugu() {
   const day = dayKey(); if (te?.day === day && Date.now() - te.at < 36e5) return te.p;
   te = { day, at: Date.now(), p: (async () => {
     let d; try { const r = await fetch(`telugu.json?${day}`, { cache: "no-cache", signal: AbortSignal.timeout(15000) }); if (!r.ok) throw 0; d = await r.json(); save("telugu", d); } catch { d = load("telugu", null); }
-    const all = (d?.full || []).filter(playable); if (!all.length) { te = null; throw new Error("Telugu songs couldn't load. Check your connection."); }
-    const past = load("temixes", []).filter((m) => m.day !== day).slice(0, 3), mix = pickEach(all, day, past.flatMap((m) => m.ids || []));
-    save("temixes", [{ day, ids: mix.map((t) => t.id) }, ...past]);
-    return { all, mix, kinds: [...new Set(all.map((t) => t.kind))], at: d.at };
+    const clips = (d?.songs || []).filter(playable), full = (d?.full || []).filter(playable), all = [...clips, ...full]; if (!all.length) { te = null; throw new Error("Songs couldn't load. Check your connection."); }
+    const past = load("temixes", []).filter((m) => m.day !== day).slice(0, 3), old = past.flatMap((m) => m.ids || []), langs = {};
+    for (const lang of ["Telugu", "Tamil"]) { const l = clips.filter((t) => t.genre === lang), more = l.filter((t) => !t.rank); langs[lang] = { top: l.filter((t) => t.rank).sort((a, b) => a.rank - b.rank), more, mix: pickMix(more, day + lang, old) }; }
+    save("temixes", [{ day, ids: Object.values(langs).flatMap((l) => l.mix.map((t) => t.id)) }, ...past]);
+    return { all, langs, full, kinds: [...new Set(full.map((t) => t.kind))], at: d.at };
   })() }; return te.p;
-}
-export async function today() {
-  const day = dayKey(), c = load("today", null); if (c?.day === day && Date.now() - c.at < 36e5) return c;
-  try {
-    const got = await Promise.allSettled([trending(), trending({ time: "month" }), tracks("/tracks/trending/underground", { limit: 60 })]), ok = got.flatMap((g) => (g.status === "fulfilled" ? [g.value] : []));
-    if (!ok.length || got[0].status === "rejected") throw got[0].reason;
-    const song = (t) => t.dur >= 60 && t.dur <= 480; // charts also hold hour-long DJ sets and talks
-    const pool = ok.flat().filter(song), past = (load("mixes", []) || []).filter((m) => m.day !== day).slice(0, 3);
-    const mix = c?.day === day ? c.mix : pickMix(pool, day, past.flatMap((m) => m.ids)), fresh = pool.filter((t, i) => t.date && Date.now() - new Date(t.date) < 21 * 864e5 && pool.findIndex((x) => x.id === t.id) === i).sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 24);
-    const out = { day, at: Date.now(), mix, chart: got[0].value.filter(song).slice(0, 50), fresh }; save("today", out); save("mixes", [{ day, ids: mix.map((t) => t.id) }, ...past]); return out;
-  } catch (e) { if (c) return { ...c, stale: true }; throw e; }
 }
