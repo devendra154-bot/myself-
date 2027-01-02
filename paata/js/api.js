@@ -23,7 +23,7 @@ export const findTracks = (query) => tracks("/tracks/search", { query, limit: 40
 export const findArtists = async (query) => ((await ask("/users/search", { query, limit: 12 })) || []).filter((u) => u.track_count > 0).map(artist);
 export const findLists = async (query) => ((await ask("/playlists/search", { query, limit: 12 })) || []).filter((p) => !p.is_private).map(list);
 export const topLists = async () => ((await ask("/playlists/trending", { time: "week", limit: 12 })) || []).map(list);
-export const getTrack = async (id) => { const t = await ask(`/tracks/${encodeURIComponent(id)}`); if (!usable(t)) throw new Error("That song isn't available any more."); return track(t); };
+export const getTrack = async (id) => { if (id.startsWith("y-")) { const s = (await telugu()).all.find((x) => x.id === id); if (!s) throw new Error("That song isn't in the list any more."); return s; } const t = await ask(`/tracks/${encodeURIComponent(id)}`); if (!usable(t)) throw new Error("That song isn't available any more."); return track(t); };
 export const getArtist = async (id) => artist(await ask(`/users/${encodeURIComponent(id)}`));
 export const artistTracks = (id) => tracks(`/users/${encodeURIComponent(id)}/tracks`, { sort: "plays", limit: 60 });
 export const getList = async (id) => { const p = await ask(`/playlists/${encodeURIComponent(id)}`); return list(Array.isArray(p) ? p[0] : p); };
@@ -35,8 +35,18 @@ function seeded(text) { let h = 2166136261; for (const c of text) h = Math.imul(
 // Thirty songs picked for one date: no repeats from the last three days, one song per artist.
 export function pickMix(pool, day, recent = []) {
   const r = seeded(day), old = new Set(recent), one = new Set(), seen = new Set(), all = pool.filter((t) => !seen.has(t.id) && seen.add(t.id)).map((t) => [r(), t]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-  const pick = [...all.filter((t) => !old.has(t.id)), ...all.filter((t) => old.has(t.id))].filter((t) => !one.has(t.artistId) && one.add(t.artistId));
+  const who = (t) => t.artistId || t.id, pick = [...all.filter((t) => !old.has(t.id)), ...all.filter((t) => old.has(t.id))].filter((t) => !one.has(who(t)) && one.add(who(t)));
   return pick.slice(0, 30);
+}
+// Telugu songs: the labels' own YouTube uploads, listed in telugu.json, which the website rebuilds every day.
+let te; export function telugu() {
+  const day = dayKey(); if (te?.day === day && Date.now() - te.at < 36e5) return te.p;
+  te = { day, at: Date.now(), p: (async () => {
+    let d = load("telugu", null), old = true; try { const r = await fetch(`telugu.json?${day}`, { cache: "no-cache", signal: AbortSignal.timeout(15000) }); if (!r.ok) throw 0; d = await r.json(); old = false; save("telugu", d); } catch {}
+    if (!d?.songs?.length) { te = null; throw new Error("Telugu songs couldn't load. Check your connection."); }
+    const ok = d.songs.filter((s) => /^[\w-]{11}$/.test(s.yt) && s.id === "y-" + s.yt).map(({ seen, ...s }) => s), past = load("temixes", []).filter((m) => m.day !== day).slice(0, 2), new_ = [...ok].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 30), top = [...ok].sort((a, b) => b.heat - a.heat).slice(0, 50);
+    const mix = pickMix(ok, day, past.flatMap((m) => m.ids)); save("temixes", [{ day, ids: mix.map((t) => t.id) }, ...past]); return { all: ok, mix, top, fresh: new_, at: d.at, old };
+  })() }; return te.p;
 }
 export async function today() {
   const day = dayKey(), c = load("today", null); if (c?.day === day && Date.now() - c.at < 36e5) return c;

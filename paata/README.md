@@ -1,6 +1,6 @@
 # Paata
 
-A music player for the browser: full songs, no ads, no account, no key. It has its own name, design and code, and works like the streaming apps people already know.
+A music player for the browser with Telugu songs first: a new Telugu set, trending songs and new releases every day. No account or key. It has its own name, design and code, and works like the streaming apps people already know.
 
 ## Run it
 
@@ -10,11 +10,19 @@ It also works on GitHub Pages and can be added to a phone's home screen.
 
 ## Where the music comes from
 
-Songs stream from [Audius](https://audius.co), an open network where artists upload their own music. Film songs and major-label hits are mostly not there. For those, use "Songs on this device" to add files you own. They stay in the browser and need no internet to play.
+- **Telugu songs** play from the official YouTube channels of the music labels (Aditya, Lahari, T-Series, Saregama, Mango, Junglee, Think and Tips), in YouTube's own player. YouTube may show its ads in them, and that must not be blocked or hidden. The video has to stay on screen, so it is not for playing with the phone locked.
+- **Other songs** stream from [Audius](https://audius.co), an open network where artists upload music. No ads.
+- **Songs on this device** are files you own. They stay in the browser and need no internet.
+
+Telugu songs need the app to be opened from a web address (the website or localhost). YouTube refuses to play inside a file opened from disk.
 
 ## Daily update
 
-Each date gets its own mix of 30 songs, one per artist, with nothing repeated from your last three mixes while there are enough songs. Charts and new releases refresh hourly. No server or schedule is needed: the page checks when it opens, and every minute while it stays open.
+`tools/update-telugu.mjs` reads the labels' public YouTube feeds and writes `telugu.json`. The website's GitHub workflow runs it at about 00:13 and 12:13 India time and on every push to `main`. It keeps earlier songs, so the list grows. "Trending" means views gained per day since the last update.
+
+Each date gets its own mix of 30 Telugu songs and 30 from Audius, avoiding songs from recent mixes while there are enough. If a feed fails, the last list stays. GitHub pauses scheduled workflows after 60 days without a commit; turn it on again from the Actions tab.
+
+To refresh by hand: `node paata/tools/update-telugu.mjs`. To change the labels, edit `LABELS` in that file. Tests: `node --test paata/test/telugu.test.mjs`.
 
 ## Functions
 
