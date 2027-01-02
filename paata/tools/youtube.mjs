@@ -34,6 +34,53 @@ export const KNOWN = [
   ["Telugu", "Gaali Vaaluga", "Agnyaathavaasi", "d9ul2C4f3CU"], ["Telugu", "Baitikochi Chuste", "Agnyaathavaasi", "1tHsJBQ4fHo"], ["Telugu", "Dhaga Dhagamaney", "Agnyaathavaasi", "UULfxt4G-Zw"], ["Telugu", "AB Yevaro Nee Baby", "Agnyaathavaasi", "n3aPGt7G2E8"],
   ["Telugu", "La La Bheemla", "Bheemla", "34jxFvWEtt0"], ["Telugu", "Bheemla Nayak Title Song", "Bheemla", "vwDZelprT_E"], ["Telugu", "Adavi Gusagusalu", "Bheemla", "94fLrLx2Y2o"], ["Telugu", "Adavi Thalli Maata", "Bheemla", "L064upLlkSs"],
   ["Telugu", "Firestorm", "They", "Nh8ugPyL1FE"], ["Telugu", "Hungry Cheetah", "They", "t6Yvo3Mg3Qo"], ["Telugu", "Trance of Omi", "They", "7O-q7dPrtCo"], ["Telugu", "Guns and Roses", "They", "lN4w71AiO_o"], ["Telugu", "Washi Yo Washi", "They", "aZJ4TNRE8Kw"],
+  ["Telugu", "College Blues", "Thammudu", "lcozM9A6Y14"],
+  ["Telugu", "Padavi Datani", "Thammudu", "HIY-4cFzPh8"],
+  ["Telugu", "Suswagatham", "", "_vKCrgXCWtk"],
+  ["Telugu", "Hey Papa", "Gokulamlo", "Y9Wnfy2sNNw"],
+  ["Telugu", "Prema O Prema", "Gokulamlo", "eNOCPzzyFNM"],
+  ["Telugu", "Go Johnny", "Johnny", "b10gY-fEsh8"],
+  ["Telugu", "Lussia", "Annavaram", "nGNZvNhKSEA"],
+  ["Telugu", "Egiret Chilakamma", "Bangaram", "TDQvwAgoTNs"],
+  ["Telugu", "Bangaram", "", "PicjW_rLw28"],
+  ["Telugu", "Chiguru Bhoniya", "Teenmaar", "xjd0vS7s6dI"],
+  ["Telugu", "Panjaa", "", "wRS8VF4y4fw"],
+  ["Telugu", "Taladinchuku", "Cameraman", "OA8QQUcH6rU"],
+  ["Telugu", "Mandu Baabulam", "Gabbar", "Z46BpR2Rgg4"],
+  ["Telugu", "Dil Se", "Gabbar", "sDbpAvRvXxA"],
+  ["Telugu", "Katam Rayuda", "Attarrintiki", "LXrwVjaj6nQ"],
+  ["Telugu", "You & I", "Jalsa", "xJ1dqxaQVh8"],
+  ["Telugu", "Nee Chepakallu", "Sardaar", "rvKbZ1Qn5lo"],
+  ["Telugu", "Jivvu Jivvu", "Katamarayudu", "qETD4XPsyac"],
+  ["Telugu", "Yelo Yedarilo Vaana", "Katamarayudu", "wBccNk2JYFw"],
+  ["Telugu", "Netha Cheera", "Katamarayudu", "jn7L3A9i9cU"],
+  ["Telugu", "Kanti Papa", "Vakeel", "mbdnc7F2Drs"],
+  ["Telugu", "Bheemla Back On Duty", "Bheemla", "282oE8xU8YE"],
+  ["Telugu", "O Sandamama", "Bheemla", "pquY5zf853w"],
+  ["Telugu", "My Dear Markandeya", "BRO", "OJ6jKAWU1vs"],
+  ["Telugu", "Jaanavule", "BRO", "IhqgqItn9Yw"],
+  ["Telugu", "Okkasaari Putti", "BRO", "05AH2Xx6O7Q"],
+  ["Telugu", "Bro Rap", "BRO", "IkiE16B5sNU"],
+  ["Telugu", "The Rise of Ojas Gambheera", "They", "374zjNe__ZM"],
+  ["Telugu", "Only Gambheera's Law", "They", "0QtRMe4lAq0"],
+  ["Telugu", "The Return of Gambheera", "They", "6_-yTAbGvMI"],
+  ["Telugu", "In the Streets of Fire", "They", "nqyQu9-8MMo"],
+  ["Telugu", "Kollagottinadhiro", "Hari", "H5fXOyz45QU"],
+  ["Telugu", "Kadhulu Kadhulu", "Munna", "YUAGGswudg0"],
+  // Labels' own uploads that show one still picture, not the film. The last word is the channel, and it must stay that channel
+  ["Telugu", "Ammaye", "Kushi", "rNDMLan2O-k", "Aditya Music"],
+  ["Telugu", "Cheliya", "Kushi", "AN-F8Nt9Nwc", "Aditya Music PLAYBACK"],
+  ["Telugu", "Jalsa Jalsa", "Jalsa", "ErYacVAOdZw", "Aditya Music"],
+  ["Telugu", "Yey Chikittha", "Badri", "jddXdY8uI7k", "Aditya Music PLAYBACK"],
+  ["Telugu", "Varamanti Manase", "Badri", "zTVYjZDjMqE", "Aditya Music PLAYBACK"],
+  ["Telugu", "Bangala Kathamulo", "Badri", "_JtxSP4pvwE", "Aditya Music PLAYBACK"],
+  ["Telugu", "Tauba Tauba", "Sardaar", "OzIL-v_OcRk", "Sony Music India"],
+  ["Telugu", "O Pilla Shubhanalla", "Sardaar", "WJzR-rF19d4", "Sony Music India"],
+  ["Telugu", "Aadevadanna Eedevadanna", "Sardaar", "AVRJOcSvdKk", "Sony Music India"],
+  ["Telugu", "Manasuna", "Gokulamlo", "q6aDn9UIGrM", "Lahari Music"],
+  ["Telugu", "Ooh Andi Pilla", "Gokulamlo", "JDETJtZLgTA", "Lahari Music"],
+  ["Telugu", "Podde Erugani", "Gokulamlo", "3VRyeiiBKw4", "Lahari Music"],
+  ["Telugu", "Andhala Seemalo", "Gokulamlo", "jr3E7pNSf0o", "Lahari Music Telugu"],
   ["Telugu", "Dekhlenge Saala", "Ustaad", "cVHTsUwlNY0"],
   ["Telugu", "Nachave Nizam Pori", "Varsham", "hjaNsXnCfOA"], ["Telugu", "Kopama Napina", "Varsham", "BUllhI3VYgw"],
   ["Telugu", "Aggipulla Lanti", "Mr", "4OaY62jxxjo"], ["Telugu", "Light Theesko", "Mr", "xyke5kfRAqY"],
@@ -97,9 +144,9 @@ export const KNOWN = [
   ["Tamil", "Valaiyosai", "Sathya", "730vCCxY_UI"],
 ];
 // Only an audio upload that other sites may play is kept
-export const audioOnly = (status, d) => status === 200 && / - Topic$/.test(d?.author_name || "");
-async function check(yt) {
-  try { const r = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent("https://www.youtube.com/watch?v=" + yt)}`, { signal: AbortSignal.timeout(10000) }); if (r.status >= 500 || r.status === 429) return true; return audioOnly(r.status, r.ok ? await r.json() : null); } catch { return true; } // no answer today, so keep it
+export const audioOnly = (status, d, label) => status === 200 && (label ? d?.author_name === label : / - Topic$/.test(d?.author_name || ""));
+async function check(yt, label) {
+  try { const r = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent("https://www.youtube.com/watch?v=" + yt)}`, { signal: AbortSignal.timeout(10000) }); if (r.status >= 500 || r.status === 429) return true; return audioOnly(r.status, r.ok ? await r.json() : null, label); } catch { return true; } // no answer today, so keep it
 }
 const flat = (x) => plain(x).replace(/ /g, ""), OTHER = { Telugu: /\b(tamil|hindi|kannada|malayalam)\b/i, Tamil: /\b(telugu|hindi|kannada|malayalam)\b/i };
 const text = (x) => String(x || "").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, "&");
@@ -118,7 +165,7 @@ export const plays = (v) => { const r = v.contentDetails?.regionRestriction; ret
 const api = async (path, q, key) => { const r = await fetch(`https://www.googleapis.com/youtube/v3/${path}?${new URLSearchParams(q)}`, { headers: { "X-Goog-Api-Key": key }, signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(`YouTube answered ${r.status} ${(await r.json().catch(() => ({}))).error?.errors?.[0]?.reason || ""}`); return r.json(); };
 const SEARCHES = 45, WAIT = 14 * 864e5; // a free key allows 100 searches a day, and there are two runs; songs not found are tried again after two weeks
 export async function youtube(songs = [], old = {}, key = process.env.YOUTUBE_KEY, now = Date.now()) {
-  const ok = await Promise.all(KNOWN.map((k) => check(k[3]))), yt = { ...old.yt }, tried = { ...old.tried };
+  const ok = await Promise.all(KNOWN.map((k) => check(k[3], k[4]))), yt = { ...old.yt }, tried = { ...old.tried };
   KNOWN.forEach(([genre, title, film, id], i) => { const k = songKey({ genre, title, film }); if (ok[i]) yt[k] = id; else { delete yt[k]; console.log("no longer plays:", title); } });
   if (!key) { console.log(Object.keys(yt).length, "full songs on YouTube. Add the YOUTUBE_KEY secret to find more."); return { yt, tried }; }
   const keep = async (ids) => { const good = new Set(); for (let i = 0; i < ids.length; i += 50) for (const v of (await api("videos", { part: "contentDetails,status", id: ids.slice(i, i + 50).join(","), maxResults: 50 }, key)).items) if (plays(v)) good.add(v.id); return good; };
