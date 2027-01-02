@@ -1,6 +1,6 @@
 // Music comes from Audius, an open network where artists publish full songs. No key or account is needed.
 import { load, save } from "./store.js";
-import { playable, clip, isSong, unique } from "./telugu.js";
+import { playable, clip, isSong, unique, plain, filmOf } from "./telugu.js";
 const BASE = "https://api.audius.co/v1", APP = "Paata";
 const pic = (a, n = "480x480") => { const u = a?.[n] || a?.["150x150"]; return typeof u === "string" && u.startsWith("https://") ? u : ""; };
 // Covers live on many servers; keep one spare address in case the first is down.
@@ -21,8 +21,26 @@ const tracks = async (path, q) => ((await ask(path, q)) || []).filter(usable).ma
 export const streamUrl = (id) => `${BASE}/tracks/${encodeURIComponent(id)}/stream?app_name=${APP}`;
 // Apple's whole catalogue, kept to Telugu and Tamil
 const LANGS = ["Telugu", "Tamil"], found = new Map();
-const apple = async (path, q) => { const r = await fetch(`https://itunes.apple.com/${path}?${new URLSearchParams({ country: "in", ...q })}`, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status === 403 ? "Too many searches just now. Wait a minute and try again." : "More songs couldn't load. Try again in a moment."); return unique((await r.json()).results.flatMap((x) => LANGS.filter((l) => isSong(x, l)).map((l) => clip(x, l))).filter(playable)); };
+const raw = async (path, q) => { const r = await fetch(`https://itunes.apple.com/${path}?${new URLSearchParams({ country: "in", ...q })}`, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status === 403 ? "Too many searches just now. Wait a minute and try again." : "More songs couldn't load. Try again in a moment."); return (await r.json()).results; };
+const apple = async (path, q) => unique((await raw(path, q)).flatMap((x) => LANGS.filter((l) => isSong(x, l)).map((l) => clip(x, l))).filter(playable));
 export async function searchAll(q) { const k = q.toLowerCase(); if (!found.has(k)) found.set(k, await apple("search", { term: q, media: "music", entity: "song", limit: 200 })); return found.get(k); }
+// Films whose name matches, each with all of its songs, Telugu before Tamil
+const films = new Map();
+export async function searchFilms(q) {
+  const key = plain(q), words = key.split(" ").filter((w) => w && !/^(songs?|movie|film|cinema|telugu|tamil)$/.test(w)); if (!words.length) return []; if (films.has(key)) return films.get(key);
+  const groups = new Map();
+  for (const a of await raw("search", { term: words.join(" "), media: "music", entity: "album", limit: 100 })) {
+    const film = filmOf(a.collectionName || ""), name = plain(film); if (!LANGS.includes(a.primaryGenreName) || !words.every((w) => name.includes(w))) continue;
+    const id = a.primaryGenreName + name, g = groups.get(id) || { film, name, lang: a.primaryGenreName, albums: [] }; g.albums.push(a); groups.set(id, g);
+  }
+  // Songs come before background music
+  const score = (a) => /background|score|\bbgm\b|\bost\b|karaoke|dialogue/i.test(a.collectionName), big = (g) => Math.max(...g.albums.map((a) => (score(a) ? 0 : a.trackCount))), exact = (g) => g.name === words.join(" ");
+  const pick = [...groups.values()].sort((a, b) => exact(b) - exact(a) || (big(a) === 0) - (big(b) === 0) || LANGS.indexOf(a.lang) - LANGS.indexOf(b.lang) || big(b) - big(a)).slice(0, 10);
+  pick.forEach((g) => (g.albums = g.albums.sort((a, b) => score(a) - score(b) || b.trackCount - a.trackCount).slice(0, 12)));
+  const ids = pick.flatMap((g) => g.albums.map((a) => a.collectionId)), got = []; for (let i = 0; i < ids.length && i < 80; i += 40) got.push(...(await raw("lookup", { id: ids.slice(i, i + 40).join(","), entity: "song", limit: 200 })));
+  const out = pick.map((g) => { const seen = new Set(); return { film: g.film, lang: g.lang, songs: g.albums.flatMap((a) => got.filter((x) => x.wrapperType === "track" && x.collectionId === a.collectionId && x.previewUrl && new Date(x.releaseDate) <= Date.now()).sort((x, y) => x.discNumber - y.discNumber || x.trackNumber - y.trackNumber)).map((x) => ({ ...clip(x, g.lang), film: g.film })).filter((s) => playable(s) && !seen.has(plain(s.title)) && seen.add(plain(s.title))) }; }).filter((g) => g.songs.length);
+  films.set(key, out); return out;
+}
 export const getTrack = async (id) => { if (/^[ai]-/.test(id)) { const s = (await telugu()).all.find((x) => x.id === id) || (id[0] === "a" && (await apple("lookup", { id: id.slice(2) }).catch(() => []))[0]); if (!s) throw new Error("That song isn't in the list any more."); return s; } const t = await ask(`/tracks/${encodeURIComponent(id)}`); if (!usable(t)) throw new Error("That song isn't available any more."); return track(t); };
 export const getArtist = async (id) => artist(await ask(`/users/${encodeURIComponent(id)}`));
 export const artistTracks = (id) => tracks(`/users/${encodeURIComponent(id)}/tracks`, { sort: "plays", limit: 60 });

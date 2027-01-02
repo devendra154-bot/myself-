@@ -1,7 +1,7 @@
 import { streamUrl, telugu } from "./api.js";
 import { cover } from "./covers.js";
 import { gone } from "./telugu.js";
-import { files, load, save, played } from "./store.js";
+import { files, load, save, played, fullFor, ownReady } from "./store.js";
 const audio = new Audio(); audio.preload = "auto";
 export const P = { queue: [], at: -1, shuffle: false, repeat: "off", radio: true, playing: false, waiting: false, audio, sleep: null, from: "" };
 const say = (n, d) => dispatchEvent(new CustomEvent(n, { detail: d }));
@@ -11,7 +11,8 @@ let blob = "", fails = 0, ticket = 0, counted = "";
 async function open(play = true, from = 0) {
   const t = now(), my = ++ticket; if (!t) return; audio.pause(); counted = ""; P.waiting = play; keep();
   if (blob) { URL.revokeObjectURL(blob); blob = ""; }
-  let src; if (t.file) { const f = await files.get(t.id).catch(() => null); if (my !== ticket) return; if (!f) return broken("That file is no longer on this device."); src = blob = URL.createObjectURL(f.blob); } else if (t.src) src = t.src; else src = streamUrl(t.id);
+  let src; if (t.clip) await ownReady; if (my !== ticket) return; const mine = fullFor(t), copy = mine && (await files.get(mine.id).catch(() => null)); if (my !== ticket) return;
+  if (copy) src = blob = URL.createObjectURL(copy.blob); else if (t.file) { const f = await files.get(t.id).catch(() => null); if (my !== ticket) return; if (!f) return broken("That file is no longer on this device."); src = blob = URL.createObjectURL(f.blob); } else if (t.src) src = t.src; else src = streamUrl(t.id);
   audio.src = src; if (from) audio.currentTime = from;
   lockScreen(t);
   if (play) audio.play().catch((e) => { if (e.name === "NotAllowedError") { P.waiting = false; say("deck"); } });
