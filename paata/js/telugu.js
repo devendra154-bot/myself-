@@ -6,7 +6,9 @@ const FILMS = /ramadasu|shirdi|sri rama rajyam|srikrishna leelalu|draupadi|sasir
 const KINDS = ["Annamayya", "Devotional", "Christian"];
 // Devotional songs are left out of the whole app
 export const devotional = (s) => KINDS.includes(s.kind) || FILMS.test(s.film || "") || WORSHIP.test(`${s.title} ${s.film || ""} ${s.artist}`) || (!!s.clip && GODS.test(s.title));
-export const playable = (s) => !!s?.id && !!s.title && (s.clip ? CLIP.test(s.src || "") : s.dur >= 60 && FULL.test(s.src || "")) && !devotional(s);
+// Versions of a song in another language, such as "Dheevara (English Version)"
+export const foreign = (s) => /\b(english|hindi|malayalam|kannada)\b/i.test(s.title);
+export const playable = (s) => !!s?.id && !!s.title && (s.clip ? CLIP.test(s.src || "") : s.dur >= 60 && FULL.test(s.src || "")) && !devotional(s) && !foreign(s);
 // Saved by older versions: YouTube videos and devotional songs
 export const gone = (s) => !!(s?.yt || KINDS.includes(s?.kind) || (s?.film && FILMS.test(s.film)));
 const cut = (s) => s.replace(/\s*[([](original|telugu|tamil|deluxe|from|ost|music)[^)\]]*[)\]]/gi, "").replace(/\s*-\s*(single|ep|telugu|tamil)\b/gi, "").trim();
