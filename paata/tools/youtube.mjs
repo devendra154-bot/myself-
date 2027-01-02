@@ -8,6 +8,10 @@ export const KNOWN = [
   ["Tamil", "Veezha Veera", "OM", "wkz07LzGpcY"], ["Tamil", "Veezha Veera", "O.M", "wkz07LzGpcY"], ["Tamil", "Vellichudare", "Irandu Vaanam", "8tn3zoWnx7A"],
   ["Tamil", "Hukum - Thalaivar Alappara", "Jailer", "DsjRNPrvq6U"], ["Tamil", "Hukum Reloaded", "Jailer 2", "pl83FDSUto8"], ["Tamil", "Kissik", "Pushpa 2", "mQ3ItQjX4RM"],
   ["Tamil", "Vaseegara", "Minnalae", "PYgcJpC6WAQ"], ["Tamil", "Munbe Vaa", "Sillunu Oru Kadhal", "zVyo8I1Fe-c"],
+  ["Telugu", "Maate Vinadhuga", "Taxiwaala", "g3tDx7Jud3E"], ["Telugu", "Naa Favourite Naa Pellam", "Janaka Ayithe Ganaka", "-kk5pSIYZt8"], ["Telugu", "Yedurangula Vaana", "18 Pages", "edM6cG9UdbU"],
+  ["Telugu", "Boom Boom", "Dude", "_0YWdTIu3Ds"], ["Telugu", "Arerey Manasa", "Falaknuma Das", "pb1NL71uFBs"], ["Telugu", "Okkasari Cheppaleva", "Nuvvu Naaku Nachchav", "oWwMnVbrXr0"], ["Telugu", "Aaya Sher", "The Paradise", "lbEtG0ZjyJA"],
+  ["Tamil", "Kutti Story", "Master", "NtyrdMgSRKY"], ["Tamil", "Thaensudare", "Lover", "cMg5-ixKzsI"], ["Tamil", "Pavazha Malli", "Think Indie", "tOaizzQG8Cw"], ["Tamil", "Oorum Blood", "Dude", "KmQiD0g6lZE"],
+  ["Tamil", "Alaakaa Loova", "OM", "sVgnd4w315g"], ["Tamil", "Alaakaa Loova", "O.M", "sVgnd4w315g"], ["Tamil", "Aanandha Yaazhai", "Thangameenkal", "ff9Q9Nsu-Tc"],
 ];
 // Only an audio upload that other sites may play is kept
 export const audioOnly = (status, d) => status === 200 && / - Topic$/.test(d?.author_name || "");
