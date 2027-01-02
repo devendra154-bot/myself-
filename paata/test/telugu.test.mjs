@@ -22,16 +22,20 @@ test("full songs on YouTube are audio uploads, never videos", async () => {
   assert.equal(songKey({ genre: "Telugu", title: "Hukum", film: "Jailer (Telugu)" }), songKey({ genre: "Telugu", title: "Hukum", film: "Jailer" }));
 });
 test("the daily search picks the right audio upload", async () => {
-  const { pick, plays, youtube } = await import("../tools/youtube.mjs"), { songKey } = await import("../js/telugu.js"), song = { genre: "Telugu", title: "Nuvvena", film: "Anand", artist: "K. M. Radha Krishnan & Shreya Ghoshal", rank: 2 };
-  const it = (title, channelTitle = "Shreya Ghoshal - Topic", description = "Provided to YouTube by Aditya Music Nuvvena · Shreya Ghoshal Anand", videoId = "aaaaaaaaaaa") => ({ id: { videoId }, snippet: { title, channelTitle, description } });
-  assert.equal(pick(song, [it("Nuvvena")]), "aaaaaaaaaaa"); assert.equal(pick(song, [it("Nuvvena (From &quot;Anand&quot;)")]), "aaaaaaaaaaa");
-  for (const bad of [it("Nuvvena", "Aditya Music"), it("Nuvvena Remix"), it("Nuvvena", undefined, "Nuvvena · Shreya Ghoshal Anand - Tamil"), it("Nuvvena", "Someone - Topic", "Nuvvena · Someone Other film")]) assert.equal(pick(song, [bad]), undefined);
+  const { pick, plays, youtube } = await import("../tools/youtube.mjs"), { songKey } = await import("../js/telugu.js"), song = { genre: "Telugu", title: "Samplepaata", film: "Sample Cinema", artist: "K. M. Radha Krishnan & Shreya Ghoshal", rank: 2 };
+  const it = (title, channelTitle = "Shreya Ghoshal - Topic", description = "Provided to YouTube by Aditya Music Samplepaata · Shreya Ghoshal Sample Cinema", videoId = "aaaaaaaaaaa") => ({ id: { videoId }, snippet: { title, channelTitle, description } });
+  assert.equal(pick(song, [it("Samplepaata")]), "aaaaaaaaaaa"); assert.equal(pick(song, [it("Samplepaata (From &quot;Sample Cinema&quot;)")]), "aaaaaaaaaaa");
+  for (const bad of [it("Samplepaata", "Aditya Music"), it("Samplepaata Remix"), it("Samplepaata", undefined, "Samplepaata · Shreya Ghoshal Sample Cinema - Tamil"), it("Samplepaata", "Someone - Topic", "Samplepaata · Someone Other film")]) assert.equal(pick(song, [bad]), undefined);
   const v = (duration, x = {}) => ({ id: "aaaaaaaaaaa", status: { embeddable: true }, contentDetails: { duration, ...x } }); assert.ok(plays(v("PT4M5S"))); assert.ok(!plays(v("PT30S")) && !plays(v("PT4M", { regionRestriction: { blocked: ["IN"] } })) && !plays(v("PT4M", { regionRestriction: { allowed: ["US"] } })));
   const real = globalThis.fetch; let searches = 0, full = false;
-  globalThis.fetch = async (u) => { u = String(u); if (/oembed/.test(u)) return { ok: true, status: 200, json: async () => ({ author_name: "A - Topic" }) }; if (/\/search/.test(u)) { if (full) return { ok: false, status: 403, json: async () => ({ error: { errors: [{ reason: "quotaExceeded" }] } }) }; searches++; return { ok: true, json: async () => ({ items: /Nuvvena/.test(u) ? [it("Nuvvena")] : [] }) }; } return { ok: true, json: async () => ({ items: new URL(u).searchParams.get("id").split(",").map((id) => ({ ...v("PT4M"), id })) }) }; };
+  globalThis.fetch = async (u) => { u = String(u); if (/oembed/.test(u)) return { ok: true, status: 200, json: async () => ({ author_name: "A - Topic" }) }; if (/\/search/.test(u)) { if (full) return { ok: false, status: 403, json: async () => ({ error: { errors: [{ reason: "quotaExceeded" }] } }) }; searches++; return { ok: true, json: async () => ({ items: /Samplepaata/.test(u) ? [it("Samplepaata")] : [] }) }; } return { ok: true, json: async () => ({ items: new URL(u).searchParams.get("id").split(",").map((id) => ({ ...v("PT4M"), id })) }) }; };
   try {
     const many = [...Array.from({ length: 80 }, (_, i) => ({ ...song, title: "Other " + i, rank: 0 })), song], a = await youtube(many, {}, "test"); assert.equal(searches, 45); assert.equal(a.yt[songKey(song)], "aaaaaaaaaaa");
     searches = 0; const b = await youtube(many, a, "test"); assert.equal(searches, 36); assert.equal(b.yt[songKey(song)], "aaaaaaaaaaa");
     full = true; const c = await youtube([{ ...song, title: "New" }], b, "test"); assert.equal(c.yt[songKey(song)], "aaaaaaaaaaa"); assert.ok(!c.tried[songKey({ ...song, title: "New" })]);
   } finally { globalThis.fetch = real; }
+});
+test("film songs about gods stay out", async () => {
+  const { devotional } = await import("../js/telugu.js"), s = (title, film) => devotional({ title, film, artist: "A" });
+  assert.ok(s("Irumudi Kattu", "Irumudi") && s("Mallepoola Pallaki", "Irumudi") && s("Karuppa Kooda Va", "Karuppu")); assert.ok(!s("Yaalalo Yaalalo", "Irumudi") && !s("Nuvvena", "Anand"));
 });

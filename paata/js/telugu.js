@@ -1,6 +1,6 @@
 // Shared by the page and by tools/update-telugu.mjs: what counts as a song here, and Apple's catalogue turned into Paata songs.
 const CLIP = /^https:\/\/audio-ssl\.itunes\.apple\.com\//, FULL = /^https:\/\/archive\.org\/download\//;
-const WORSHIP = /devotional|spiritual|bhakt|bhajan|gospel|worship|christian|stot(h)?ra|suprabh?atha?m|chalisa|sahasranama|ashtaka|keerthan|kirtan|sankeertan|annamayya|annamacharya|harivarasanam|mantra|temple/i;
+const WORSHIP = /devotional|spiritual|bhakt|bhajan|gospel|worship|christian|stot(h)?ra|suprabh?atha?m|chalisa|sahasranama|ashtaka|keerthan|kirtan|sankeertan|annamayya|annamacharya|harivarasanam|mantra|temple|irumudi kattu|mallep(oo|u)la pallaki/i;
 // Names of gods in a song's title. Whole words, so "Dhooram" and "Sai Pallavi" stay.
 const GODS = new RegExp("\\b(" + [
   "gods?", "lord", "dev(a|am|i|ud\\w*|uni|ulu)", "d(ei|ai)v(am|a|angal|angalae?)", "swam[iy]\\w*", "krishn\\w*", "gopal\\w*", "gopi\\w*", "gopemmala", "govind\\w*", "madhava\\w*", "mural[iy]", "mukunda", "narayan\\w*", "vishn\\w*", "hari", "hare", "hara",
@@ -8,7 +8,7 @@ const GODS = new RegExp("\\b(" + [
   "s[h]?iv(a|an|am|amu|uni|udu|ay+a|akka|oham)", "s[h]?ankar(a|i|aa)", "mahadev\\w*", "natara[j]\\w*", "parvat\\w*", "brahma", "brahmotsava\\w*", "tripura\\w*", "gan+(esh\\w*|a?path?\\w*)", "vinayak\\w*", "hanuma\\w*", "anjane\\w*", "jai chiranjeeva",
   "venkat\\w*", "balaji", "srinivasa", "tirupat[hi]\\w*", "ayyapp\\w*", "guruvayur\\w*", "murug\\w*", "perumal", "lakshmi\\w*", "durga\\w*", "kaa?li", "amman", "saraswat\\w*", "sai ?(baba|ram|nath)\\w*", "allah", "jesus", "yes(u|ayya|aiah)", "christ", "halleluj\\w*", "om nama\\w*", "om namo",
 ].join("|") + ")\\b|దేవుడ|దేవా|రాముల|రామా|కృష్ణ|శివ|యేసు|అల్లా", "i");
-const FILMS = /ramadasu|shirdi|sri rama rajyam|srikrishna leelalu|draupadi|sasirekha|anasuya|dasavatar|rukmini kalyanam|vipranarayana|satyanarayana|pasupatastram|lavakusa|adhyatma|pandurangadu|manjunatha|om namo/i; // films about gods
+const FILMS = /ramadasu|shirdi|sri rama rajyam|srikrishna leelalu|draupadi|sasirekha|anasuya|dasavatar|rukmini kalyanam|vipranarayana|satyanarayana|pasupatastram|lavakusa|adhyatma|pandurangadu|manjunatha|om namo|^karuppu\b/i; // films about gods
 const KINDS = ["Annamayya", "Devotional", "Christian"];
 // Devotional songs are left out of the whole app
 export const devotional = (s) => KINDS.includes(s.kind) || FILMS.test(s.film || "") || WORSHIP.test(`${s.title} ${s.film || ""} ${s.artist}`) || GODS.test(s.title);
