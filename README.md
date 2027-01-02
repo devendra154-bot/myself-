@@ -42,4 +42,4 @@ A separate Node.js app with a student website (sign up, courses, videos, source 
 Turns a script into a presenter video in the browser, with Telugu, Hindi and 12 other languages. See [`studio/README.md`](studio/README.md).
 
 ## Paata music player (`paata/`)
-Telugu and trending songs, new every day. See [`paata/README.md`](paata/README.md).
+Full Telugu songs, a new set every day. See [`paata/README.md`](paata/README.md).

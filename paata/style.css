@@ -82,5 +82,3 @@ dialog { background: var(--lift); } .menu button:hover, .menu a:hover { backgrou
 @media (prefers-reduced-motion: reduce) { .reel { animation: none; } #toast { transition: none; } }
 #find input { background: #F4F5FB; color: #14172A; border-radius: 99px; padding-left: 24px; } #find input::placeholder { color: #565D82; } #find input:focus { border-color: var(--accent); }
 
-.tag { display: inline-block; font-size: 13px; font-weight: 600; line-height: 1; color: var(--ink); background: #FFFFFF26; border-radius: 3px; padding: 3px 6px; margin-left: 8px; vertical-align: 2px; } .art .tag { position: absolute; left: 6px; bottom: 6px; margin: 0; background: #14172AE0; }
-.nm { display: flex; align-items: center; } .nm .tag { flex: none; } .hint { color: var(--soft); margin: -8px 0 12px; max-width: 62ch; }

@@ -1,8 +1,10 @@
+import { gone } from "./telugu.js";
 // Everything the listener saves stays in this browser.
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem("paata:" + k)) ?? d; } catch { return d; } };
 export const save = (k, v) => { try { localStorage.setItem("paata:" + k, JSON.stringify(v)); return true; } catch { return false; } };
 export const load = read;
 export const lib = { likes: read("likes", []), lists: read("lists", []), artists: read("artists", []), history: read("history", []) };
+{ const has = [...lib.likes, ...lib.history, ...lib.lists.flatMap((l) => l.tracks)].some(gone); lib.likes = lib.likes.filter((t) => !gone(t)); lib.history = lib.history.filter((t) => !gone(t)); lib.lists.forEach((l) => (l.tracks = l.tracks.filter((t) => !gone(t)))); if (has) ["likes", "history", "lists"].forEach((k) => save(k, lib[k])); }
 const keep = (k) => { if (!save(k, lib[k])) dispatchEvent(new CustomEvent("full")); dispatchEvent(new CustomEvent("library")); };
 export const uid = () => Math.random().toString(36).slice(2, 10);
 export const liked = (id) => lib.likes.some((t) => t.id === id);

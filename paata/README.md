@@ -1,6 +1,6 @@
 # Paata
 
-A music player for the browser with Telugu songs first: a new Telugu set, trending songs and new releases every day. No account or key. It has its own name, design and code, and works like the streaming apps people already know.
+A music player for the browser with full Telugu songs first and a new set every day. No account or key. It has its own name, design and code, and works like the streaming apps people already know.
 
 ## Run it
 
@@ -12,14 +12,15 @@ It also works on GitHub Pages and can be added to a phone's home screen.
 
 Everything is audio inside the app. It has no video and does not use YouTube.
 
-- **Telugu film songs** are Apple's official 30-second clips, from Apple Music's Telugu chart for India, its top Telugu albums and popular singers and composers. The list always keeps at least 500. Whole film songs need a licence from the labels, so they are not here. Apple offers these clips to promote its store, so keep the "Full song on Apple Music" link in the song menu and do not add ads or charge for the app.
-- **Full Telugu songs** play from start to end from the [Internet Archive](https://archive.org): devotional, Christian and folk songs shared under open licences, and film songs from the 1930s. Some licences are for non-commercial use only. The song menu links to each recording.
+- **Telugu songs** play from start to end from the [Internet Archive](https://archive.org): Annamayya keerthanalu, devotional, Christian and folk songs shared under open licences, and film songs from the 1930s. Some licences are for non-commercial use only. The song menu links to each recording.
 - **Other songs** are full songs from [Audius](https://audius.co), where artists upload their own music.
 - **Songs on this device** are files you own. They stay in the browser and need no internet.
 
+New film songs are not here, because full versions need a licence from the music labels. Add files you own under "Songs on this device" to play those.
+
 ## Daily update
 
-`tools/update-telugu.mjs` writes `telugu.json`. The website's GitHub workflow runs it at about 00:13 and 12:13 India time and on every push to `main`. The chart and new songs change as Apple's chart changes. The full songs are a fixed collection, and each date gets its own 30 from it. If a source does not answer, the last list stays. GitHub pauses scheduled workflows after 60 days without a commit; turn it on again from the Actions tab.
+`tools/update-telugu.mjs` writes `telugu.json`. The website's GitHub workflow runs it at about 00:13 and 12:13 India time and on every push to `main`. It picks up songs added to the collections, and each date gets its own 30. If a source does not answer, the last list stays. GitHub pauses scheduled workflows after 60 days without a commit; turn it on again from the Actions tab.
 
 To refresh by hand: `node paata/tools/update-telugu.mjs`. To change the collections, edit `FULL` in that file. Tests: `node --test paata/test/telugu.test.mjs`.
 
