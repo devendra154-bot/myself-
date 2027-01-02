@@ -18,6 +18,7 @@ test("one film written in different ways counts once", () => { const n = (x) => 
 test("full songs on YouTube are audio uploads, never videos", async () => {
   const { KNOWN, audioOnly } = await import("../tools/youtube.mjs"), { songKey } = await import("../js/telugu.js"), d = JSON.parse(await readFile(new URL("../telugu.json", import.meta.url), "utf8"));
   assert.ok(audioOnly(200, { author_name: "Shilpa Rao - Topic" })); assert.ok(!audioOnly(200, { author_name: "Aditya Music" }) && !audioOnly(401, null) && !audioOnly(200, null));
+  assert.ok(audioOnly(200, { author_name: "Lahari Music" }, "Lahari Music") && !audioOnly(200, { author_name: "Someone" }, "Lahari Music") && !audioOnly(401, null, "Lahari Music")); // a label's still-picture upload must stay that label's
   const known = new Set(KNOWN.map((k) => k[3])); assert.ok(Object.values(d.yt).length >= 10 && Object.values(d.yt).every((v) => /^[\w-]{11}$/.test(v)) && known.size > 10);
   assert.equal(songKey({ genre: "Telugu", title: "Hukum", film: "Jailer (Telugu)" }), songKey({ genre: "Telugu", title: "Hukum", film: "Jailer" }));
 });
