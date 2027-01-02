@@ -5,6 +5,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { playable, clip, isSong, unique } from "../js/telugu.js";
+import { youtube } from "./youtube.mjs";
 const APPLE = "https://itunes.apple.com", LANGS = { Telugu: 1265, Tamil: 1264 }, MAX = 800;
 const PEOPLE = { Telugu: ["S. Thaman telugu", "Devi Sri Prasad telugu", "Anirudh Ravichander telugu", "Sid Sriram telugu", "S.P. Balasubrahmanyam telugu", "Mani Sharma telugu"], Tamil: ["Anirudh Ravichander tamil", "A.R. Rahman tamil", "Yuvan Shankar Raja", "Harris Jayaraj", "G.V. Prakash Kumar", "Santhosh Narayanan"] };
 export const FULL = [
@@ -55,6 +56,6 @@ async function main() {
     catch (e) { console.log(c.item, "kept from last time:", before.length, e.message); return before; }
   }))).flat();
   if (songs.length + full.length < 500) { console.log(`Only ${songs.length + full.length} songs, so the last list stays.`); process.exitCode = 1; return; }
-  await writeFile(out, JSON.stringify({ at, songs, full })); for (const l of Object.keys(LANGS)) console.log(l, songs.filter((s) => s.genre === l).length, "songs,", songs.filter((s) => s.genre === l && s.rank).length, "in the chart"); console.log(full.length, "full songs");
+  await writeFile(out, JSON.stringify({ at, songs, full, yt: await youtube() })); for (const l of Object.keys(LANGS)) console.log(l, songs.filter((s) => s.genre === l).length, "songs,", songs.filter((s) => s.genre === l && s.rank).length, "in the chart"); console.log(full.length, "full songs");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
