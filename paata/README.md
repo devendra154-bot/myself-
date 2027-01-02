@@ -12,7 +12,8 @@ It also works on GitHub Pages and can be added to a phone's home screen.
 
 Everything is audio inside the app. It has no video, no YouTube and no English songs.
 
-- **Trending Telugu and Tamil songs** come from Apple's daily charts for India, with their own covers. Apple shares only 30-second clips freely, so that is what plays; the song menu links to the full one.
+- **Trending Telugu and Tamil songs** come from Apple's daily charts for India, with their own covers. Apple shares only 30-second clips freely, so that is what plays. **Play full song** opens a search for that song in Spotify, where it plays in full and keeps playing behind other apps.
+- **Search** covers this list, your own files, and every Telugu and Tamil song in Apple's catalogue (the words you type are sent to Apple).
 - **Old film and folk songs** in Telugu play from start to end from the [Internet Archive](https://archive.org): 1930s films, and folk songs shared under an open licence for non-commercial use.
 - **Songs on this device** are files you own. They stay in the browser and need no internet.
 
