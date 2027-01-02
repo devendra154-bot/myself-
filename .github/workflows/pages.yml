@@ -27,6 +27,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Refresh the Telugu song list
         continue-on-error: true # if YouTube does not answer, the site keeps its last list
+        env:
+          YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }} # optional: finds full versions of new songs
         run: node paata/tools/update-telugu.mjs "https://devendra154-bot.github.io/myself-/paata/telugu.json"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

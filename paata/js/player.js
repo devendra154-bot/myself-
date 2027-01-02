@@ -4,8 +4,8 @@ import { gone } from "./telugu.js";
 import { files, load, save, played, fullFor, ownReady } from "./store.js";
 const audio = new Audio(); audio.preload = "auto";
 // Full film songs play in YouTube's own player, which stays visible. "tube" gives it the same controls as an audio element.
-// It opens only when "Play full song" is pressed, for that one song. Everything else is audio.
-let yt, ytReady, want = "", vid = "", loaded = "", vol = 1, tick;
+// It opens only after "Play full song" is pressed, and stays in use until "Close YouTube". Songs without a full version are audio.
+let yt, ytReady, want = false, vid = "", loaded = "", vol = 1, tick;
 const tube = { get src() { return loaded; }, get currentTime() { return yt?.getCurrentTime?.() || 0; }, set currentTime(s) { yt?.seekTo?.(s, true); }, get duration() { return yt?.getDuration?.() || 0; }, get paused() { return yt?.getPlayerState?.() !== 1; }, get ended() { return yt?.getPlayerState?.() === 0; }, play: async () => yt?.playVideo?.(), pause: () => yt?.pauseVideo?.(), get volume() { return vol; }, set volume(v) { vol = v; yt?.setVolume?.(v * 100); } };
 export const warm = () => (ytReady ||= new Promise((ok, no) => {
   const fail = () => { ytReady = null; no(new Error("YouTube's player didn't load.")); }, late = setTimeout(fail, 20000);
@@ -14,8 +14,8 @@ export const warm = () => (ytReady ||= new Promise((ok, no) => {
 }));
 function state(n) { if (!vid) return; clearInterval(tick); if (n === 1) { P.playing = true; P.waiting = false; fails = 0; yt.setVolume(vol * 100); note("playing"); tick = setInterval(onTime, 400); say("deck"); } else if (n === 2) { P.playing = false; note("paused"); say("deck"); } else if (n === 0) next(true); }
 export const onYouTube = () => !!vid;
-export function playFull() { const t = now(); if (!t) return; want = t.id; open(); }
-export function closeFull() { open(); }
+export function playFull() { const t = now(); if (!t) return; want = true; open(); }
+export function closeFull() { want = false; open(); }
 function clipInstead() { ytBad(vid); say("say", "YouTube won't play this one, so here is the clip."); open(); }
 export const P = { queue: [], at: -1, shuffle: false, repeat: "off", radio: true, playing: false, waiting: false, get audio() { return vid ? tube : audio; }, sleep: null, from: "" };
 const say = (n, d) => dispatchEvent(new CustomEvent(n, { detail: d }));
@@ -28,7 +28,7 @@ async function open(play = true, from = 0) {
   clearInterval(tick); if (loaded) yt?.stopVideo?.(); vid = loaded = ""; P.playing = false;
   let src; if (t.clip) { await ownReady; if (!ytFor(t)) await telugu().catch(() => {}); } if (my !== ticket) return; const mine = fullFor(t), copy = mine && (await files.get(mine.id).catch(() => null)); if (my !== ticket) return;
   if (copy) src = blob = URL.createObjectURL(copy.blob); else if (t.file) { const f = await files.get(t.id).catch(() => null); if (my !== ticket) return; if (!f) return broken("That file is no longer on this device."); src = blob = URL.createObjectURL(f.blob); } else if (t.src) src = t.src; else src = streamUrl(t.id);
-  const known = copy ? "" : ytFor(t), full = want === t.id ? known : ""; want = ""; if (known) warm().catch(() => {}); document.body.classList.toggle("vid", !!full);
+  const known = copy ? "" : ytFor(t), full = want ? known : ""; if (known) warm().catch(() => {}); document.body.classList.toggle("vid", !!full);
   if (full) { audio.removeAttribute("src"); vid = full; lockScreen(t); say("deck"); try { await warm(); } catch { if (my === ticket) clipInstead(); return; } if (my !== ticket) return; loaded = full; return yt[play ? "loadVideoById" : "cueVideoById"]({ videoId: full, startSeconds: from }); }
   audio.src = src; if (from) audio.currentTime = from;
   lockScreen(t);

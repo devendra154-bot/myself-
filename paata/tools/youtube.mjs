@@ -1,7 +1,8 @@
 // Chart songs whose full audio the music labels have put on YouTube. These are YouTube's "Topic" uploads, which show the
 // still album cover and no video. They play in YouTube's own player.
-import { songKey } from "../js/telugu.js";
-// Language, song, film, upload
+// With a free YouTube Data API key in YOUTUBE_KEY, each run also searches for chart songs that have none yet.
+import { songKey, plain } from "../js/telugu.js";
+// Found by hand: language, song, film, upload
 export const KNOWN = [
   ["Telugu", "Rendu Hrudayalu", "SPIRIT", "M8sADD-bLAU"], ["Telugu", "Chuttamalle", "Devara", "nZiJTYiujUs"], ["Telugu", "Hukum", "Jailer", "-VTMDrY-e4Y"],
   ["Telugu", "Yenti Yenti", "Geetha Govindam", "7Qv4zAu_4vU"], ["Telugu", "Veera Veera", "OM", "ebrQN6zFBzU"], ["Telugu", "Veera Veera", "O.M", "ebrQN6zFBzU"],
@@ -18,8 +19,35 @@ export const audioOnly = (status, d) => status === 200 && / - Topic$/.test(d?.au
 async function check(yt) {
   try { const r = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent("https://www.youtube.com/watch?v=" + yt)}`, { signal: AbortSignal.timeout(10000) }); if (r.status >= 500 || r.status === 429) return true; return audioOnly(r.status, r.ok ? await r.json() : null); } catch { return true; } // no answer today, so keep it
 }
-export async function youtube() {
-  const ok = await Promise.all(KNOWN.map((k) => check(k[3]))), out = {};
-  KNOWN.forEach(([genre, title, film, yt], i) => { if (ok[i]) out[songKey({ genre, title, film })] = yt; else console.log("no longer plays:", title); });
-  console.log(Object.keys(out).length, "full songs on YouTube"); return out;
+const flat = (x) => plain(x).replace(/ /g, ""), OTHER = { Telugu: /\b(tamil|hindi|kannada|malayalam)\b/i, Tamil: /\b(telugu|hindi|kannada|malayalam)\b/i };
+const text = (x) => String(x || "").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, "&");
+// The search result that is this very song: an audio upload, the same title, no other language, and the same film or singer
+export function pick(song, items) {
+  const title = flat(song.title), film = flat(song.film), people = song.artist.split(/,|&/).map(flat).filter((x) => x.length > 4);
+  return items.find(({ id, snippet: n }) => {
+    const name = text(n.title), all = `${name} ${text(n.description)} ${n.channelTitle}`; if (!id?.videoId || !audioOnly(200, { author_name: n.channelTitle }) || OTHER[song.genre].test(all)) return false;
+    const its = flat(name.replace(/[([]\s*from\b.*$/i, "").replace(/\s*-\s*(telugu|tamil)\s*$/i, "")), a = flat(all.replace(/[()[\]]/g, " "));
+    return its === title && ((film.length > 2 && a.includes(film)) || people.some((x) => a.includes(x)));
+  })?.id.videoId;
+}
+const length = (d) => { const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(d || "") || []; return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0); };
+// Plays on other sites, plays in India, and is longer than a clip
+export const plays = (v) => { const r = v.contentDetails?.regionRestriction; return v.status?.embeddable !== false && length(v.contentDetails?.duration) >= 60 && !r?.blocked?.includes("IN") && !(r?.allowed && !r.allowed.includes("IN")); };
+const api = async (path, q, key) => { const r = await fetch(`https://www.googleapis.com/youtube/v3/${path}?${new URLSearchParams(q)}`, { headers: { "X-Goog-Api-Key": key }, signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(`YouTube answered ${r.status} ${(await r.json().catch(() => ({}))).error?.errors?.[0]?.reason || ""}`); return r.json(); };
+const SEARCHES = 45, WAIT = 14 * 864e5; // a free key allows 100 searches a day, and there are two runs; songs not found are tried again after two weeks
+export async function youtube(songs = [], old = {}, key = process.env.YOUTUBE_KEY, now = Date.now()) {
+  const ok = await Promise.all(KNOWN.map((k) => check(k[3]))), yt = { ...old.yt }, tried = { ...old.tried };
+  KNOWN.forEach(([genre, title, film, id], i) => { const k = songKey({ genre, title, film }); if (ok[i]) yt[k] = id; else { delete yt[k]; console.log("no longer plays:", title); } });
+  if (!key) { console.log(Object.keys(yt).length, "full songs on YouTube. Add the YOUTUBE_KEY secret to find more."); return { yt, tried }; }
+  const keep = async (ids) => { const good = new Set(); for (let i = 0; i < ids.length; i += 50) for (const v of (await api("videos", { part: "contentDetails,status", id: ids.slice(i, i + 50).join(","), maxResults: 50 }, key)).items) if (plays(v)) good.add(v.id); return good; };
+  const got = {}; let n = 0;
+  try {
+    for (const s of [...songs].sort((a, b) => (a.rank || 999) - (b.rank || 999))) {
+      const k = songKey(s); if (yt[k] || got[k] || now - (tried[k] || 0) < WAIT) continue; if (n++ >= SEARCHES) break;
+      const r = await api("search", { part: "snippet", type: "video", videoEmbeddable: "true", regionCode: "IN", maxResults: 15, q: `${s.title} ${s.film} ${s.genre} topic` }, key), id = pick(s, r.items || []); tried[k] = now; if (id) got[k] = id;
+    }
+  } catch (e) { console.log("search stopped:", e.message); }
+  const all = { ...yt, ...got }; let out = all; try { const good = await keep([...new Set(Object.values(all))]); out = Object.fromEntries(Object.entries(all).filter(([, id]) => good.has(id))); } catch (e) { out = yt; for (const k in got) delete tried[k]; console.log("not checked:", e.message); }
+  console.log(`${Object.keys(out).length} full songs on YouTube, ${Object.keys(got).length} new from ${Math.min(n, SEARCHES)} searches; ${songs.filter((s) => s.rank && out[songKey(s)]).length} of ${songs.filter((s) => s.rank).length} chart songs`);
+  return { yt: out, tried };
 }

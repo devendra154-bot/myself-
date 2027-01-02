@@ -18,6 +18,20 @@ test("one film written in different ways counts once", () => { const n = (x) => 
 test("full songs on YouTube are audio uploads, never videos", async () => {
   const { KNOWN, audioOnly } = await import("../tools/youtube.mjs"), { songKey } = await import("../js/telugu.js"), d = JSON.parse(await readFile(new URL("../telugu.json", import.meta.url), "utf8"));
   assert.ok(audioOnly(200, { author_name: "Shilpa Rao - Topic" })); assert.ok(!audioOnly(200, { author_name: "Aditya Music" }) && !audioOnly(401, null) && !audioOnly(200, null));
-  const known = new Set(KNOWN.map((k) => k[3])); assert.ok(Object.values(d.yt).length >= 10 && Object.values(d.yt).every((v) => known.has(v)));
+  const known = new Set(KNOWN.map((k) => k[3])); assert.ok(Object.values(d.yt).length >= 10 && Object.values(d.yt).every((v) => /^[\w-]{11}$/.test(v)) && known.size > 10);
   assert.equal(songKey({ genre: "Telugu", title: "Hukum", film: "Jailer (Telugu)" }), songKey({ genre: "Telugu", title: "Hukum", film: "Jailer" }));
+});
+test("the daily search picks the right audio upload", async () => {
+  const { pick, plays, youtube } = await import("../tools/youtube.mjs"), { songKey } = await import("../js/telugu.js"), song = { genre: "Telugu", title: "Nuvvena", film: "Anand", artist: "K. M. Radha Krishnan & Shreya Ghoshal", rank: 2 };
+  const it = (title, channelTitle = "Shreya Ghoshal - Topic", description = "Provided to YouTube by Aditya Music Nuvvena · Shreya Ghoshal Anand", videoId = "aaaaaaaaaaa") => ({ id: { videoId }, snippet: { title, channelTitle, description } });
+  assert.equal(pick(song, [it("Nuvvena")]), "aaaaaaaaaaa"); assert.equal(pick(song, [it("Nuvvena (From &quot;Anand&quot;)")]), "aaaaaaaaaaa");
+  for (const bad of [it("Nuvvena", "Aditya Music"), it("Nuvvena Remix"), it("Nuvvena", undefined, "Nuvvena · Shreya Ghoshal Anand - Tamil"), it("Nuvvena", "Someone - Topic", "Nuvvena · Someone Other film")]) assert.equal(pick(song, [bad]), undefined);
+  const v = (duration, x = {}) => ({ id: "aaaaaaaaaaa", status: { embeddable: true }, contentDetails: { duration, ...x } }); assert.ok(plays(v("PT4M5S"))); assert.ok(!plays(v("PT30S")) && !plays(v("PT4M", { regionRestriction: { blocked: ["IN"] } })) && !plays(v("PT4M", { regionRestriction: { allowed: ["US"] } })));
+  const real = globalThis.fetch; let searches = 0, full = false;
+  globalThis.fetch = async (u) => { u = String(u); if (/oembed/.test(u)) return { ok: true, status: 200, json: async () => ({ author_name: "A - Topic" }) }; if (/\/search/.test(u)) { if (full) return { ok: false, status: 403, json: async () => ({ error: { errors: [{ reason: "quotaExceeded" }] } }) }; searches++; return { ok: true, json: async () => ({ items: /Nuvvena/.test(u) ? [it("Nuvvena")] : [] }) }; } return { ok: true, json: async () => ({ items: new URL(u).searchParams.get("id").split(",").map((id) => ({ ...v("PT4M"), id })) }) }; };
+  try {
+    const many = [...Array.from({ length: 80 }, (_, i) => ({ ...song, title: "Other " + i, rank: 0 })), song], a = await youtube(many, {}, "test"); assert.equal(searches, 45); assert.equal(a.yt[songKey(song)], "aaaaaaaaaaa");
+    searches = 0; const b = await youtube(many, a, "test"); assert.equal(searches, 36); assert.equal(b.yt[songKey(song)], "aaaaaaaaaaa");
+    full = true; const c = await youtube([{ ...song, title: "New" }], b, "test"); assert.equal(c.yt[songKey(song)], "aaaaaaaaaaa"); assert.ok(!c.tried[songKey({ ...song, title: "New" })]);
+  } finally { globalThis.fetch = real; }
 });
