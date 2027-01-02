@@ -48,11 +48,16 @@ export function repeat() { P.repeat = { off: "all", all: "one", one: "off" }[P.r
 export function radio() { P.radio = !P.radio; keep(); }
 export function volume(v) { audio.volume = Math.max(0, Math.min(1, v)); keep(); }
 let nap; export function sleep(min) { clearTimeout(nap); P.sleep = min ? Date.now() + min * 6e4 : null; if (min) nap = setTimeout(() => { audio.pause(); P.sleep = null; say("deck"); }, min * 6e4); say("deck"); }
-audio.onplaying = () => { P.playing = true; P.waiting = false; fails = 0; say("deck"); };
-audio.onpause = () => { P.playing = false; say("deck"); };
+audio.onplaying = () => { note("playing"); place(); P.playing = true; P.waiting = false; fails = 0; say("deck"); };
+audio.onpause = () => { if (!audio.ended) note("paused"); P.playing = false; say("deck"); };
 audio.onwaiting = () => { P.waiting = true; say("deck"); };
 audio.onended = () => next(true);
 audio.onerror = () => { if (audio.src && now()) broken(); };
 let last = 0; audio.ontimeupdate = () => { const t = now(); if (!t) return; say("time"); if (audio.currentTime > 5 && counted !== t.id) { counted = t.id; played(t); } if (Math.abs(audio.currentTime - last) > 5) { last = audio.currentTime; save("pos", last); } };
-if ("mediaSession" in navigator) for (const [k, f] of Object.entries({ play: toggle, pause: toggle, nexttrack: () => next(), previoustrack: prev, seekto: (d) => seek(d.seekTime) })) try { navigator.mediaSession.setActionHandler(k, f); } catch {}
+// The player in the phone's notification bar and on the lock screen. It keeps working while another app is open.
+const MS = navigator.mediaSession; function note(state) { if (MS) MS.playbackState = state; }
+function place() { try { MS?.setPositionState?.({ duration: audio.duration, position: Math.min(audio.currentTime, audio.duration), playbackRate: 1 }); } catch {} }
+audio.onseeked = audio.ondurationchange = place;
+const play = () => { if (audio.src) audio.play().catch(() => {}); else toggle(); };
+if (MS) for (const [k, f] of Object.entries({ play, pause: () => audio.pause(), stop: () => audio.pause(), nexttrack: () => next(), previoustrack: prev, seekto: (d) => seek(d.seekTime) })) try { MS.setActionHandler(k, f); } catch {}
 const s = load("queue", null); if (s?.queue?.length && !s.queue.some(gone)) { Object.assign(P, { queue: s.queue, at: Math.min(s.at, s.queue.length - 1), shuffle: s.shuffle, repeat: s.repeat || "off", radio: s.radio !== false }); audio.volume = s.vol ?? 1; }
