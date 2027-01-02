@@ -1,0 +1,90 @@
+# Song pictures
+
+From the Cleveland Museum of Art Open Access collection, free for any use (CC0). Cropped to squares.
+
+- 84371.jpg: [The Pink Cloud](https://clevelandart.org/art/2020.106), c. 1896
+- 106093.jpg: [The Stubble Field](https://clevelandart.org/art/1924.198), c. 1909
+- 108541.jpg: [The Holy Family with Mary Magdalen](https://clevelandart.org/art/1926.247), c. 1590–95
+- 109239.jpg: [A Winter Sky](https://clevelandart.org/art/1927.388), 1866
+- 115394.jpg: [Adoration of the Magi](https://clevelandart.org/art/1936.18), early 1440s
+- 125248.jpg: [The Coronation of the Virgin with the Trinity](https://clevelandart.org/art/1947.208), c. 1400
+- 130218.jpg: [Shiva and Devi on Gajasura's hide](https://clevelandart.org/art/1952.587), c. 1675–80
+- 130377.jpg: [The Baptism of Christ](https://clevelandart.org/art/1953.143), 1530s
+- 130982.jpg: [The Nativity](https://clevelandart.org/art/1953.660.2), c. 1457
+- 134072.jpg: [Sunny Autumn Day](https://clevelandart.org/art/1956.578), 1892
+- 134237.jpg: [Virgin and Child with Saint Jerome and Saint Catherine of Alexandria](https://clevelandart.org/art/1956.719), c. 1450
+- 135311.jpg: [The Nativity](https://clevelandart.org/art/1958.320), c. 1485–90
+- 136418.jpg: [Gunakali Ragini](https://clevelandart.org/art/1960.283), 1675–1725
+- 136469.jpg: [Kanhra Ragini](https://clevelandart.org/art/1960.46), c. 1700
+- 136477.jpg: [Nanda and the elders, page from a Bhagavata Purana](https://clevelandart.org/art/1960.53), c. 1525–40
+- 136911.jpg: [View of Florence](https://clevelandart.org/art/1961.39), 1837
+- 136922.jpg: [Virgin and Child with Saints](https://clevelandart.org/art/1961.40), c. 1320
+- 137331.jpg: [Landscape with a Church by a Torrent](https://clevelandart.org/art/1962.256), c. 1670
+- 137507.jpg: [Habbaza meets Bashir under a tree, from a Tuti-nama (Tales of a Parrot): Twenty-fourth Night](https://clevelandart.org/art/1962.279.168.b), c. 1560
+- 140088.jpg: [Ragini](https://clevelandart.org/art/1963.99), early to mid-1900s
+- 141218.jpg: [Kedara Ragini](https://clevelandart.org/art/1964.452), c. 1650
+- 141639.jpg: [Twilight in the Wilderness](https://clevelandart.org/art/1965.233), 1860
+- 142535.jpg: [Krishna Stealing Curds](https://clevelandart.org/art/1966.28), late 1700s
+- 142546.jpg: [Krishna Vanquishing the Crane-Demon Bakasura](https://clevelandart.org/art/1966.29), late 1700s
+- 143654.jpg: [Gaudi Ragini](https://clevelandart.org/art/1968.109), c. 1700–1725
+- 145241.jpg: [Friends of Krishna, folio 163 from a Bhakti Ratnavali of Vishnu Puri](https://clevelandart.org/art/1970.510), 1725–50
+- 145450.jpg: [Interior of a Church](https://clevelandart.org/art/1971.1), c. 1680
+- 146038.jpg: [Akrura Drives Krishna and Balarama to Mathura, from the “Isarda Bhagavata Purana”](https://clevelandart.org/art/1971.234), c. 1560–70
+- 146117.jpg: [Krishna returns with the cowherds to Braj, from a Bhagavata Purana](https://clevelandart.org/art/1971.301), c. 1830
+- 148363.jpg: [Sleeping Peasants near Fields (Parable of the Weeds)](https://clevelandart.org/art/1975.76), 1650–53
+- 154260.jpg: [Celebrations of Krishna's Birth, from a Bhagavata Purana](https://clevelandart.org/art/1988.70), c. 1725–30
+- 154752.jpg: [Rama, Sita, and Lakshmana in the forest](https://clevelandart.org/art/1989.332), c. 1830
+- 154754.jpg: [Sakhi persuades Radha to meet Krishna, from a Gita Govinda (Song of the Cowherd) of Jayadeva](https://clevelandart.org/art/1989.334), c. 1820–25
+- 155590.jpg: [Vishnu and Lakshmi on Garuda](https://clevelandart.org/art/1990.38), c. 1750
+
+- 155591.jpg: [Patamanjari Ragini of Dipak, from a Ragamala](https://clevelandart.org/art/1990.39), c. 1740–50
+- 155865.jpg: [Tiger Hunt of Ram Singh II](https://clevelandart.org/art/1991.168), c. 1830–40
+- 159533.jpg: [A Ruler Presents a Document to Visiting Nobles](https://clevelandart.org/art/1996.296), c. 1700–1720
+- 161884.jpg: [Worship of Dvaraka Nathji at Kankroli](https://clevelandart.org/art/2001.161), c. 1880
+- 162094.jpg: [Krishna Lifting Mount Govardhan](https://clevelandart.org/art/2001.45), c. 1780–90
+- 162438.jpg: [Jatayu hinders Ravana’s chariot, trying to prevent the abduction of Sita (recto), from a Kalighat album](https://clevelandart.org/art/2003.109.a), c. 1890
+- 162447.jpg: [Baby Krishna Asking for Butter from Yashoda, from a Kalighat album](https://clevelandart.org/art/2003.112), c. 1890
+- 162460.jpg: [Hanuman with Rama and Lakshmana on his shoulders, from a Kalighat album](https://clevelandart.org/art/2003.120), c. 1890
+- 162469.jpg: [Krishna Ferrying Radha Across the Yamuna River (recto); Parivati Placing a Wedding Garland on Shiva (verso)](https://clevelandart.org/art/2003.129), c. 1890
+- 162475.jpg: [Vishnu and Lakshmi](https://clevelandart.org/art/2003.132), c. 1890
+- 162480.jpg: [Rama and Sita enthroned (recto), from a Kalighat album](https://clevelandart.org/art/2003.134.a), c. 1890
+- 162510.jpg: [Rama and Sita enthroned with Lakshmana and Hanuman attending, from a Kalighat album](https://clevelandart.org/art/2003.152), c. 1890
+- 162511.jpg: [A Serpent Protects Vasudeva Taking His Infant Son Krishna to Safety](https://clevelandart.org/art/2003.153), c. 1890
+- 162525.jpg: [Annapurna and Shiva](https://clevelandart.org/art/2003.162), c. 1890
+- 164466.jpg: [Four-armed goddess, with hearts in margin](https://clevelandart.org/art/2005.86), 1900s
+- 168322.jpg: [Icon of the Mother of God and Infant Christ (Virgin Eleousa)](https://clevelandart.org/art/2010.154), c. 1425–50
+- 170083.jpg: [Sultan and Musicians](https://clevelandart.org/art/2012.300), c. 1650
+- 170864.jpg: [Todi Ragini, from a Ragamala Series](https://clevelandart.org/art/2013.340), c. 1755
+- 170907.jpg: [Nanda Solves Vasudeva’s Dilemma, from a Bhagavata Purana](https://clevelandart.org/art/2013.365), c. 1610
+- 173169.jpg: [The Tired Gleaner](https://clevelandart.org/art/1915.721), 1880
+- 173180.jpg: [The Monastery of San Pedro (Our Lady of the Snows)](https://clevelandart.org/art/1915.684), 1879
+- 173542.jpg: [Harvest on the Roman Campagna](https://clevelandart.org/art/1915.688), 1868
+- 314364.jpg: [Shiva Seated on a Throne in a Landscape](https://clevelandart.org/art/2018.113), c. 1755
+- 314368.jpg: [Enthroned Rama and Sita receive homage from their monkey and bear Allies, from the Yuddha Kanda (Book of the War) of a Ramayana (Rama’s Journey)](https://clevelandart.org/art/2018.117), c. 1765
+- 314369.jpg: [Krishna Playing with the Gopis in the Yamuna](https://clevelandart.org/art/2018.118), c. 1770
+- 314429.jpg: [Abduction of Rukmini: Krishna Tied the Hands of Rukma, from a Bhagavata Purana](https://clevelandart.org/art/2018.127), c. 1640
+- 314433.jpg: [Rama, Sita, and Lakshmana visit the hermitage of the sage Bharadvaja at Prayaga, from Chapter 48 of the Ayodhya Kanda (Book of Ayodhya) of a Ramayana (Rama’s Journey)](https://clevelandart.org/art/2018.129), c. 1650
+- 314434.jpg: [Two Women Pluck Flowers on a Terrace: Gunakali Ragini, from a Ragamala](https://clevelandart.org/art/2018.130), c. 1650
+- 314436.jpg: [Three Musicians Perform Before a King: Shri Raga, from a Ragamala](https://clevelandart.org/art/2018.131), c. 1650
+- 314444.jpg: [A Heroine and Her Paramour: Malavi Ragini, from a Ragamala](https://clevelandart.org/art/2018.139), c. 1695
+- 314447.jpg: [Queen Kaikeyi reminds King Dasharatha about the sacrifices of King Bali and King Shivi, folio 39 from the Ayodhya Kanda (Book of Ayodhya) of a Ramayana (Rama's Journey)](https://clevelandart.org/art/2018.142), c. 1710
+- 314459.jpg: [Goddess Mangala, from a Devi Series](https://clevelandart.org/art/2018.154), c. 1660
+- 314460.jpg: [Vishnu on Ananta, the Endless Serpent](https://clevelandart.org/art/2018.155), c. 1700
+- 314472.jpg: [Woman Feeding Deer: Todi Ragini, from a Ragamala](https://clevelandart.org/art/2018.167), c. 1610
+- 314473.jpg: [Maru Ragini, from a Ragamala (Garland of Melodies)](https://clevelandart.org/art/2018.168), 1650–80
+- 314477.jpg: [Radha’s Confidante Brings Her to Krishna, based on poetry of Bihari (Indian, 1595–1663)](https://clevelandart.org/art/2018.172), c. 1790–1800
+- 314493.jpg: [Five Poses of Krishna Making Love, from a Bikaner Bhagavata Purana](https://clevelandart.org/art/2018.187), c. 1600
+- 314496.jpg: [Ascetic Princess with Snakes in a Wilderness: Asavari Ragini, from a Ragamala](https://clevelandart.org/art/2018.190), c. 1650
+- 314498.jpg: [Nanda and the Elders in Council with the Cowherds, from a Bhagavata Purana](https://clevelandart.org/art/2018.192), c. 1690–1700
+- 314505.jpg: [A Woman Charms Snakes in the Wilderness: Asavari Ragini, from a Ragamala](https://clevelandart.org/art/2018.199), early 1700s
+- 314506.jpg: [Bagalamukhi, the eighth Mahavidya, from a Dashamahavidya series](https://clevelandart.org/art/2018.200), c. 1725
+- 314508.jpg: [A Rathor Noble Visiting a Holy Man at a Vishnu Shrine](https://clevelandart.org/art/2018.202), c. 1760
+- 325437.jpg: [Temple Tank, Tamil Nadu](https://clevelandart.org/art/2019.72), c. 1860
+- 360442.jpg: [India. Benares. Aurangzeb's Mosque, after a photo by Dr. Kurt Boeck](https://clevelandart.org/art/2019.185), c. 1890–1910
+- 360444.jpg: [India. Calcutta. Upper Chitpore Road (A), after photo by Dr. Kurt Boeck](https://clevelandart.org/art/2019.187), c. 1890–1910
+- 375071.jpg: [Devi Shrine](https://clevelandart.org/art/2020.80), c. 1810
+- 384219.jpg: [Western Gateway (Gopuram) of the Minakshi Sundareshvara Temple, Madurai](https://clevelandart.org/art/2020.208), 1858
+- 384220.jpg: [Perumal Temple Vimana from Corner of Court, Madurai](https://clevelandart.org/art/2020.209), 1858
+- 384221.jpg: [West and South Sides of the Vimana Walls, Great Temple (Brihadeshvara) at Tanjore (Thanjavur)](https://clevelandart.org/art/2020.210), 1858
+- 384224.jpg: [Entrance to the Minakshi Sundareshvara Temple, Madurai](https://clevelandart.org/art/2020.212), 1858
+- 543772.jpg: [Elephant Battery on March at Jhansi](https://clevelandart.org/art/2023.121.6), c. 1882–87

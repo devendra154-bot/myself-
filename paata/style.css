@@ -79,4 +79,13 @@ dialog { background: var(--lift); } .menu button:hover, .menu a:hover { backgrou
 }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
 #find input { background: #F4F5FB; color: #14172A; border-radius: 99px; padding-left: 24px; } #find input::placeholder { color: #565D82; } #find input:focus { border-color: var(--accent); }
-
+/* The player: a big picture, with its main colour behind it */
+.pp, .pp:hover { background: #fff; color: #14172A; } .now { background: linear-gradient(var(--tone), var(--panel) 380px); } .cover .art { border-radius: 8px; box-shadow: 0 10px 34px #0007; } .dots { display: none; }
+@media (max-width: 860px) {
+  .has #deck:not(.open) { background: linear-gradient(90deg, #fff var(--p), #FFFFFF3D var(--p)) bottom / 100% 2px no-repeat var(--tone); } #deck:not(.open) .pp { background: none; color: #fff; } #deck:not(.open) .pp svg { width: 28px; }
+  .has #deck.open { background: linear-gradient(var(--tone), #12141F 88%); padding: 8px 24px 0; gap: 16px; }
+  .open .grab { display: flex; align-items: center; background: none; padding: 6px 0; min-height: 48px; color: #fff; text-align: center; } .open .grab svg { width: 28px; flex: none; } .open .grab span { flex: 1; font-size: 13px; font-weight: 400; padding-right: 28px; min-width: 0; } .open .grab b { display: block; font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .open .dots { display: grid; position: absolute; right: 16px; top: 12px; color: #fff; } .open .cover { max-width: min(100%, 48vh); margin: 14px auto 10px; }
+  .open .tt strong { font-size: 24px; font-weight: 700; } .open .tt a, .open .tt div > span { font-size: 16.5px; color: #FFFFFFC4; } .open .bar { grid-template-columns: 1fr 1fr; gap: 0; } .open .bar input { grid-column: 1 / 3; grid-row: 1; } .open .bar #t0 { grid-column: 1; grid-row: 2; text-align: left; } .open .bar #t1 { grid-column: 2; grid-row: 2; text-align: right; } .open .bar span { color: #FFFFFFB8; }
+  .open #pos::-webkit-slider-runnable-track { background: linear-gradient(90deg, #fff var(--p), #FFFFFF45 var(--p)); } .open .pp { width: 68px; height: 68px; } .open .q { background: #0000003D; border-radius: 10px; border: 0; padding: 14px 16px; margin: 4px -8px 20px; }
+}

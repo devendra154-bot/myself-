@@ -1,16 +1,19 @@
 import * as A from "./api.js";
 import * as S from "./store.js";
 import * as Q from "./player.js";
-import { cover } from "./covers.js";
+import { readTags } from "./tags.js";
+import { cover, colour, setOwn } from "./covers.js";
 const { P, now } = Q, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const mmss = (s) => (isFinite(s) && s >= 0 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
 const many = (n) => new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n || 0), songs = (n) => `${n} song${n === 1 ? "" : "s"}`;
 const I = (d, f) => `<svg viewBox="0 0 24 24" aria-hidden="true" ${f ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'}><path d="${d}"/></svg>`;
-const ico = { play: I("M7 4.5v15l12.5-7.5z", 1), pause: I("M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z", 1), next: I("M5 5v14l10-7zM16.5 5h3v14h-3z", 1), prev: I("M19 5v14L9 12zM4.5 5h3v14h-3z", 1), heart: I("M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20z"), more: I("M5 12h.01M12 12h.01M19 12h.01"), shuffle: I("M3 7h4l10 10h4M18 14l3 3-3 3M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3"), repeat: I("M4 11V9a3 3 0 0 1 3-3h13M17 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H4M7 21l-3-3 3-3"), up: I("M6 14l6-6 6 6"), down: I("M6 10l6 6 6-6"), x: I("M6 6l12 12M18 6L6 18") };
+const ico = { down: I("M5 9l7 7 7-7"), play: I("M7 4.5v15l12.5-7.5z", 1), pause: I("M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z", 1), next: I("M5 5v14l10-7zM16.5 5h3v14h-3z", 1), prev: I("M19 5v14L9 12zM4.5 5h3v14h-3z", 1), heart: I("M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20z"), more: I("M5 12h.01M12 12h.01M19 12h.01"), shuffle: I("M3 7h4l10 10h4M18 14l3 3-3 3M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3"), repeat: I("M4 11V9a3 3 0 0 1 3-3h13M17 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H4M7 21l-3-3 3-3"), up: I("M6 14l6-6 6 6"), down: I("M6 10l6 6 6-6"), x: I("M6 6l12 12M18 6L6 18") };
 const toast = (t) => { const e = $("#toast"); e.textContent = t; e.className = "on"; clearTimeout(toast.t); toast.t = setTimeout(() => (e.className = ""), 3600); };
 const INK = ["#F0567A", "#FFD83D", "#37B8C4", "#FF8A3C", "#8E7BEA", "#58B368"], tint = (s) => INK[[...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % INK.length];
 const by = (t) => (t.film ? `${t.film}, ${t.artist}` : t.artist);
+// The name of the list a song was started from
+const from = (b) => { let e = b.closest(".strip, .rows"); while (e && !/^H[12]$/.test(e.tagName)) e = e.previousElementSibling; P.from = (e || $("#page h1"))?.textContent || ""; };
 const pics = (x) => [x.art, x.art2, cover(x)].filter(Boolean);
 const art = (x, cls = "") => { const [a, ...rest] = pics(x); return `<span class="art ${cls}" style="--c:${tint(x.id)}"><img src="${esc(a)}" data-next="${esc(rest.join(" "))}" alt="" loading="lazy"></span>`; };
 // A picture that will not load is replaced by the next one; the last is always drawn here
@@ -68,7 +71,7 @@ const PAGES = {
   async liked() { return [head("Liked songs", songs(S.lib.likes.length), acts(S.lib.likes)) + (S.lib.likes.length ? rows(S.lib.likes) : '<p class="note">Tap the heart on any song to keep it here.</p>')]; },
   async history() { return [head("History", "The last 100 songs you played", acts(S.lib.history)) + rows(S.lib.history)]; },
   async mine(id) { const l = S.lib.lists.find((x) => x.id === id); if (!l) throw new Error("That playlist was deleted."); return [head(l.name, songs(l.tracks.length), acts(l.tracks) + `<button class="btn" data-act="rename" data-l="${esc(l.id)}">Rename</button><button class="btn" data-act="drop" data-l="${esc(l.id)}">Delete</button>`) + (l.tracks.length ? rows(l.tracks, { mine: esc(l.id) }) : '<p class="note">This playlist is empty. <a href="#/search">Find songs</a> and add them from the menu next to each one.</p>')]; },
-  async files() { const l = (await S.files.all()).map(({ blob, ...t }) => t).reverse(); return [head("Songs on this device", "Add music files you own. They stay in this browser and play without internet.", `<button class="btn main" data-act="add">Add songs</button>` + acts(l).replace(" main", "")) + rows(l)]; },
+  async files() { const l = (await S.files.all()).map(({ blob, pic, ...t }) => t).reverse(); return [head("Songs on this device", "Add music files you own. They stay in this browser and play without internet.", `<button class="btn main" data-act="add">Add songs</button>` + acts(l).replace(" main", "")) + rows(l)]; },
 };
 let ARTIST, PL, turn = 0;
 async function route(soft) {
@@ -84,7 +87,8 @@ function deck() {
   const t = now(), d = $("#deck"), open = d.classList.contains("open"); document.body.classList.toggle("has", !!t);
   if (!t) { d.innerHTML = '<div class="empty"><b>Nothing playing</b><p>Pick any song and the tape starts here.</p></div>'; return; }
   const up = P.queue.slice(P.at + 1, P.at + 41), f = document.activeElement?.dataset?.d, scr = $("#up")?.scrollTop || 0;
-  d.innerHTML = `<button class="grab" data-d="open" aria-expanded="${open}">${open ? "Close player" : "Open player"}</button>
+  d.style.setProperty("--tone", colour(t) || `color-mix(in srgb, ${tint(t.id)} 45%, #14172A)`);
+  d.innerHTML = `<button class="grab" data-d="open" aria-expanded="${open}" aria-label="${open ? "Close player" : "Open player"}">${open ? `${ico.down}<span>Playing from<b>${esc(P.from || (t.file ? "Songs on this device" : t.src ? "Telugu songs" : "Your queue"))}</b></span>` : "Open player"}</button>${open ? `<button class="ic dots" data-more="${esc(t.id)}" aria-label="More for this song">${ico.more}</button>` : ""}
   <div class="tt">${art(t)}<div><strong>${esc(t.title)}</strong>${t.artistId ? `<a href="#/artist/${esc(t.artistId)}">${esc(t.artist)}</a>` : `<span>${esc(t.artist)}</span>`}</div><button class="ic like" data-like="${esc(t.id)}" aria-pressed="${S.liked(t.id)}" aria-label="Like this song">${ico.heart}</button></div>
   <div class="mid"><div class="bar"><input type="range" id="pos" min="0" max="1000" value="0" aria-label="Position in song"><span id="t0">0:00</span><span id="t1">${mmss(t.dur)}</span></div>
   <div class="keys"><button class="ic" data-d="shuffle" aria-pressed="${P.shuffle}" aria-label="Shuffle">${ico.shuffle}</button><button class="ic" data-d="prev" aria-label="Previous">${ico.prev}</button><button class="pp" data-d="toggle" aria-label="${P.playing ? "Pause" : "Play"}">${P.playing ? ico.pause : ico.play}</button><button class="ic" data-d="next" aria-label="Next">${ico.next}</button><button class="ic${P.repeat === "one" ? " one" : ""}" data-d="repeat" aria-pressed="${P.repeat !== "off"}" aria-label="Repeat: ${P.repeat}">${ico.repeat}</button></div></div>
@@ -116,13 +120,13 @@ const ACT = {
   copy() { const l = S.newList(PL.p.name); l.tracks = [...PL.t]; S.changed(); toast("Saved to your music."); },
   backup() { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([S.backup()], { type: "application/json" })), download: `paata-${A.dayKey()}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); },
   async restore() { const [f] = await pickFile(".json"); if (!f) return; try { S.restore(await f.text()); toast("Backup added to your music."); } catch { toast("That file isn't a Paata backup."); } },
-  async add() { const fs = await pickFile("audio/*", true); let ok = 0, full = false; for (const f of fs) { const d = await length(f); if (!d) continue; const [a, b] = f.name.replace(/\.[^.]+$/, "").split(/\s+-\s+/); try { await S.files.put({ id: "f-" + S.uid(), title: b || a, artist: b ? a : "On this device", dur: d, file: true, blob: f }); ok++; } catch { full = true; break; } } toast(full ? `Added ${songs(ok)}. This browser has no room for more.` : ok === fs.length ? `Added ${songs(ok)}.` : `Added ${songs(ok)}. ${fs.length - ok} couldn't be played by this browser.`); route(true); },
+  async add() { const fs = await pickFile("audio/*", true); let ok = 0, full = false; for (const f of fs) { const d = await length(f); if (!d) continue; const [a, b] = f.name.replace(/\.[^.]+$/, "").split(/\s+-\s+/); const g = await f.arrayBuffer().then(readTags).catch(() => ({})), id = "f-" + S.uid(); try { await S.files.put({ id, title: g.title || b || a, artist: g.artist || (b ? a : "On this device"), film: g.film || "", dur: d, file: true, blob: f, pic: g.pic || null }); if (g.pic) setOwn(id, g.pic); ok++; } catch { full = true; break; } } toast(full ? `Added ${songs(ok)}. This browser has no room for more.` : ok === fs.length ? `Added ${songs(ok)}.` : `Added ${songs(ok)}. ${fs.length - ok} couldn't be played by this browser.`); route(true); },
 };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button, a, [data-x]"); if (!b) { if (e.target === dlg) dlg.close(); return; } const d = b.dataset;
   if ("x" in d) return dlg.close();
-  if (d.play) { const l = reg[b.closest("[data-k]").dataset.k], t = l[+d.play]; return now()?.id === t.id && P.audio.src ? Q.toggle() : Q.playList(l, +d.play); }
-  if (d.all) return Q.playList(reg[d.all], 0, { shuffle: !!d.sh });
+  if (d.play) { const l = reg[b.closest("[data-k]").dataset.k], t = l[+d.play]; if (now()?.id === t.id && P.audio.src) return Q.toggle(); from(b); return Q.playList(l, +d.play); }
+  if (d.all) { from(b); return Q.playList(reg[d.all], 0, { shuffle: !!d.sh }); }
   if (d.like) { const t = SONG.get(d.like) || P.queue.find((x) => x.id === d.like), on = S.toggleLike(t); $$(`[data-like="${CSS.escape(t.id)}"]`).forEach((x) => x.setAttribute("aria-pressed", on)); return toast(on ? "Added to Liked songs." : "Removed from Liked songs."); }
   if (d.more) return menu(d.more, d.in); if (d.jump) return Q.jump(+d.jump); if (d.rm) return Q.remove(+d.rm); if (d.mv) return Q.move(+d.mv, -1);
   if (d.d === "open") { const o = $("#deck").classList.toggle("open"); document.body.classList.toggle("lock", o); return deck(); }
@@ -141,3 +145,4 @@ addEventListener("hashchange", () => route());
 // A new day brings a new mix, even if the page was left open.
 let day = A.dayKey(); const roll = () => { if (A.dayKey() !== day) { day = A.dayKey(); if (/^#?\/?$/.test(location.hash)) route(true); } }; setInterval(roll, 6e4); document.addEventListener("visibilitychange", () => !document.hidden && roll());
 side(); deck(); route();
+S.files.all().then((l) => { const c = l.filter((f) => f.pic); c.forEach((f) => setOwn(f.id, f.pic)); if (c.length) { deck(); route(true); } }).catch(() => {});

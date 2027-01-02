@@ -16,7 +16,7 @@ Everything is audio inside the app. It has no video and does not use YouTube.
 - **Other songs** are full songs from [Audius](https://audius.co), where artists upload their own music.
 - **Songs on this device** are files you own. They stay in the browser and need no internet.
 
-Songs that have no cover get one drawn by `js/covers.js`, to suit the kind of song. 
+Songs that have no cover show a real painting or old photograph that suits the kind of song, from the Cleveland Museum of Art's free collection (see `pics/CREDITS.md`). Your own music files show the cover stored inside them. 
 
 Songs keep playing when another app is open or the phone is locked. The notification bar and lock screen show the picture, title, seek bar, and previous, pause and next buttons.
 

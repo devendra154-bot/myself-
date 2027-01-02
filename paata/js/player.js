@@ -1,9 +1,9 @@
 import { streamUrl, trending, telugu } from "./api.js";
-import { coverPng } from "./covers.js";
+import { cover } from "./covers.js";
 import { gone } from "./telugu.js";
 import { files, load, save, played } from "./store.js";
 const audio = new Audio(); audio.preload = "auto";
-export const P = { queue: [], at: -1, shuffle: false, repeat: "off", radio: true, playing: false, waiting: false, audio, sleep: null };
+export const P = { queue: [], at: -1, shuffle: false, repeat: "off", radio: true, playing: false, waiting: false, audio, sleep: null, from: "" };
 const say = (n, d) => dispatchEvent(new CustomEvent(n, { detail: d }));
 export const now = () => P.queue[P.at];
 const keep = () => { save("queue", { queue: P.queue.slice(0, 300), at: P.at, shuffle: P.shuffle, repeat: P.repeat, radio: P.radio, vol: audio.volume }); say("deck"); };
@@ -17,9 +17,9 @@ async function open(play = true, from = 0) {
   if (play) audio.play().catch((e) => { if (e.name === "NotAllowedError") { P.waiting = false; say("deck"); } });
 }
 // Title and picture on the phone's lock screen
-async function lockScreen(t) {
-  if (!("mediaSession" in navigator)) return; const set = (src) => now()?.id === t.id && (navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.film ? `${t.film}, ${t.artist}` : t.artist, album: "Paata", artwork: src ? [{ src, sizes: "512x512" }] : [] }));
-  set(t.art); if (!t.art) try { set(await coverPng(t)); } catch {}
+function lockScreen(t) {
+  if (!("mediaSession" in navigator)) return; const set = (src) => now()?.id === t.id && (navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.film ? `${t.film}, ${t.artist}` : t.artist, album: "Paata", artwork: [{ src, sizes: "512x512" }] }));
+  set(new URL(t.art || cover(t), document.baseURI).href);
 }
 function broken(msg) { P.waiting = false; if (++fails > 2 || P.queue.length < 2) { fails = 0; say("say", msg || "These songs won't play right now. Check your connection."); return say("deck"); } say("say", msg || `"${now().title}" wouldn't play, so it was skipped.`); next(); }
 const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
