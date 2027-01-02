@@ -53,7 +53,7 @@ let te; export function telugu() {
     const ok = (d?.songs || []).filter(playable), full = (d?.full || []).filter(playable); if (!ok.length && !full.length) { te = null; throw new Error("Telugu songs couldn't load. Check your connection."); }
     const past = load("temixes", []).filter((m) => m.day !== day && m.full).slice(0, 3), old = past.flatMap((m) => [...m.ids, ...m.full]), mix = pickMix(ok, day, old), fullMix = pickEach(full, day, old);
     save("temixes", [{ day, ids: mix.map((t) => t.id), full: fullMix.map((t) => t.id) }, ...past]);
-    return { all: [...ok, ...full], full, mix, fullMix, top: ok.filter((t) => t.rank).sort((a, b) => a.rank - b.rank), fresh: [...ok].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 40), at: d.at };
+    return { all: [...ok, ...full], clips: ok, full, mix, fullMix, top: ok.filter((t) => t.rank).sort((a, b) => a.rank - b.rank), fresh: [...ok].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 200), at: d.at };
   })() }; return te.p;
 }
 // Any Telugu film song in Apple's catalogue, as its 30-second clip

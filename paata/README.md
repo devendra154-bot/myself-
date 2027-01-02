@@ -12,7 +12,7 @@ It also works on GitHub Pages and can be added to a phone's home screen.
 
 Everything is audio inside the app. It has no video and does not use YouTube.
 
-- **Telugu film songs** are Apple's official 30-second clips, in the order of Apple Music's Telugu chart for India. Whole film songs need a licence from the labels, so they are not here. Apple offers these clips to promote its store, so keep the "Full song on Apple Music" link in the song menu and do not add ads or charge for the app.
+- **Telugu film songs** are Apple's official 30-second clips, from Apple Music's Telugu chart for India, its top Telugu albums and popular singers and composers. The list always keeps at least 500. Whole film songs need a licence from the labels, so they are not here. Apple offers these clips to promote its store, so keep the "Full song on Apple Music" link in the song menu and do not add ads or charge for the app.
 - **Full Telugu songs** play from start to end from the [Internet Archive](https://archive.org): devotional, Christian and folk songs shared under open licences, and film songs from the 1930s. Some licences are for non-commercial use only. The song menu links to each recording.
 - **Other songs** are full songs from [Audius](https://audius.co), where artists upload their own music.
 - **Songs on this device** are files you own. They stay in the browser and need no internet.

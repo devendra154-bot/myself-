@@ -14,6 +14,10 @@ export const FULL = [
   { item: "Telugu_songs_1932-1939", by: "1930s films", kind: "Classic film", licence: "Public domain", old: true },
   { item: "1939pasupatastram", by: "1930s films", kind: "Classic film", licence: "Public domain", old: true },
 ];
+export const PEOPLE = ["S. Thaman telugu", "Devi Sri Prasad telugu", "M.M. Keeravani telugu", "Anirudh Ravichander telugu", "Sid Sriram telugu", "S.P. Balasubrahmanyam telugu", "Shreya Ghoshal telugu", "Mani Sharma telugu", "Ghantasala", "Mickey J. Meyer telugu"];
+const MAX = 1500;
+// Earlier songs stay after the new ones, so the list grows and a bad day cannot shrink it
+export const topUp = (now, before) => unique([...now, ...before.map(({ rank, ...s }) => s)]).filter((s, i, l) => l.findIndex((x) => x.id === s.id) === i).slice(0, MAX);
 const get = async (u, tries = 3) => {
   const r = await fetch(u, { signal: AbortSignal.timeout(25000) }); if (r.ok) return r.json();
   if (tries > 1 && [403, 429, 500, 502, 503].includes(r.status)) { await new Promise((done) => setTimeout(done, 25000)); return get(u, tries - 1); } // Apple limits requests per minute
@@ -36,12 +40,14 @@ async function apple() {
   const chart = await ids("topsongs"), rank = new Map(chart.map((id, i) => [id, i + 1])), top = (await look(chart, 50)).filter((x) => x.previewUrl).map((x) => ({ ...clip(x), rank: rank.get(String(x.trackId)) })).sort((a, b) => a.rank - b.rank);
   if (top.length < 20) throw new Error("the chart came back too short");
   const albums = await ids("topalbums").catch(() => []), rest = (await look(albums, 20, "&entity=song&limit=200")).filter(isTelugu).map(clip);
-  return unique([...top, ...rest]).filter(playable).slice(0, 900);
+  const more = []; const turn = Math.floor(Date.now() / 432e5) % PEOPLE.length; // start at a different name each run
+  for (const term of [...PEOPLE.slice(turn), ...PEOPLE.slice(0, turn)]) try { more.push(...(await get(`${APPLE}/search?${new URLSearchParams({ term, country: "in", media: "music", entity: "song", limit: 200 })}`, 1)).results.filter(isTelugu).map(clip)); } catch (e) { console.log("searches stopped at", term, e.message); break; }
+  return unique([...top, ...rest, ...more]).filter(playable).filter((s, i, l) => l.findIndex((x) => x.id === s.id) === i).slice(0, MAX);
 }
 async function main() {
   const out = new URL("../telugu.json", import.meta.url), prev = process.argv[2]; let old = {};
   for (const f of [async () => prev && get(prev), async () => JSON.parse(await readFile(out, "utf8"))]) try { const d = await f(); if (d?.songs?.length) { old = { songs: d.songs.filter(playable), full: (d.full || []).filter(playable), at: d.at }; break; } } catch {}
-  let songs, at = new Date().toISOString(); try { songs = await apple(); } catch (e) { console.log("Chart not refreshed:", e.message); songs = old.songs || []; at = old.at; process.exitCode = 1; }
+  let songs, at = new Date().toISOString(); try { songs = topUp(await apple(), old.songs || []); } catch (e) { console.log("Chart not refreshed:", e.message); songs = old.songs || []; at = old.at; process.exitCode = 1; }
   const full = []; for (const c of FULL) try { const l = fullSongs(c, (await get(`https://archive.org/metadata/${c.item}`)).files || []); full.push(...l); console.log(c.item, l.length); } catch (e) { const l = (old.full || []).filter((s) => s.link.endsWith("/" + c.item)); full.push(...l); console.log(c.item, "kept from last time:", l.length, e.message); }
   if (!songs.length && !full.length) return;
   await writeFile(out, JSON.stringify({ at, songs, full })); console.log(`${songs.length} chart and album songs, ${full.length} full songs`);
