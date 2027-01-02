@@ -10,19 +10,18 @@ It also works on GitHub Pages and can be added to a phone's home screen.
 
 ## Where the music comes from
 
-- **Telugu songs** play from the official YouTube channels of the music labels (Aditya, Lahari, T-Series, Saregama, Mango, Junglee, Think and Tips), in YouTube's own player. YouTube may show its ads in them, and that must not be blocked or hidden. The video has to stay on screen, so it is not for playing with the phone locked.
-- **Other songs** stream from [Audius](https://audius.co), an open network where artists upload music. No ads.
-- **Songs on this device** are files you own. They stay in the browser and need no internet.
+Everything is audio inside the app. It has no video and does not use YouTube.
 
-Telugu songs need the app to be opened from a web address (the website or localhost). YouTube refuses to play inside a file opened from disk.
+- **Telugu film songs** are Apple's official 30-second clips, in the order of Apple Music's Telugu chart for India. Whole film songs need a licence from the labels, so they are not here. Apple offers these clips to promote its store, so keep the "Full song on Apple Music" link in the song menu and do not add ads or charge for the app.
+- **Full Telugu songs** play from start to end from the [Internet Archive](https://archive.org): devotional, Christian and folk songs shared under open licences, and film songs from the 1930s. Some licences are for non-commercial use only. The song menu links to each recording.
+- **Other songs** are full songs from [Audius](https://audius.co), where artists upload their own music.
+- **Songs on this device** are files you own. They stay in the browser and need no internet.
 
 ## Daily update
 
-`tools/update-telugu.mjs` reads the labels' public YouTube feeds and writes `telugu.json`. The website's GitHub workflow runs it at about 00:13 and 12:13 India time and on every push to `main`. It keeps earlier songs, so the list grows. "Trending" means views gained per day since the last update.
+`tools/update-telugu.mjs` writes `telugu.json`. The website's GitHub workflow runs it at about 00:13 and 12:13 India time and on every push to `main`. The chart and new songs change as Apple's chart changes. The full songs are a fixed collection, and each date gets its own 30 from it. If a source does not answer, the last list stays. GitHub pauses scheduled workflows after 60 days without a commit; turn it on again from the Actions tab.
 
-Each date gets its own mix of 30 Telugu songs and 30 from Audius, avoiding songs from recent mixes while there are enough. If a feed fails, the last list stays. GitHub pauses scheduled workflows after 60 days without a commit; turn it on again from the Actions tab.
-
-To refresh by hand: `node paata/tools/update-telugu.mjs`. To change the labels, edit `LABELS` in that file. Tests: `node --test paata/test/telugu.test.mjs`.
+To refresh by hand: `node paata/tools/update-telugu.mjs`. To change the collections, edit `FULL` in that file. Tests: `node --test paata/test/telugu.test.mjs`.
 
 ## Functions
 
